@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Интерактивный практикум для студентов. Сверьте ответ GigaChat с источником и соберите аналитическую карточку.">
+  <meta name="theme-color" content="#f3f1e8">
+  <title>Сверка — практикум по проверке ответов ИИ</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3f1e8;
+      --white: #fffefa;
+      --ink: #1d2722;
+      --muted: #52605a;
+      --rule: #d7dad0;
+      --accent: #d8ef93;
+      --forest: #233b30;
+      --success: #e8f4d0;
+      --attention: #fff0d6;
+      font: 16px/1.53 "Segoe UI", "Arial", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    button, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.05; }
+    h1 { font-size: clamp(2.65rem, 6.6vw, 5.65rem); letter-spacing: -.075em; max-width: 13ch; }
+    h2 { font-size: clamp(1.95rem, 3.2vw, 2.85rem); letter-spacing: -.055em; }
+    h3 { font-size: 1.03rem; }
+    button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visible,
+    summary:focus-visible, input:focus-visible { outline: 3px solid #547532; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .wrap { max-width: 1256px; padding-inline: clamp(18px, 4vw, 54px); margin-inline: auto; }
+    .top { min-height: 69px; display: flex; justify-content: space-between; align-items: center; gap: 14px; border-bottom: 1px solid var(--rule); }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 1.08rem; font-weight: 750; letter-spacing: -.025em; }
+    .mark { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--forest); color: var(--accent); }
+    .top-meta { color: var(--muted); font-size: .85rem; text-align: right; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .8fr); gap: clamp(24px, 5vw, 78px); align-items: end; padding-block: clamp(35px, 6vw, 76px) clamp(30px, 5vw, 58px); }
+    .eyebrow { font-size: .75rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 750; color: var(--muted); margin-block-end: 14px; }
+    .hero-card { border-radius: 20px; padding: 22px 24px; background: var(--accent); display: grid; gap: 9px; }
+    .hero-card p { color: #263d2d; max-width: 34ch; }
+    .time { font-weight: 750; color: #24352b; font-size: .83rem; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 7px; background: #e5e7db; border-radius: 17px; margin-block-end: 19px; }
+    .step { border: 0; background: transparent; padding: 13px 10px; border-radius: 11px; text-align: center; font-weight: 650; color: #394840; }
+    .step[aria-current="step"] { background: var(--forest); color: #fff; }
+    .step-number { margin-inline-end: 6px; font-variant-numeric: tabular-nums; opacity: .8; }
+    .layout { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.16fr); align-items: start; gap: 17px; }
+    .panel { padding: clamp(19px, 3vw, 33px); border: 1px solid var(--rule); border-radius: 21px; background: var(--white); min-width: 0; }
+    .source { background: var(--forest); color: #f7fbef; border-color: var(--forest); position: sticky; top: 14px; }
+    .source .eyebrow, .source .intro { color: #d0e0cb; }
+    .intro { color: var(--muted); margin-block: 11px 20px; }
+    .evidence { list-style: none; padding: 0; margin: 0; }
+    .evidence li { display: grid; grid-template-columns: 35px minmax(0, 1fr); gap: 12px; align-items: start; border-top: 1px solid #53705e; padding-block: 13px; }
+    .tag { color: var(--accent); font-weight: 750; font-variant-numeric: tabular-nums; }
+    .source details { border-top: 1px solid #53705e; padding-block-start: 13px; }
+    details + details { margin-top: 12px; }
+    summary { cursor: pointer; font-weight: 650; }
+    details > p, details > dl { margin-block: 8px 0; }
+    .claim { padding: 18px 0; border-top: 1px solid var(--rule); }
+    .claim h3 { margin-bottom: 4px; }
+    .claim-text { margin-bottom: 12px; }
+    .small { font-size: .87rem; color: var(--muted); }
+    .controls { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: end; gap: 10px; }
+    label, legend { font-weight: 650; }
+    fieldset { border: 0; margin: 0; min-width: 0; padding: 0; }
+    legend { margin-bottom: 4px; padding: 0; }
+    .evidence-picker { display: flex; gap: 5px; flex-wrap: wrap; }
+    .chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--rule); border-radius: 8px; padding: 5px; font-size: .78rem; min-height: 33px; cursor: pointer; }
+    .chip:has(:checked) { background: var(--success); border-color: #839658; }
+    input[type="checkbox"] { margin: 0; accent-color: var(--forest); }
+    select, textarea { display: block; width: 100%; color: var(--ink); border: 1px solid #aeb9ac; border-radius: 8px; padding: 7px 8px; background: var(--white); }
+    select { margin-top: 4px; font-size: .85rem; }
+    textarea { min-height: 125px; resize: vertical; margin: 7px 0 17px; }
+    .row { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+    .button { border: 1px solid var(--forest); border-radius: 10px; padding: 9px 14px; background: var(--forest); color: #fff; font-weight: 650; }
+    .button.secondary { background: transparent; color: var(--forest); }
+    .notice { margin-top: 10px; padding: 9px 11px; border-radius: 8px; background: var(--attention); }
+    .notice.ok { background: var(--success); }
+    .running { color: var(--muted); margin-top: 13px; font-size: .86rem; }
+    .quote { border-inline-start: 3px solid #81994c; padding: 4px 0 4px 13px; margin-bottom: 17px; color: #34443b; }
+    .checklist { display: grid; gap: 9px; }
+    .checklist label { display: flex; align-items: flex-start; gap: 8px; font-weight: 400; }
+    .checklist input { margin-top: .35em; }
+    .sample { padding: 13px 15px; background: #edf2e8; border-radius: 12px; margin-top: 15px; }
+    .score { font: 400 2.8rem/1 Georgia, serif; margin-bottom: 12px; letter-spacing: -.06em; }
+    .teacher { margin-top: 24px; padding: 16px 21px; border-top: 1px solid var(--rule); }
+    .teacher dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 7px 14px; }
+    .teacher dt { font-weight: 650; }
+    .teacher dd { margin: 0; }
+    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 7px 16px; border-top: 1px solid var(--rule); padding-block: 16px 26px; color: var(--muted); font-size: .83rem; }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; align-items: start; gap: 17px; }
+      .hero-card { max-width: 500px; }
+      .layout { grid-template-columns: 1fr; }
+      .source { position: static; }
+    }
+    @media (max-width: 415px) {
+      .step { font-size: .83rem; padding-inline: 3px; }
+      .step-number { margin-inline-end: 2px; }
+      .controls { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; }
+      .top, .hero, .steps, .source, .row, .teacher, footer { display: none; }
+      .layout { display: block; }
+      .panel { border: 0; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand"><span class="mark" aria-hidden="true">✓</span> Сверка</div>
+      <div class="top-meta">Учебная практика · АлтГПУ</div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">Практикум для студентов</p>
+          <h1 id="title">Как проверять выводы ИИ</h1>
+        </div>
+        <div class="hero-card">
+          <span class="time">50 минут с ведущим</span>
+          <p>Сверьте утверждения с источником, исправьте вывод GigaChat и сохраните аналитическую карточку.</p>
+        </div>
+      </section>
+      <nav class="steps" aria-label="Этапы практикума">
+        <button class="step" type="button" data-step="0" aria-controls="audit" aria-current="step"><span class="step-number">01</span> Сверка</button>
+        <button class="step" type="button" data-step="1" aria-controls="conclusion"><span class="step-number">02</span> Вывод</button>
+        <button class="step" type="button" data-step="2" aria-controls="result"><span class="step-number">03</span> Карточка</button>
+      </nav>
+      <div class="layout">
+        <aside class="panel source" aria-labelledby="source-title">
+          <p class="eyebrow">Исходный текст</p>
+          <h2 id="source-title">Семинар по проверке источников</h2>
+          <p class="intro">Вымышленные данные для упражнения.</p>
+          <ol class="evidence" id="source-lines"></ol>
+          <details>
+            <summary>Запрос, отправленный в GigaChat</summary>
+            <p>Составь аналитическую карточку строго по фрагменту. Создай четыре строки: выборка, измеряемое действие, наблюдаемый результат и ограничения. В каждой строке запиши одно утверждение, укажи номер и короткую цитату из предложения. Сохрани исходные числа. Сформулируй итог в двух предложениях. Если сведений недостаточно, напиши, чего именно не хватает.</p>
+          </details>
+        </aside>
+        <div class="panel">
+          <section id="audit" aria-labelledby="audit-title">
+            <h2 id="audit-title" tabindex="-1">Сверьте утверждения</h2>
+            <p class="intro">Для каждой формулировки отметьте предложения источника и выберите оценку. Формулировки в упражнении адаптированы для тренировки.</p>
+            <div id="claims"></div>
+            <div class="row">
+              <button type="button" class="button" id="check">Проверить ответы</button>
+              <button type="button" class="button secondary" data-go="1">К выводу →</button>
+            </div>
+            <p id="audit-status" class="running" role="status"></p>
+          </section>
+          <section id="conclusion" aria-labelledby="conclusion-title" hidden>
+            <h2 id="conclusion-title" tabindex="-1">Уточните вывод</h2>
+            <p class="intro">Фрагмент сохранённого ответа GigaChat.</p>
+            <p class="quote">После занятия доля правильно заполнивших форму выросла с 9 до 16 из 24, однако без контрольной группы и отложенного замера этот рост нельзя уверенно приписать именно занятию.</p>
+            <label for="answer">Ваш вывод в двух предложениях</label>
+            <textarea id="answer" placeholder="Укажите, что изменилось и что по этим данным установить нельзя."></textarea>
+            <details class="sample">
+              <summary>Сравнить с примером</summary>
+              <p>В той же группе число правильных заполнений выросло с 9 из 24 до 16 из 24. Без контрольной группы и повторного замера через неделю эти данные не позволяют установить причину роста, устойчивость навыка или его перенос на другие дисциплины.</p>
+            </details>
+            <div class="row">
+              <button type="button" class="button" data-go="2">К карточке →</button>
+              <button type="button" class="button secondary" data-go="0">К сверке</button>
+            </div>
+          </section>
+          <section id="result" aria-labelledby="result-title" hidden>
+            <h2 id="result-title" tabindex="-1">Аналитическая карточка</h2>
+            <p class="intro" id="score-description"></p>
+            <div class="score" id="score" role="status"></div>
+            <div id="result-rows"></div>
+            <h3>Самопроверка вывода</h3>
+            <p class="small" id="answer-preview"></p>
+            <fieldset class="checklist">
+              <legend class="small">Отметьте после сравнения с примером</legend>
+              <label><input type="checkbox" id="numbers"> Сохранены исходные числа и указано, что именно измерили.</label>
+              <label><input type="checkbox" id="limits"> Вывод учитывает отсутствие контрольной группы и отсроченной проверки.</label>
+            </fieldset>
+            <div class="row">
+              <button type="button" class="button" id="download">Скачать карточку · TXT</button>
+              <button type="button" class="button secondary" data-go="1">Редактировать вывод</button>
+            </div>
+            <p id="export-status" class="running" role="status"></p>
+          </section>
+        </div>
+      </div>
+      <details class="teacher">
+        <summary>План занятия для ведущего</summary>
+        <dl>
+          <dt>0–5 мин</dt><dd>Покажите учебный кейс и обсудите, позволяет ли он оценить эффективность занятия.</dd>
+          <dt>5–12 мин</dt><dd>Предложите участникам самостоятельно выделить выборку, действие, результат и ограничения.</dd>
+          <dt>12–20 мин</dt><dd>Разберите запрос для GigaChat и найдите в источнике основание для одного утверждения.</dd>
+          <dt>20–33 мин</dt><dd>Попросите пары сверить четыре формулировки и обсудить исправления.</dd>
+          <dt>33–43 мин</dt><dd>Организуйте обмен карточками для проверки чисел и границ выводов.</dd>
+          <dt>43–50 мин</dt><dd>Предложите каждому написать итог в двух предложениях и сравнить его с примером.</dd>
+        </dl>
+      </details>
+    </main>
+    <footer><span>Как проверять выводы ИИ по научному тексту</span><span id="storage-note">Ответы сохраняются в этом браузере</span></footer>
+    <noscript><p>Для выполнения заданий включите JavaScript в браузере.</p></noscript>
+  </div>
+  <script>
+    "use strict";
+
+    const source = [
+      "В семинаре участвовали 24 первокурсника одной учебной группы.",
+      "До занятия форму для проверки источников правильно заполнили 9 студентов из 24, после занятия — 16 из 24.",
+      "Контрольной группы не было. Оба замера провели в один день по сопоставимым заданиям.",
+      "Сохранение навыка через неделю и применение на других дисциплинах не проверяли."
+    ];
+    const claims = [
+      {
+        name: "Выборка", text: "В семинаре участвовали 24 первокурсника одной учебной группы.",
+        basis: [1], verdict: "full", corrected: "24 первокурсника одной учебной группы.",
+        note: "В [1] указаны число участников и число групп."
+      },
+      {
+        name: "Измеряемое действие", text: "В двух замерах учитывали правильность заполнения формы для проверки источников.",
+        basis: [2], verdict: "full", corrected: "Правильное заполнение формы до и после занятия.",
+        note: "В [2] описано действие, по которому зафиксировали результат."
+      },
+      {
+        name: "Наблюдаемый результат", text: "Доля правильно заполнивших форму выросла с 9 до 16 процентов.",
+        basis: [2], verdict: "partial", corrected: "С 9 из 24 до 16 из 24, то есть с 37,5 до 66,7 %.",
+        note: "Рост подтверждён, но 9 и 16 в [2] — количества, а не проценты."
+      },
+      {
+        name: "Ограничения", text: "Контрольной группы не было, но перенос навыка на другие дисциплины проверили.",
+        basis: [3, 4], verdict: "partial", corrected: "Контрольной группы не было; устойчивость и перенос навыка не проверяли.",
+        note: "Первая часть подтверждена в [3], второй противоречит [4]."
+      }
+    ];
+    const verdicts = { full: "Подтверждено", partial: "Подтверждено частично", none: "Не подтверждено" };
+    const key = "altgpu-nir-sverka-v1";
+    const panels = ["audit", "conclusion", "result"];
+    const $ = id => document.getElementById(id);
+    const tabs = Array.from(document.querySelectorAll("[data-step]"));
+    const answer = $("answer");
+    const numbers = $("numbers");
+    const limits = $("limits");
+    let active = 0;
+    let checked = false;
+
+    for (const [index, sentence] of source.entries()) {
+      const line = document.createElement("li");
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = "[" + (index + 1) + "]";
+      line.append(tag, document.createTextNode(sentence));
+      $("source-lines").append(line);
+    }
+
+    const fields = claims.map((claim, index) => {
+      const row = document.createElement("div");
+      row.className = "claim";
+      const chips = source.map((_, n) =>
+        '<label class="chip"><input type="checkbox" value="' + (n + 1) + '">[' + (n + 1) + ']</label>'
+      ).join("");
+      const options = Object.entries(verdicts).map(([value, name]) =>
+        '<option value="' + value + '">' + name + '</option>'
+      ).join("");
+      row.innerHTML =
+        '<h3 id="claim-' + index + '">' + claim.name + '</h3>' +
+        '<p class="claim-text">' + claim.text + '</p>' +
+        '<div class="controls"><fieldset aria-describedby="claim-' + index + '"><legend class="small">Предложения</legend>' +
+        '<div class="evidence-picker">' + chips + '</div></fieldset>' +
+        '<label class="small">Оценка<select aria-describedby="claim-' + index + '"><option value="">Выберите</option>' +
+        options + '</select></label></div><p class="notice small" hidden></p>';
+      $("claims").append(row);
+      return { inputs: Array.from(row.querySelectorAll("input")), verdict: row.querySelector("select"), notice: row.querySelector(".notice") };
+    });
+
+    function readRows() {
+      return fields.map(field => ({
+        basis: field.inputs.filter(input => input.checked).map(input => Number(input.value)),
+        verdict: field.verdict.value
+      }));
+    }
+
+    function remember() {
+      try {
+        localStorage.setItem(key, JSON.stringify({
+          rows: readRows(), text: answer.value, active, checked, numbers: numbers.checked, limits: limits.checked
+        }));
+      } catch {
+        $("storage-note").textContent = "Скачайте карточку, чтобы сохранить ответы";
+      }
+    }
+
+    function load() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (!saved) return;
+        if (typeof saved.text === "string") answer.value = saved.text;
+        if (Number.isInteger(saved.active) && panels[saved.active]) active = saved.active;
+        numbers.checked = Boolean(saved.numbers);
+        limits.checked = Boolean(saved.limits);
+        checked = Boolean(saved.checked);
+        fields.forEach((field, index) => {
+          const row = saved.rows?.[index];
+          if (!row) return;
+          field.verdict.value = Object.hasOwn(verdicts, row.verdict) ? row.verdict : "";
+          for (const input of field.inputs) input.checked = Array.isArray(row.basis) && row.basis.includes(Number(input.value));
+        });
+      } catch {
+        $("storage-note").textContent = "Скачайте карточку, чтобы сохранить ответы";
+      }
+    }
+
+    function evaluate() {
+      return readRows().map((row, index) => {
+        const claim = claims[index];
+        const evidenceMatches = row.basis.length === claim.basis.length && claim.basis.every(item => row.basis.includes(item));
+        return { ...row, correct: evidenceMatches && row.verdict === claim.verdict };
+      });
+    }
+
+    function updateAudit() {
+      const review = evaluate();
+      const filled = review.filter(row => row.verdict && row.basis.length).length;
+      fields.forEach((field, index) => {
+        field.notice.hidden = !checked;
+        field.notice.classList.toggle("ok", review[index].correct);
+        field.notice.textContent = review[index].correct
+          ? "Верно. " + claims[index].note
+          : "Проверьте основание и оценку. " + claims[index].note;
+      });
+      $("audit-status").textContent = checked
+        ? "Верных строк: " + review.filter(row => row.correct).length + " из " + claims.length + "."
+        : "Заполнено: " + filled + " из " + claims.length + " строк.";
+    }
+
+    function updateResult() {
+      const review = evaluate();
+      const hasAnswer = Boolean(answer.value.trim());
+      const selfPoint = hasAnswer && numbers.checked && limits.checked ? 1 : 0;
+      const score = review.filter(row => row.correct).length + selfPoint;
+      $("score-description").textContent = "Четыре балла за сверку и один балл за самостоятельную проверку вывода.";
+      $("score").textContent = score + " из 5";
+      $("answer-preview").textContent = answer.value.trim() || "Ваш вывод пока не заполнен.";
+      $("answer-preview").style.whiteSpace = "pre-wrap";
+      numbers.disabled = !hasAnswer;
+      limits.disabled = !hasAnswer;
+      $("result-rows").replaceChildren(...claims.map((claim, index) => {
+        const row = document.createElement("div");
+        row.className = "claim";
+        const name = document.createElement("h3");
+        name.textContent = claim.name;
+        const basis = document.createElement("p");
+        const selection = review[index];
+        basis.className = "small";
+        basis.textContent = "Ваш ответ: " + formatSelection(selection) + (selection.correct ? " · верно" : "");
+        const corrected = document.createElement("p");
+        corrected.textContent = "По источнику: " + claim.corrected + " " + formatBasis(claim.basis);
+        row.append(name, basis, corrected);
+        return row;
+      }));
+      return { review, score };
+    }
+
+    function formatBasis(basis) {
+      return basis.map(item => "[" + item + "]").join(", ");
+    }
+
+    function formatSelection(row) {
+      return (row.basis.length ? formatBasis(row.basis) : "основание не выбрано") + " · " +
+        (verdicts[row.verdict] || "оценка не выбрана");
+    }
+
+    function go(step, focus = true) {
+      active = step;
+      tabs.forEach((tab, index) => {
+        if (index === step) tab.setAttribute("aria-current", "step");
+        else tab.removeAttribute("aria-current");
+        $(panels[index]).hidden = index !== step;
+      });
+      if (step === 2) updateResult();
+      if (focus) $(panels[step] + "-title").focus();
+      remember();
+    }
+
+    function download() {
+      const { review, score } = updateResult();
+      const text = [
+        "Как проверять выводы ИИ по научному тексту",
+        "Аналитическая карточка",
+        "",
+        ...claims.flatMap((claim, index) => [
+          claim.name,
+          "Моя оценка: " + formatSelection(review[index]),
+          "Сверенная формулировка: " + claim.corrected + " " + formatBasis(claim.basis),
+          ""
+        ]),
+        "Мой вывод",
+        answer.value.trim() || "Не заполнен.",
+        "",
+        "Баллы с учётом самопроверки: " + score + " из 5."
+      ].join("\r\n");
+      const file = new Blob(["\ufeff", text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "analiticheskaya-kartochka.txt";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      $("export-status").textContent = "Файл карточки подготовлен.";
+    }
+
+    tabs.forEach(tab => tab.addEventListener("click", () => go(Number(tab.dataset.step))));
+    document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => go(Number(button.dataset.go))));
+    $("check").addEventListener("click", () => {
+      checked = true;
+      updateAudit();
+      remember();
+    });
+    $("claims").addEventListener("change", () => {
+      updateAudit();
+      remember();
+    });
+    answer.addEventListener("input", () => {
+      numbers.checked = false;
+      limits.checked = false;
+      remember();
+    });
+    for (const control of [numbers, limits]) {
+      control.addEventListener("change", () => {
+        updateResult();
+        remember();
+      });
+    }
+    $("download").addEventListener("click", download);
+    load();
+    updateAudit();
+    go(active, false);
+  </script>
+</body>
+</html>
