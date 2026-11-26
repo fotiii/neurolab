@@ -129,6 +129,10 @@ main{min-width:0;display:flex;flex-direction:column;gap:24px}
 .mh-tools{display:flex;align-items:center;gap:8px}
 .pill{display:inline-flex;align-items:center;white-space:nowrap;height:32px;padding:0 14px;border-radius:200px;font-weight:600;font-size:15px;background:var(--accent-tint);color:var(--accent)}
 
+.module-link{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:200px;background:var(--accent-tint);color:var(--accent);font-weight:600;text-decoration:none}
+.module-link:hover{background:var(--fill)}
+.module-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
 /* segmented */
 .seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:200px;padding:4px;isolation:isolate}
 .seg .thumb{position:absolute;z-index:-1;top:4px;bottom:4px;left:4px;border-radius:200px;background:var(--thumb-bg);box-shadow:var(--shadow-sm);
@@ -363,6 +367,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         </div>
       </div>
       <p>Пять коротких заданий к уроку «Средства искусственного интеллекта»: от отличия ИИ от обычной программы до проверки ответа чат-бота.</p>
+      <a class="module-link" href="./nir-praktikum/">Проверка выводов ИИ <span aria-hidden="true">→</span></a>
     </header>
 
     <div class="group">
