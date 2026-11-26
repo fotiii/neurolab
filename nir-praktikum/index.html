@@ -4,128 +4,206 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Интерактивный практикум для студентов. Сверьте ответ GigaChat с источником и соберите аналитическую карточку.">
-  <meta name="theme-color" content="#f3f1e8">
+  <meta name="theme-color" content="#f5f5f7">
   <title>Сверка — практикум по проверке ответов ИИ</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f3f1e8;
-      --white: #fffefa;
-      --ink: #1d2722;
-      --muted: #52605a;
-      --rule: #d7dad0;
-      --accent: #d8ef93;
-      --forest: #233b30;
-      --success: #e8f4d0;
-      --attention: #fff0d6;
-      font: 16px/1.53 "Segoe UI", "Arial", sans-serif;
+      --paper: #f5f5f7;
+      --surface: #fff;
+      --ink: #1d1d1f;
+      --muted: #565662;
+      --rule: #e3e3e8;
+      --accent: #0066cc;
+      --accent-hover: #0056ad;
+      --soft-blue: #eef5ff;
+      --positive: #ebf7ef;
+      --caution: #fff3e1;
+      --radius: 28px;
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     }
+
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background: var(--paper); }
+    html { scroll-padding-top: 20px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
     button, select, textarea { font: inherit; }
     button { cursor: pointer; }
     h1, h2, h3, p { margin: 0; }
-    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.05; }
-    h1 { font-size: clamp(2.65rem, 6.6vw, 5.65rem); letter-spacing: -.075em; max-width: 13ch; }
-    h2 { font-size: clamp(1.95rem, 3.2vw, 2.85rem); letter-spacing: -.055em; }
-    h3 { font-size: 1.03rem; }
-    button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visible,
-    summary:focus-visible, input:focus-visible { outline: 3px solid #547532; outline-offset: 3px; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:hover { color: var(--accent-hover); }
+    :focus-visible { outline: 3px solid #0066cc; outline-offset: 4px; }
     [hidden] { display: none !important; }
-    .wrap { max-width: 1256px; padding-inline: clamp(18px, 4vw, 54px); margin-inline: auto; }
-    .top { min-height: 69px; display: flex; justify-content: space-between; align-items: center; gap: 14px; border-bottom: 1px solid var(--rule); }
-    .brand { display: flex; align-items: center; gap: 11px; font-size: 1.08rem; font-weight: 750; letter-spacing: -.025em; }
-    .mark { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--forest); color: var(--accent); }
-    .top-meta { color: var(--muted); font-size: .85rem; text-align: right; }
-    .hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .8fr); gap: clamp(24px, 5vw, 78px); align-items: end; padding-block: clamp(35px, 6vw, 76px) clamp(30px, 5vw, 58px); }
-    .eyebrow { font-size: .75rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 750; color: var(--muted); margin-block-end: 14px; }
-    .hero-card { border-radius: 20px; padding: 22px 24px; background: var(--accent); display: grid; gap: 9px; }
-    .hero-card p { color: #263d2d; max-width: 34ch; }
-    .time { font-weight: 750; color: #24352b; font-size: .83rem; }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 7px; background: #e5e7db; border-radius: 17px; margin-block-end: 19px; }
-    .step { border: 0; background: transparent; padding: 13px 10px; border-radius: 11px; text-align: center; font-weight: 650; color: #394840; }
-    .step[aria-current="step"] { background: var(--forest); color: #fff; }
-    .step-number { margin-inline-end: 6px; font-variant-numeric: tabular-nums; opacity: .8; }
-    .layout { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.16fr); align-items: start; gap: 17px; }
-    .panel { padding: clamp(19px, 3vw, 33px); border: 1px solid var(--rule); border-radius: 21px; background: var(--white); min-width: 0; }
-    .source { background: var(--forest); color: #f7fbef; border-color: var(--forest); position: sticky; top: 14px; }
-    .source .eyebrow, .source .intro { color: #d0e0cb; }
-    .intro { color: var(--muted); margin-block: 11px 20px; }
+    .wrap { max-width: 1264px; padding-inline: clamp(18px, 4vw, 52px); margin-inline: auto; }
+
+    .site-header { background: #fff; border-bottom: 1px solid #e8e8ed; }
+    .top { min-height: 60px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 1.13rem; font-weight: 680; letter-spacing: -.04em; color: var(--ink); text-decoration: none; }
+    .brand:hover { color: var(--ink); }
+    .mark { width: 30px; height: 30px; display: inline-grid; place-items: center; border-radius: 9px; color: #fff; background: linear-gradient(155deg, #337ff0, #0053c2); }
+    .mark::after { content: ""; width: 12px; height: 7px; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+    .top-nav { display: flex; justify-content: flex-end; align-items: center; gap: clamp(12px, 3vw, 28px); }
+    .top-nav a { display: inline-flex; align-items: center; min-height: 44px; color: #494951; font-size: .85rem; text-decoration: none; }
+    .top-nav a:hover { color: var(--accent); }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      text-align: center;
+      border-bottom: 1px solid #e5e9f4;
+      background: radial-gradient(ellipse at 50% 10%, #fff 5%, #fbfcff 54%, transparent 76%),
+      radial-gradient(ellipse at 24% 100%, #d8eaff 0%, transparent 59%),
+      radial-gradient(ellipse at 80% 100%, #e8defc 0%, transparent 55%), #f5f7fc;
+    }
+    .hero::after {
+      content: "";
+      z-index: -1;
+      position: absolute;
+      left: 50%;
+      bottom: -155px;
+      translate: -50% 0;
+      width: min(1120px, 130vw);
+      height: 235px;
+      border-radius: 50%;
+      background: linear-gradient(100deg, #88bbfa55, #d0daff80 49%, #c3a9ed55);
+      filter: blur(48px);
+      pointer-events: none;
+    }
+    .hero-inner { padding-block: clamp(44px, 6vw, 82px) clamp(47px, 6.7vw, 90px); }
+    .eyebrow { color: var(--accent); font-size: .81rem; font-weight: 680; letter-spacing: .035em; margin-bottom: 10px; }
+    .hero h1 {
+      font-size: clamp(3.1rem, 7vw, 6.55rem);
+      font-weight: 720;
+      letter-spacing: -.072em;
+      line-height: .96;
+      text-wrap: balance;
+    }
+    .hero h1 span { display: block; color: #245cbe; }
+    @supports (background-clip: text) {
+      .hero h1 span { background: linear-gradient(93deg, #075abf 25%, #5345a1 75%); color: transparent; background-clip: text; padding: 0 .025em .09em; }
+    }
+    .hero-lead { max-width: 43ch; margin: 16px auto 22px; color: #42424b; font-size: clamp(1.04rem, 2.1vw, 1.35rem); line-height: 1.4; text-wrap: pretty; }
+    .hero-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px 19px; }
+    .time { color: var(--muted); font-size: .88rem; }
+
+    .workspace { padding-block: clamp(22px, 3.8vw, 44px) 25px; }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 5px; background: #e8e8ed; border-radius: 16px; margin-bottom: 18px; }
+    .step { display: flex; justify-content: center; align-items: center; gap: 7px; padding: 12px 9px; min-height: 46px; border: 0; border-radius: 12px; background: transparent; color: #51515a; font-size: .92rem; font-weight: 620; }
+    .step:hover { color: var(--ink); background: #ffffff70; }
+    .step[aria-current="step"] { background: var(--surface); color: var(--ink); box-shadow: 0 2px 5px #11111b13; }
+    .step-number { color: #5c5c6b; font-size: .78rem; font-variant-numeric: tabular-nums; }
+    .step[aria-current="step"] .step-number { color: var(--accent); }
+    .layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.16fr); align-items: start; gap: 17px; }
+    .panel { padding: clamp(21px, 3.2vw, 36px); border: 1px solid #ebebef; border-radius: var(--radius); background: var(--surface); min-width: 0; box-shadow: 0 12px 36px #16162407; }
+    .source { position: sticky; top: 16px; background: linear-gradient(150deg, #fff 32%, #f8faff); }
+    h2 { font-size: clamp(1.85rem, 3.15vw, 2.9rem); font-weight: 680; line-height: 1.08; letter-spacing: -.055em; text-wrap: balance; }
+    .source h2 { font-size: clamp(1.76rem, 3vw, 2.48rem); }
+    h3 { font-size: 1.02rem; font-weight: 670; letter-spacing: -.018em; }
+    .intro { color: var(--muted); margin-block: 11px 20px; text-wrap: pretty; }
     .evidence { list-style: none; padding: 0; margin: 0; }
-    .evidence li { display: grid; grid-template-columns: 35px minmax(0, 1fr); gap: 12px; align-items: start; border-top: 1px solid #53705e; padding-block: 13px; }
-    .tag { color: var(--accent); font-weight: 750; font-variant-numeric: tabular-nums; }
-    .source details { border-top: 1px solid #53705e; padding-block-start: 13px; }
+    .evidence li { display: grid; grid-template-columns: 31px minmax(0, 1fr); gap: 11px; align-items: start; border-top: 1px solid var(--rule); padding-block: 14px; }
+    .tag { display: grid; place-items: center; min-height: 28px; border-radius: 8px; background: var(--soft-blue); color: #0758b2; font-size: .78rem; font-weight: 680; font-variant-numeric: tabular-nums; }
+    .source details { border-top: 1px solid var(--rule); padding-top: 14px; font-size: .92rem; }
     details + details { margin-top: 12px; }
-    summary { cursor: pointer; font-weight: 650; }
+    summary { cursor: pointer; font-weight: 650; color: var(--ink); }
     details > p, details > dl { margin-block: 8px 0; }
+    .mobile-link { display: none; }
+
     .claim { padding: 18px 0; border-top: 1px solid var(--rule); }
     .claim h3 { margin-bottom: 4px; }
     .claim-text { margin-bottom: 12px; }
     .small { font-size: .87rem; color: var(--muted); }
-    .controls { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: end; gap: 10px; }
-    label, legend { font-weight: 650; }
+    .controls { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); align-items: end; gap: 12px; }
+    label, legend { font-weight: 620; }
     fieldset { border: 0; margin: 0; min-width: 0; padding: 0; }
-    legend { margin-bottom: 4px; padding: 0; }
-    .evidence-picker { display: flex; gap: 5px; flex-wrap: wrap; }
-    .chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--rule); border-radius: 8px; padding: 5px; font-size: .78rem; min-height: 33px; cursor: pointer; }
-    .chip:has(:checked) { background: var(--success); border-color: #839658; }
-    input[type="checkbox"] { margin: 0; accent-color: var(--forest); }
-    select, textarea { display: block; width: 100%; color: var(--ink); border: 1px solid #aeb9ac; border-radius: 8px; padding: 7px 8px; background: var(--white); }
-    select { margin-top: 4px; font-size: .85rem; }
-    textarea { min-height: 125px; resize: vertical; margin: 7px 0 17px; }
+    legend { margin-bottom: 6px; padding: 0; }
+    .evidence-picker { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 5px 8px; border: 1px solid #dbdbe2; border-radius: 10px; color: #42424b; font-size: .77rem; cursor: pointer; }
+    .chip:hover { background: #f6f7fa; }
+    .chip:has(:checked) { background: var(--soft-blue); border-color: #9dbcf2; color: #064e9b; }
+    input[type="checkbox"] { margin: 0; accent-color: var(--accent); }
+    select, textarea { display: block; width: 100%; color: var(--ink); border: 1px solid #c8c8d2; border-radius: 10px; padding: 8px 10px; background: var(--surface); }
+    select { min-height: 44px; margin-top: 6px; font-size: .84rem; }
+    textarea { min-height: 129px; resize: vertical; margin: 8px 0 17px; }
+    textarea::placeholder { color: #646471; opacity: 1; }
     .row { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
-    .button { border: 1px solid var(--forest); border-radius: 10px; padding: 9px 14px; background: var(--forest); color: #fff; font-weight: 650; }
-    .button.secondary { background: transparent; color: var(--forest); }
-    .notice { margin-top: 10px; padding: 9px 11px; border-radius: 8px; background: var(--attention); }
-    .notice.ok { background: var(--success); }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid transparent; border-radius: 999px; padding: 9px 17px; background: var(--accent); color: #fff; text-align: center; text-decoration: none; font-weight: 620; }
+    .button:hover { background: var(--accent-hover); color: #fff; }
+    .button.secondary { background: var(--soft-blue); color: #065cb9; }
+    .button.secondary:hover { background: #daeaff; }
+    .notice { margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: var(--caution); color: #593914; }
+    .notice.ok { background: var(--positive); color: #25513a; }
     .running { color: var(--muted); margin-top: 13px; font-size: .86rem; }
-    .quote { border-inline-start: 3px solid #81994c; padding: 4px 0 4px 13px; margin-bottom: 17px; color: #34443b; }
-    .checklist { display: grid; gap: 9px; }
+    .quote { border-inline-start: 3px solid #71a6ef; padding: 8px 0 8px 14px; margin-bottom: 17px; color: #3b3b48; }
+    .checklist { display: grid; gap: 9px; margin-top: 12px; }
     .checklist label { display: flex; align-items: flex-start; gap: 8px; font-weight: 400; }
     .checklist input { margin-top: .35em; }
-    .sample { padding: 13px 15px; background: #edf2e8; border-radius: 12px; margin-top: 15px; }
-    .score { font: 400 2.8rem/1 Georgia, serif; margin-bottom: 12px; letter-spacing: -.06em; }
-    .teacher { margin-top: 24px; padding: 16px 21px; border-top: 1px solid var(--rule); }
+    .sample { padding: 13px 15px; background: #f4f6fb; border-radius: 13px; margin-top: 15px; }
+    .score { font-size: 3.1rem; line-height: 1; font-weight: 670; color: var(--accent); margin-bottom: 18px; letter-spacing: -.07em; font-variant-numeric: tabular-nums; }
+    #answer-preview { margin-top: 5px; overflow-wrap: anywhere; }
+    .teacher { margin-top: 17px; padding: 18px 23px; border: 1px solid #ebebef; border-radius: 17px; background: var(--surface); }
     .teacher dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 7px 14px; }
     .teacher dt { font-weight: 650; }
-    .teacher dd { margin: 0; }
-    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 7px 16px; border-top: 1px solid var(--rule); padding-block: 16px 26px; color: var(--muted); font-size: .83rem; }
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; align-items: start; gap: 17px; }
-      .hero-card { max-width: 500px; }
+    .teacher dd { margin: 0; color: #494951; }
+    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 7px 16px; border-top: 1px solid var(--rule); padding-block: 17px 26px; color: var(--muted); font-size: .82rem; }
+
+    @media (max-width: 900px) {
+      .controls { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 740px) {
       .layout { grid-template-columns: 1fr; }
       .source { position: static; }
+      .controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .mobile-link { display: inline-flex; font-size: .86rem; margin-block: 12px 0; }
+      .stage-panel > .mobile-link { margin: 0 0 12px; }
     }
-    @media (max-width: 415px) {
-      .step { font-size: .83rem; padding-inline: 3px; }
-      .step-number { margin-inline-end: 2px; }
+    @media (max-width: 470px) {
+      .top { min-height: 52px; }
+      .hero h1 { font-size: clamp(2.65rem, 10.1vw, 3.3rem); }
+      .hero-lead { margin-top: 13px; }
+      .hero-actions { row-gap: 9px; }
+      .steps { gap: 2px; margin-bottom: 13px; }
+      .step { padding-inline: 5px; gap: 4px; font-size: .79rem; }
+      .step-number { font-size: .72rem; }
+      .layout { gap: 13px; }
+      .panel { border-radius: 21px; }
       .controls { grid-template-columns: 1fr; }
+    }
+    @media (forced-colors: active) {
+      .hero h1 span { color: CanvasText; background: none; }
+      .step[aria-current="step"] { outline: 2px solid Highlight; outline-offset: -2px; }
     }
     @media print {
       body { background: #fff; }
-      .top, .hero, .steps, .source, .row, .teacher, footer { display: none; }
+      .site-header, .hero, .steps, .source, .row, .teacher, .mobile-link, footer { display: none; }
       .layout { display: block; }
-      .panel { border: 0; padding: 0; }
+      .panel { border: 0; box-shadow: none; padding: 0; }
     }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <header class="top">
-      <div class="brand"><span class="mark" aria-hidden="true">✓</span> Сверка</div>
-      <div class="top-meta">Учебная практика · АлтГПУ</div>
-    </header>
-    <main>
+<body id="top">
+  <header class="site-header">
+    <div class="wrap top">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span> Сверка</a>
+      <nav class="top-nav" aria-label="Навигация по странице">
+        <a href="#practice">Практикум</a>
+        <a href="#teacher-plan" data-teacher>Ведущему</a>
+      </nav>
+    </div>
+  </header>
+  <main>
       <section class="hero" aria-labelledby="title">
-        <div>
+        <div class="wrap hero-inner">
           <p class="eyebrow">Практикум для студентов</p>
-          <h1 id="title">Как проверять выводы ИИ</h1>
-        </div>
-        <div class="hero-card">
-          <span class="time">50 минут с ведущим</span>
-          <p>Сверьте утверждения с источником, исправьте вывод GigaChat и сохраните аналитическую карточку.</p>
+          <h1 id="title">Как проверять <span>выводы ИИ</span></h1>
+          <p class="hero-lead">Сопоставьте ответ GigaChat с научным текстом и сделайте вывод, который подтверждают данные.</p>
+          <div class="hero-actions">
+            <a class="button" href="#practice">К практикуму</a>
+            <span class="time">50 минут с ведущим</span>
+          </div>
         </div>
       </section>
+    <div class="wrap workspace" id="practice">
       <nav class="steps" aria-label="Этапы практикума">
         <button class="step" type="button" data-step="0" aria-controls="audit" aria-current="step"><span class="step-number">01</span> Сверка</button>
         <button class="step" type="button" data-step="1" aria-controls="conclusion"><span class="step-number">02</span> Вывод</button>
@@ -141,8 +219,10 @@
             <summary>Запрос, отправленный в GigaChat</summary>
             <p>Составь аналитическую карточку строго по фрагменту. Создай четыре строки: выборка, измеряемое действие, наблюдаемый результат и ограничения. В каждой строке запиши одно утверждение, укажи номер и короткую цитату из предложения. Сохрани исходные числа. Сформулируй итог в двух предложениях. Если сведений недостаточно, напиши, чего именно не хватает.</p>
           </details>
+          <a class="mobile-link" href="#stage">К заданию ↓</a>
         </aside>
-        <div class="panel">
+        <div class="panel stage-panel" id="stage">
+          <a class="mobile-link" href="#source-title">К исходному тексту ↑</a>
           <section id="audit" aria-labelledby="audit-title">
             <h2 id="audit-title" tabindex="-1">Сверьте утверждения</h2>
             <p class="intro">Для каждой формулировки отметьте предложения источника и выберите оценку. Формулировки в упражнении адаптированы для тренировки.</p>
@@ -188,7 +268,7 @@
           </section>
         </div>
       </div>
-      <details class="teacher">
+      <details class="teacher" id="teacher-plan">
         <summary>План занятия для ведущего</summary>
         <dl>
           <dt>0–5 мин</dt><dd>Покажите учебный кейс и обсудите, позволяет ли он оценить эффективность занятия.</dd>
@@ -199,9 +279,11 @@
           <dt>43–50 мин</dt><dd>Предложите каждому написать итог в двух предложениях и сравнить его с примером.</dd>
         </dl>
       </details>
-    </main>
-    <footer><span>Как проверять выводы ИИ по научному тексту</span><span id="storage-note">Ответы сохраняются в этом браузере</span></footer>
-    <noscript><p>Для выполнения заданий включите JavaScript в браузере.</p></noscript>
+      <noscript><p>Для выполнения заданий включите JavaScript в браузере.</p></noscript>
+    </div>
+  </main>
+  <div class="wrap">
+    <footer><span>Учебная практика · АлтГПУ</span><span id="storage-note">Ответы сохраняются в этом браузере</span></footer>
   </div>
   <script>
     "use strict";
@@ -413,6 +495,9 @@
     }
 
     tabs.forEach(tab => tab.addEventListener("click", () => go(Number(tab.dataset.step))));
+    document.querySelectorAll("[data-teacher]").forEach(link => link.addEventListener("click", () => {
+      $("teacher-plan").open = true;
+    }));
     document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => go(Number(button.dataset.go))));
     $("check").addEventListener("click", () => {
       checked = true;
