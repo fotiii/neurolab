@@ -19,25 +19,30 @@
       --blue: #00578f;
       --blue-hover: #004574;
       --navy: #143957;
-      --light-blue: #d5e7f6;
+      --light-blue: #e8f1f8;
       font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     body { margin: 0; background: var(--paper); color: var(--ink); }
     a { color: var(--blue); text-underline-offset: .2em; }
-    a:focus-visible, #anketa:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    a:focus-visible, button:focus-visible, #anketa:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 4px;
+    }
     .wrap { width: min(1080px, calc(100% - 64px)); margin-inline: auto; }
     .masthead { border-bottom: 1px solid var(--line); background: var(--white); }
     .masthead .wrap { display: flex; align-items: center; min-height: 62px; gap: 15px; }
     .wordmark { color: var(--blue); font-size: 1.15rem; font-weight: 750; letter-spacing: -.025em; }
     .project { padding-inline-start: 15px; border-inline-start: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
-    .hero {
+    .experience {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(210px, 25vw, 276px);
-      align-items: end;
-      gap: clamp(28px, 5vw, 72px);
-      padding-block: clamp(38px, 5vw, 58px) 34px;
+      grid-template-columns: minmax(0, 1fr) clamp(230px, 26vw, 286px);
+      grid-template-areas: "hero guide" "form guide";
+      column-gap: clamp(22px, 3.8vw, 50px);
+      align-items: start;
     }
+    .hero { grid-area: hero; min-width: 0; padding-block: clamp(38px, 5vw, 58px) 29px; }
     .context { margin: 0 0 14px; color: var(--blue); font-size: .875rem; font-weight: 650; }
     h1 { max-width: 22ch; margin: 0; font-size: clamp(2.55rem, 4.7vw, 3.8rem); font-weight: 700; line-height: 1.06; letter-spacing: -.047em; text-wrap: balance; }
     .intro { max-width: 36rem; margin: 19px 0 0; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.22rem); line-height: 1.5; }
@@ -55,39 +60,164 @@
       text-decoration: none;
     }
     .button:hover { background: var(--blue-hover); }
-    .facts { margin: 0; padding: 6px 21px; border-radius: 15px; background: var(--navy); color: var(--white); }
-    .facts > div { padding-block: 12px; }
-    .facts > div + div { border-top: 1px solid #496680; }
-    .facts dt { margin-bottom: 2px; color: var(--light-blue); font-size: .8rem; }
-    .facts dd { margin: 0; font-size: 1.05rem; font-weight: 650; }
+    .facts { display: flex; flex-wrap: wrap; gap: 5px 16px; margin: 17px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .87rem; font-weight: 600; }
+    .facts li + li { padding-inline-start: 16px; border-inline-start: 1px solid #abb9c5; }
+    .guide { grid-area: guide; align-self: stretch; min-width: 0; padding-block: clamp(38px, 5vw, 58px) 44px; }
+    .guide-panel { position: sticky; top: 20px; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+    .scene {
+      --lean-x: 0deg;
+      --lean-y: 0deg;
+      --roll: 0deg;
+      --art-scale: 1;
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 194px;
+      isolation: isolate;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 59% 31%, #285c7e, var(--navy) 74%);
+      perspective: 620px;
+    }
+    .scene::before {
+      position: absolute;
+      width: 184px;
+      height: 100px;
+      content: "";
+      background: radial-gradient(ellipse, #081d2e99, transparent 70%);
+      transform: translate(-6px, 48px) rotate(-8deg) scale(var(--art-scale));
+    }
+    .stack {
+      position: relative;
+      z-index: 1;
+      width: 116px;
+      height: 74px;
+      pointer-events: none;
+      transform: scale(var(--art-scale)) rotateX(calc(53deg + var(--lean-x))) rotateY(var(--lean-y)) rotateZ(calc(-31deg + var(--roll)));
+      transform-style: preserve-3d;
+      transition: transform 230ms ease-out;
+    }
+    .book {
+      --lift: 0px;
+      --pull: 0px;
+      position: absolute;
+      inset: 0;
+      transform: translate3d(calc(var(--x) + var(--pull)), var(--y), calc(var(--z) + var(--lift)));
+      transform-style: preserve-3d;
+      transition: transform 260ms ease-out;
+    }
+    .book--lower { --x: -18px; --y: 16px; --z: -25px; --paper-tone: #c5ddf5; --pages: #89aeca; --binding: #557fa4; --rule: #6590b4; }
+    .book--middle { --x: 2px; --y: 5px; --z: 0px; --paper-tone: #b6e4d7; --pages: #79b4a9; --binding: #518f86; --rule: #5a988c; }
+    .book--upper { --x: 18px; --y: -12px; --z: 23px; --paper-tone: #f5dfb2; --pages: #c7a674; --binding: #a58251; --rule: #a47d4f; }
+    .book::before, .book::after { position: absolute; content: ""; }
+    .book::before {
+      inset: auto 0 0;
+      height: 10px;
+      background: repeating-linear-gradient(to bottom, var(--pages) 0 2px, var(--binding) 2px 3px);
+      transform: rotateX(-90deg);
+      transform-origin: bottom;
+    }
+    .book::after {
+      inset: 0 0 0 auto;
+      width: 10px;
+      background: var(--binding);
+      transform: rotateY(90deg);
+      transform-origin: right;
+    }
+    .book-cover {
+      position: absolute;
+      inset: 0;
+      border: 1px solid #fff9;
+      border-radius: 5px;
+      background: linear-gradient(90deg, var(--binding) 0 9px, var(--paper-tone) 9px);
+      transform: translateZ(10px);
+    }
+    .book-cover::after {
+      position: absolute;
+      inset: 19px 16px auto 24px;
+      height: 22px;
+      content: "";
+      background: linear-gradient(var(--rule), var(--rule)) 0 1px / 70% 2px no-repeat,
+        linear-gradient(var(--rule), var(--rule)) 0 10px / 100% 1px no-repeat,
+        linear-gradient(var(--rule), var(--rule)) 0 18px / 82% 1px no-repeat;
+      opacity: .73;
+    }
+    .scene[data-chapter="about"] .book--upper,
+    .scene[data-chapter="programs"] .book--middle,
+    .scene[data-chapter="choice"] .book--lower { --lift: 13px; --pull: 13px; }
+    .guide-copy { padding: 14px; }
+    .guide-copy h2 { margin: 0 0 9px; font-size: .92rem; }
+    .chapter-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
+    .chapter-buttons button {
+      min-height: 36px;
+      padding: 5px 7px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: .78rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .chapter-buttons button:hover { background: var(--paper); color: var(--blue); }
+    .chapter-buttons button[aria-pressed="true"] { border-color: #b9d1e4; background: var(--light-blue); color: var(--blue-hover); }
+    .guide-copy p { min-height: 3em; margin: 8px 0 0; color: var(--muted); font-size: .84rem; line-height: 1.5; }
     .form {
-      scroll-margin-top: 16px;
-      max-width: 900px;
-      margin-inline: auto;
+      grid-area: form;
+      min-width: 0;
+      scroll-margin-top: 9px;
       margin-bottom: 44px;
       background: var(--white);
       border: 1px solid var(--line);
       border-radius: 17px;
     }
     .form-head {
+      position: sticky;
+      z-index: 2;
+      top: 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 5px 16px;
-      padding: 17px clamp(15px, 3vw, 30px);
+      padding: 10px clamp(13px, 2.4vw, 24px);
       border-bottom: 1px solid var(--line);
+      border-radius: 16px 16px 0 0;
+      background: var(--white);
     }
     .form-head h2 { margin: 0; font-size: 1.17rem; line-height: 1.25; }
     .form-link { display: inline-flex; align-items: center; gap: .35em; min-height: 36px; font-size: .875rem; font-weight: 600; }
+    .reading {
+      display: flex;
+      flex: 1 0 100%;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: .75rem;
+    }
+    .reading progress {
+      appearance: none;
+      flex: 1;
+      height: 4px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--light-blue);
+      color: var(--blue);
+      accent-color: var(--blue);
+    }
+    .reading progress::-webkit-progress-bar { border-radius: 8px; background: var(--light-blue); }
+    .reading progress::-webkit-progress-value { border-radius: 8px; background: var(--blue); }
+    .reading progress::-moz-progress-bar { border-radius: 8px; background: var(--blue); }
     .form iframe { display: block; width: min(744px, calc(100% - 44px)); margin-inline: auto; border: 0; }
     .footer { padding-block: 16px 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
     .footer p { margin: 0; }
-    @media (max-width: 760px) {
-      .hero { grid-template-columns: 1fr; gap: 22px; padding-block: 31px 24px; }
-      .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; }
-      .facts > div { padding: 11px 12px; }
-      .facts > div + div { border-top: 0; border-inline-start: 1px solid #496680; }
+    @media (max-width: 780px) {
+      .experience { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "guide" "form"; }
+      .hero { padding-block: 32px 22px; }
+      .guide { padding-block: 0 18px; }
+      .guide-panel { position: static; display: grid; grid-template-columns: clamp(112px, 30%, 178px) minmax(0, 1fr); }
+      .scene { --art-scale: .68; min-height: 118px; }
     }
     @media (max-width: 480px) {
       .wrap { width: calc(100% - 32px); }
@@ -96,12 +226,17 @@
       h1 { font-size: clamp(2rem, 9.4vw, 2.7rem); }
       .intro { margin-top: 13px; }
       .button { min-height: 44px; margin-top: 17px; }
-      .facts { border-radius: 11px; }
-      .facts > div { padding-inline: 9px; }
-      .facts dd { font-size: clamp(.8rem, 3.4vw, .98rem); }
+      .facts { column-gap: 9px; margin-top: 13px; font-size: .8rem; }
+      .facts li + li { padding-inline-start: 9px; }
+      .chapter-buttons { gap: 2px; }
+      .chapter-buttons button { min-height: 42px; }
+      .guide-copy { padding: 10px; }
       .form { margin-bottom: 27px; }
       .form-head { padding-block: 9px; }
       .form iframe { width: calc(100% - 18px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stack, .book { transition: none; }
     }
   </style>
 </head>
@@ -112,24 +247,45 @@
       <span class="project">Учебный проект</span>
     </div>
   </header>
-  <main class="wrap">
+  <main class="wrap experience">
     <section class="hero" aria-labelledby="page-title">
       <div>
         <p class="context">Профориентационный опрос</p>
         <h1 id="page-title">Какие направления АлтГПУ тебе интересны?</h1>
         <p class="intro">Помоги понять, какие программы набора 2027 года интересуют школьников и что им важно знать перед выбором.</p>
+        <ul class="facts" aria-label="Об опросе">
+          <li>9–11 классы</li>
+          <li>Около 5 минут</li>
+          <li>По желанию</li>
+        </ul>
         <a class="button" href="#anketa">Перейти к анкете <span aria-hidden="true">↓</span></a>
       </div>
-      <dl class="facts" aria-label="Об опросе">
-        <div><dt>Для кого</dt><dd>9–11 классы</dd></div>
-        <div><dt>Время</dt><dd>Около 5 минут</dd></div>
-        <div><dt>Участие</dt><dd>По желанию</dd></div>
-      </dl>
     </section>
+    <aside class="guide" aria-labelledby="guide-title">
+      <div class="guide-panel">
+        <div class="scene" data-chapter="about" aria-hidden="true">
+          <div class="stack">
+            <div class="book book--lower"><span class="book-cover"></span></div>
+            <div class="book book--middle"><span class="book-cover"></span></div>
+            <div class="book book--upper"><span class="book-cover"></span></div>
+          </div>
+        </div>
+        <div class="guide-copy">
+          <h2 id="guide-title">Что в анкете</h2>
+          <div class="chapter-buttons" role="group" aria-label="Части анкеты" hidden>
+            <button type="button" data-chapter="about" aria-pressed="true">О себе</button>
+            <button type="button" data-chapter="programs" aria-pressed="false">Направления</button>
+            <button type="button" data-chapter="choice" aria-pressed="false">Поступление</button>
+          </div>
+          <p id="chapter-description" aria-live="polite">Класс, планы после школы и знакомство с АлтГПУ.</p>
+        </div>
+      </div>
+    </aside>
     <section class="form" id="anketa" aria-labelledby="form-title" tabindex="-1">
       <div class="form-head">
         <h2 id="form-title">Анкета</h2>
         <a class="form-link" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Открыть в Яндекс Формах <span aria-hidden="true">↗</span></a>
+        <label class="reading" hidden>Прокрутка анкеты <progress id="scroll-progress" max="100" value="0"></progress></label>
       </div>
       <iframe id="survey" title="Профориентационная анкета в Яндекс Формах"
         name="ya-form-6b1663fb97a377530e562df7" src="https://forms.yandex.ru/u/6b1663fb97a377530e562df7?iframe=1"
@@ -139,5 +295,66 @@
   <footer class="footer">
     <div class="wrap"><p>Опрос проводится в рамках производственной практики АлтГПУ.</p></div>
   </footer>
+  <script>
+    const descriptions = {
+      about: 'Класс, планы после школы и знакомство с АлтГПУ.',
+      programs: 'Какие направления интересны и какое ты рассмотрел бы первым.',
+      choice: 'Что важно при выборе программы и где искать информацию.'
+    };
+
+    const scene = document.querySelector('.scene');
+    const controls = document.querySelector('.chapter-buttons');
+    const buttons = controls.querySelectorAll('button');
+    const description = document.getElementById('chapter-description');
+    const meter = document.getElementById('scroll-progress');
+    const frame = document.getElementById('survey');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const chapter = button.dataset.chapter;
+        if (scene.dataset.chapter === chapter) return;
+        scene.dataset.chapter = chapter;
+        description.textContent = descriptions[chapter];
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+      });
+    }
+    controls.hidden = false;
+
+    scene.addEventListener('pointermove', (event) => {
+      if (reducedMotion.matches || !finePointer.matches) return;
+      const box = scene.getBoundingClientRect();
+      scene.style.setProperty('--lean-x', `${(0.5 - (event.clientY - box.top) / box.height) * 12}deg`);
+      scene.style.setProperty('--lean-y', `${((event.clientX - box.left) / box.width - 0.5) * 16}deg`);
+    });
+    scene.addEventListener('pointerleave', () => {
+      scene.style.removeProperty('--lean-x');
+      scene.style.removeProperty('--lean-y');
+    });
+
+    let updateQueued = false;
+    function updateProgress() {
+      updateQueued = false;
+      const bounds = frame.getBoundingClientRect();
+      const start = Math.min(140, window.innerHeight * 0.22);
+      const distance = Math.max(1, bounds.height - window.innerHeight + start);
+      const position = Math.min(1, Math.max(0, (start - bounds.top) / distance));
+      meter.value = Math.round(position * 100);
+      meter.parentElement.hidden = bounds.height < 500;
+      scene.style.setProperty('--roll', reducedMotion.matches ? '0deg' : `${position * 20}deg`);
+    }
+    function scheduleProgress() {
+      if (updateQueued) return;
+      updateQueued = true;
+      window.requestAnimationFrame(updateProgress);
+    }
+
+    window.addEventListener('scroll', scheduleProgress, {passive: true});
+    window.addEventListener('resize', scheduleProgress);
+    reducedMotion.addEventListener('change', scheduleProgress);
+    if ('ResizeObserver' in window) new ResizeObserver(scheduleProgress).observe(frame);
+    scheduleProgress();
+  </script>
 </body>
 </html>
