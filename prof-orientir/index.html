@@ -463,17 +463,22 @@
       ['Искусство и дизайн', 'Сравни живопись, графику, проектирование пространств и дизайн мультимедиа.']
     ];
     let catalogOpener;
+    let catalogScroll = 0;
 
     for (const link of document.querySelectorAll('[data-open-catalog]')) {
       link.addEventListener('click', (event) => {
         if (typeof catalog.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         catalogOpener = link;
+        catalogScroll = window.scrollY;
         catalog.showModal();
         catalog.scrollTop = 0;
       });
     }
-    catalog.addEventListener('close', () => catalogOpener?.focus({preventScroll: true}));
+    catalog.addEventListener('close', () => {
+      catalogOpener?.focus({preventScroll: true});
+      window.scrollTo({top: catalogScroll, behavior: 'instant'});
+    });
     for (const filter of catalogFilters) {
       filter.addEventListener('click', () => {
         const selected = filter.dataset.catalogFilter;
