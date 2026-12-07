@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Профориентационный опрос о направлениях подготовки АлтГПУ для учащихся 9–11 классов.">
+  <meta name="robots" content="noindex">
+  <title>Что дальше после школы? | Опрос о направлениях АлтГПУ</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f7fb;
+      --ink: #242a3a;
+      --muted: #505a76;
+      --line: #dce0eb;
+      --accent: #3547d0;
+      --wash: #e9ebff;
+      font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(1060px, calc(100% - 48px)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); background: #fff; }
+    header .wrap { display: flex; align-items: center; min-height: 66px; gap: 12px; }
+    .mark { width: 20px; height: 20px; flex: none; border: 5px solid var(--accent); border-radius: 50%; }
+    .brand { font-weight: 650; }
+    main { padding-block: 36px 56px; }
+    .hero {
+      min-height: 356px;
+      padding: clamp(24px, 6vw, 64px);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid #dfe3f8;
+      border-radius: 28px;
+      background: linear-gradient(128deg, #fff 15%, #edf0ff 70%, #e1e6ff);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 420px;
+      aspect-ratio: 1;
+      inset: -52px -112px auto auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fafbff 0 23%, #cbd4ff 23.2% 36%, #e2e8ff 36.2% 48%, #c4cffa 48.2% 48.7%, transparent 49% 59%, #c4cffa 59.2% 59.7%, transparent 60%);
+      opacity: .8;
+      pointer-events: none;
+    }
+    .audience { margin: 0 0 15px; color: var(--accent); font-weight: 650; }
+    h1 { max-width: 700px; margin: 0; font-size: clamp(2.4rem, 7vw, 5rem); line-height: 1.02; letter-spacing: -.055em; }
+    .intro { max-width: 520px; margin: 21px 0 0; color: var(--muted); font-size: clamp(1rem, 2.3vw, 1.2rem); }
+    .actions { display: flex; align-items: center; gap: 12px 20px; margin-top: 25px; flex-wrap: wrap; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; padding: 10px 19px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 650; text-decoration: none; }
+    .button:hover { background: #2939b2; }
+    .form {
+      margin-top: 24px;
+      padding: clamp(20px, 4vw, 36px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: #fff;
+    }
+    .form h2 { margin: 0 0 6px; font-size: 1.65rem; line-height: 1.2; }
+    .form p { margin: 0 0 14px; color: var(--muted); }
+    .form iframe { display: block; width: 100%; height: 980px; margin-top: 20px; border: 0; border-top: 1px solid var(--line); }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 18px 22px; font-size: .9rem; }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 28px); }
+      header .wrap { min-height: 56px; }
+      main { padding-block: 20px 36px; }
+      .hero { border-radius: 20px; min-height: auto; }
+      .hero::after { width: 300px; inset: -105px -150px auto auto; opacity: .45; }
+      .actions { align-items: flex-start; }
+      .form { padding-inline: 16px; }
+      .form iframe { height: 1040px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="brand">Профориентационный опрос</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="audience">Для учеников 9–11 классов</p>
+      <h1 id="page-title">Что дальше<br>после школы?</h1>
+      <p class="intro">Расскажи, какие направления АлтГПУ тебе интересны и что хотелось бы узнать об учёбе и поступлении.</p>
+      <div class="actions" id="form-actions" hidden>
+        <a class="button" href="#anketa">Перейти к анкете</a>
+        <a data-form-link>Открыть в Яндекс Формах</a>
+      </div>
+    </section>
+    <section class="form" id="anketa" aria-labelledby="form-title">
+      <h2 id="form-title">Анкета о выборе направления</h2>
+      <p>Участие добровольное. В анкете нет полей для имени и контактов.</p>
+      <p id="form-status" role="status">Ссылка для заполнения появится после подключения формы.</p>
+      <p id="form-fallback" hidden>Если анкета не отображается, <a data-form-link>открой её по прямой ссылке</a>.</p>
+      <iframe id="survey" title="Профориентационная анкета в Яндекс Формах" hidden></iframe>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">Учебный проект производственной практики АлтГПУ</div>
+  </footer>
+  <script>
+    const formLink = '__YANDEX_FORM_URL__';
+    if (/^https:\/\/forms\.yandex\.ru\/u\/[a-z\d]+\/?$/i.test(formLink)) {
+      const embeddedForm = new URL(formLink);
+      embeddedForm.searchParams.set('iframe', '1');
+
+      for (const link of document.querySelectorAll('[data-form-link]')) {
+        link.href = formLink;
+      }
+
+      const frame = document.getElementById('survey');
+      frame.src = embeddedForm.href;
+      frame.hidden = false;
+      document.getElementById('form-actions').hidden = false;
+      document.getElementById('form-fallback').hidden = false;
+      document.getElementById('form-status').hidden = true;
+    }
+  </script>
+</body>
+</html>
