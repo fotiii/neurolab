@@ -23,6 +23,7 @@
       font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
+    html { scrollbar-gutter: stable; }
     [hidden] { display: none !important; }
     body { margin: 0; background: var(--paper); color: var(--ink); }
     a { color: var(--blue); text-underline-offset: .2em; }
@@ -63,7 +64,8 @@
     .facts { display: flex; flex-wrap: wrap; gap: 5px 16px; margin: 17px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .87rem; font-weight: 600; }
     .facts li + li { padding-inline-start: 16px; border-inline-start: 1px solid #abb9c5; }
     .guide { grid-area: guide; align-self: stretch; min-width: 0; padding-block: clamp(38px, 5vw, 58px) 44px; }
-    .guide-panel { position: sticky; top: 20px; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+    .guide-rail { position: sticky; top: 20px; display: grid; gap: 12px; }
+    .guide-panel { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
     .scene {
       --lean-x: 0deg;
       --lean-y: 0deg;
@@ -163,6 +165,26 @@
     .chapter-buttons button:hover { background: var(--paper); color: var(--blue); }
     .chapter-buttons button[aria-pressed="true"] { border-color: #b9d1e4; background: var(--light-blue); color: var(--blue-hover); }
     .guide-copy p { min-height: 3em; margin: 8px 0 0; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+    .catalog-teaser { overflow: hidden; border: 1px solid #c5d8e6; border-radius: 15px; background: #eaf3f9; }
+    .catalog-teaser a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 15px; color: var(--ink); text-decoration: none; }
+    .catalog-teaser a:hover { background: #deedf7; }
+    .catalog-teaser a:focus-visible { outline-offset: -5px; }
+    .catalog-teaser h2 { margin: 0; font-size: .94rem; }
+    .catalog-teaser p { margin: 2px 0 0; color: var(--muted); font-size: .8rem; }
+    .catalog-plus { display: grid; flex: none; place-items: center; width: 30px; height: 30px; border: 1px solid #b5cddd; border-radius: 50%; color: var(--blue); font-size: 1.13rem; }
+    .catalog-peek {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: grid-template-rows 260ms ease, opacity 200ms ease, transform 200ms ease, visibility 260ms;
+    }
+    .catalog-peek[data-visible="true"] { grid-template-rows: 1fr; opacity: 1; visibility: visible; transform: translateY(0); }
+    .catalog-peek > div { min-height: 0; overflow: hidden; }
+    .catalog-peek p { margin: 0 15px 13px; padding-top: 9px; border-top: 1px solid #c5d8e6; }
+    .catalog-peek strong { display: block; color: var(--ink); font-size: .83rem; }
+    .catalog-peek span { display: block; margin-top: 2px; }
     .form {
       grid-area: form;
       min-width: 0;
@@ -188,6 +210,8 @@
     }
     .form-head h2 { margin: 0; font-size: 1.17rem; line-height: 1.25; }
     .form-link { display: inline-flex; align-items: center; gap: .35em; min-height: 36px; font-size: .875rem; font-weight: 600; }
+    .form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 14px; }
+    .form-catalog { display: none; }
     .reading {
       display: flex;
       flex: 1 0 100%;
@@ -210,14 +234,64 @@
     .reading progress::-webkit-progress-value { border-radius: 8px; background: var(--blue); }
     .reading progress::-moz-progress-bar { border-radius: 8px; background: var(--blue); }
     .form iframe { display: block; width: min(744px, calc(100% - 44px)); margin-inline: auto; border: 0; }
+    html:has(.catalog[open]) { overflow: hidden; }
+    .catalog {
+      width: min(800px, calc(100% - 32px));
+      max-height: min(760px, calc(100% - 36px));
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--white);
+      color: var(--ink);
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    .catalog::backdrop { background: #142a3e94; }
+    .catalog-head {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 17px clamp(15px, 4vw, 29px) 13px;
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+    }
+    .catalog-head h2 { margin: 1px 0 0; font-size: clamp(1.37rem, 3.9vw, 1.8rem); line-height: 1.14; letter-spacing: -.025em; }
+    .catalog-head p { margin: 0; color: var(--blue); font-size: .8rem; font-weight: 650; }
+    .catalog-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--ink); cursor: pointer; font: 1.45rem/1 system-ui, sans-serif; }
+    .catalog-close:hover { background: var(--light-blue); }
+    .catalog-body { padding: 16px clamp(15px, 4vw, 29px) 24px; }
+    .catalog-intro { max-width: 62ch; margin: 0 0 10px; color: var(--muted); font-size: .91rem; }
+    .catalog-filters { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 19px; }
+    .catalog-filters button { min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--ink); cursor: pointer; font: inherit; font-size: .83rem; }
+    .catalog-filters button:hover { background: var(--paper); }
+    .catalog-filters button[aria-pressed="true"] { border-color: #b7cfe0; background: var(--light-blue); color: var(--blue-hover); font-weight: 650; }
+    .catalog-group + .catalog-group { margin-top: 20px; }
+    .catalog-group h3 { margin: 0 0 7px; color: var(--navy); font-size: 1.03rem; }
+    .catalog-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 236px), 1fr)); gap: 8px; margin: 0; }
+    .catalog-cards > div { min-width: 0; padding: 11px 12px; border: 1px solid var(--line); border-inline-start: 3px solid var(--group-accent, #779dbb); border-radius: 8px; background: var(--paper); }
+    [data-catalog-group="applied"] { --group-accent: #529686; }
+    [data-catalog-group="arts"] { --group-accent: #c39354; }
+    .catalog-cards dt { font-weight: 650; }
+    .catalog-cards dd { margin: 3px 0 0; color: var(--muted); font-size: .875rem; }
+    .catalog-sources { margin: 20px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+    .catalog-sources a { display: inline-block; margin: 3px 12px 0 0; }
     .footer { padding-block: 16px 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
     .footer p { margin: 0; }
     @media (max-width: 780px) {
       .experience { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "guide" "form"; }
       .hero { padding-block: 32px 22px; }
       .guide { padding-block: 0 18px; }
-      .guide-panel { position: static; display: grid; grid-template-columns: clamp(112px, 30%, 178px) minmax(0, 1fr); }
+      .guide-rail { position: static; gap: 8px; }
+      .guide-panel { display: grid; grid-template-columns: clamp(112px, 30%, 178px) minmax(0, 1fr); }
       .scene { --art-scale: .59; min-height: 118px; }
+      .catalog-peek { display: none; }
+      .form-catalog { display: inline-flex; }
+      .form-actions { gap: 0 10px; }
     }
     @media (max-width: 480px) {
       .wrap { width: calc(100% - 32px); }
@@ -234,9 +308,12 @@
       .form { margin-bottom: 27px; }
       .form-head { padding-block: 9px; }
       .form iframe { width: calc(100% - 18px); }
+      .form-link { font-size: .78rem; min-height: 32px; }
+      .catalog { width: calc(100% - 18px); max-height: calc(100% - 22px); }
+      .catalog-head { padding-block-start: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .stack, .book { transition: none; }
+      .stack, .book, .catalog-peek { transition: none; }
     }
   </style>
 </head>
@@ -261,30 +338,47 @@
         <a class="button" href="#anketa">Перейти к анкете <span aria-hidden="true">↓</span></a>
       </div>
     </section>
-    <aside class="guide" aria-labelledby="guide-title">
-      <div class="guide-panel">
-        <div class="scene" data-chapter="about" aria-hidden="true">
-          <div class="stack">
-            <div class="book book--lower"><span class="book-cover"></span></div>
-            <div class="book book--middle"><span class="book-cover"></span></div>
-            <div class="book book--upper"><span class="book-cover"></span></div>
+    <aside class="guide" aria-label="Об анкете и направлениях">
+      <div class="guide-rail">
+        <div class="guide-panel">
+          <div class="scene" data-chapter="about" aria-hidden="true">
+            <div class="stack">
+              <div class="book book--lower"><span class="book-cover"></span></div>
+              <div class="book book--middle"><span class="book-cover"></span></div>
+              <div class="book book--upper"><span class="book-cover"></span></div>
+            </div>
+          </div>
+          <div class="guide-copy">
+            <h2>Что в анкете</h2>
+            <div class="chapter-buttons" role="group" aria-label="Части анкеты" hidden>
+              <button type="button" data-chapter="about" aria-pressed="true">О себе</button>
+              <button type="button" data-chapter="programs" aria-pressed="false">Направления</button>
+              <button type="button" data-chapter="choice" aria-pressed="false">Поступление</button>
+            </div>
+            <p id="chapter-description" aria-live="polite">Класс, планы после школы и знакомство с АлтГПУ.</p>
           </div>
         </div>
-        <div class="guide-copy">
-          <h2 id="guide-title">Что в анкете</h2>
-          <div class="chapter-buttons" role="group" aria-label="Части анкеты" hidden>
-            <button type="button" data-chapter="about" aria-pressed="true">О себе</button>
-            <button type="button" data-chapter="programs" aria-pressed="false">Направления</button>
-            <button type="button" data-chapter="choice" aria-pressed="false">Поступление</button>
+        <section class="catalog-teaser" aria-labelledby="catalog-teaser-title">
+          <a href="https://pricom.altspu.ru/" data-open-catalog aria-haspopup="dialog">
+            <div>
+              <h2 id="catalog-teaser-title">Направления АлтГПУ</h2>
+              <p>Что изучают и какие задачи решают</p>
+            </div>
+            <span class="catalog-plus" aria-hidden="true">+</span>
+          </a>
+          <div class="catalog-peek" data-visible="false">
+            <div><p><strong id="peek-title"></strong><span id="peek-text"></span></p></div>
           </div>
-          <p id="chapter-description" aria-live="polite">Класс, планы после школы и знакомство с АлтГПУ.</p>
-        </div>
+        </section>
       </div>
     </aside>
     <section class="form" id="anketa" aria-labelledby="form-title" tabindex="-1">
       <div class="form-head">
         <h2 id="form-title">Анкета</h2>
-        <a class="form-link" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Открыть в Яндекс Формах <span aria-hidden="true">↗</span></a>
+        <div class="form-actions">
+          <a class="form-link form-catalog" href="https://pricom.altspu.ru/" data-open-catalog aria-haspopup="dialog">О направлениях</a>
+          <a class="form-link" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7" aria-label="Открыть в Яндекс Формах">Яндекс Формы <span aria-hidden="true">↗</span></a>
+        </div>
         <label class="reading" hidden>Прокрутка анкеты <progress id="scroll-progress" max="100" value="0"></progress></label>
       </div>
       <iframe id="survey" title="Профориентационная анкета в Яндекс Формах"
@@ -295,6 +389,53 @@
   <footer class="footer">
     <div class="wrap"><p>Опрос проводится в рамках производственной практики АлтГПУ.</p></div>
   </footer>
+  <dialog class="catalog" id="program-catalog" aria-labelledby="catalog-title">
+    <header class="catalog-head">
+      <div>
+        <p>Планируемый набор 2027</p>
+        <h2 id="catalog-title">Направления АлтГПУ</h2>
+      </div>
+      <form method="dialog"><button type="submit" class="catalog-close" aria-label="Закрыть справочник" autofocus>×</button></form>
+    </header>
+    <div class="catalog-body">
+      <p class="catalog-intro">Темы из анкеты относятся к Институту информационных технологий и физико-математического образования. Некоторые предметы входят в программы с двумя профилями подготовки.</p>
+      <div class="catalog-filters" role="group" aria-label="Группы направлений">
+        <button type="button" data-catalog-filter="all" aria-pressed="true">Все 10</button>
+        <button type="button" data-catalog-filter="teaching" aria-pressed="false">Педагогика</button>
+        <button type="button" data-catalog-filter="applied" aria-pressed="false">Логистика</button>
+        <button type="button" data-catalog-filter="arts" aria-pressed="false">Искусство и дизайн</button>
+      </div>
+      <section class="catalog-group" data-catalog-group="teaching" aria-labelledby="catalog-teaching">
+        <h3 id="catalog-teaching">Педагогические профили</h3>
+        <dl class="catalog-cards">
+          <div><dt>Математика</dt><dd>Алгебра, геометрия и преподавание. Пример задачи — найти два способа решения и объяснить их школьникам.</dd></div>
+          <div><dt>Информатика</dt><dd>Алгоритмы, программирование и методика преподавания. Пример задачи — разобрать алгоритм и подготовить к нему упражнение.</dd></div>
+          <div><dt>Физика</dt><dd>Физические явления, эксперименты и преподавание. Пример задачи — объяснить движение тела с помощью модели или опыта.</dd></div>
+          <div><dt>Технология</dt><dd>Работа с материалами, инструментами и учебными проектами. Пример задачи — придумать изделие и описать этапы его изготовления.</dd></div>
+          <div><dt>Изобразительное искусство</dt><dd>Рисунок, цвет, композиция и преподавание искусства. Пример задачи — разработать занятие по работе с цветом.</dd></div>
+        </dl>
+      </section>
+      <section class="catalog-group" data-catalog-group="applied" aria-labelledby="catalog-applied">
+        <h3 id="catalog-applied">Прикладная математика и логистика</h3>
+        <dl class="catalog-cards">
+          <div><dt>Прикладная математика</dt><dd>Математические модели и работа с данными для задач логистики. Пример задачи — сравнить маршруты доставки по времени и затратам.</dd></div>
+        </dl>
+      </section>
+      <section class="catalog-group" data-catalog-group="arts" aria-labelledby="catalog-arts">
+        <h3 id="catalog-arts">Искусство и дизайн</h3>
+        <dl class="catalog-cards">
+          <div><dt>Живопись</dt><dd>Цвет, композиция и театрально-декорационная живопись. Пример задачи — сделать эскиз сценической декорации.</dd></div>
+          <div><dt>Графика</dt><dd>Рисунок, анимация и компьютерная графика. Пример задачи — придумать персонажа и нарисовать серию кадров с его движением.</dd></div>
+          <div><dt>Предметно-средовой дизайн</dt><dd>Проектирование предметов и пространств. Пример задачи — продумать расстановку мебели, освещение и материалы для учебной зоны.</dd></div>
+          <div><dt>Дизайн мультимедиа</dt><dd>Визуальное оформление цифровых материалов, работа с изображением, текстом и анимацией. Пример задачи — собрать интерактивную историю или короткий ролик.</dd></div>
+        </dl>
+      </section>
+      <p class="catalog-sources">Точные названия программ и условия набора на нужный год уточняй у приёмной комиссии.<br>
+        <a href="https://pricom.altspu.ru/" target="_blank" rel="noopener">Приёмная комиссия АлтГПУ <span aria-hidden="true">↗</span></a>
+        <a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Список программ за 2026 год <span aria-hidden="true">↗</span></a>
+      </p>
+    </div>
+  </dialog>
   <script>
     const descriptions = {
       about: 'Класс, планы после школы и знакомство с АлтГПУ.',
@@ -310,6 +451,36 @@
     const frame = document.getElementById('survey');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const catalog = document.getElementById('program-catalog');
+    const catalogFilters = catalog.querySelectorAll('[data-catalog-filter]');
+    const catalogGroups = catalog.querySelectorAll('[data-catalog-group]');
+    const peek = document.querySelector('.catalog-peek');
+    const peekTitle = document.getElementById('peek-title');
+    const peekText = document.getElementById('peek-text');
+    const peekTopics = [
+      ['Педагогические профили', 'Узнай, как изучение школьных предметов сочетается с подготовкой к преподаванию.'],
+      ['Математика и логистика', 'Посмотри, как математические модели помогают сравнивать маршруты и затраты.'],
+      ['Искусство и дизайн', 'Сравни живопись, графику, проектирование пространств и дизайн мультимедиа.']
+    ];
+    let catalogOpener;
+
+    for (const link of document.querySelectorAll('[data-open-catalog]')) {
+      link.addEventListener('click', (event) => {
+        if (typeof catalog.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        catalogOpener = link;
+        catalog.showModal();
+        catalog.scrollTop = 0;
+      });
+    }
+    catalog.addEventListener('close', () => catalogOpener?.focus({preventScroll: true}));
+    for (const filter of catalogFilters) {
+      filter.addEventListener('click', () => {
+        const selected = filter.dataset.catalogFilter;
+        for (const group of catalogGroups) group.hidden = selected !== 'all' && group.dataset.catalogGroup !== selected;
+        for (const button of catalogFilters) button.setAttribute('aria-pressed', String(button === filter));
+      });
+    }
 
     for (const button of buttons) {
       button.addEventListener('click', () => {
@@ -334,6 +505,7 @@
     });
 
     let updateQueued = false;
+    let activePeek = -1;
     function updateProgress() {
       updateQueued = false;
       const bounds = frame.getBoundingClientRect();
@@ -343,6 +515,15 @@
       meter.value = Math.round(position * 100);
       meter.parentElement.hidden = bounds.height < 500;
       scene.style.setProperty('--roll', reducedMotion.matches ? '0deg' : `${position * 20}deg`);
+
+      const topic = bounds.height < 500 || position < 0.18 || position > 0.88
+        ? -1
+        : Math.min(2, Math.floor((position - 0.18) / 0.23));
+      if (topic === activePeek) return;
+      activePeek = topic;
+      peek.dataset.visible = String(topic !== -1);
+      if (topic === -1) return;
+      [peekTitle.textContent, peekText.textContent] = peekTopics[topic];
     }
     function scheduleProgress() {
       if (updateQueued) return;
