@@ -6,6 +6,7 @@
   <meta name="description" content="Профориентационный опрос о направлениях подготовки АлтГПУ для учащихся 9–11 классов.">
   <meta name="robots" content="noindex">
   <title>Что дальше после школы? | Опрос о направлениях АлтГПУ</title>
+  <script defer src="https://forms.yandex.ru/_static/embed.js"></script>
   <style>
     :root {
       color-scheme: light;
@@ -65,7 +66,7 @@
     }
     .form h2 { margin: 0 0 6px; font-size: 1.65rem; line-height: 1.2; }
     .form p { margin: 0 0 14px; color: var(--muted); }
-    .form iframe { display: block; width: 100%; height: 980px; margin-top: 20px; border: 0; border-top: 1px solid var(--line); }
+    .form iframe { display: block; width: 100%; margin-top: 20px; border: 0; border-top: 1px solid var(--line); }
     footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 18px 22px; font-size: .9rem; }
     @media (max-width: 600px) {
       .wrap { width: calc(100% - 28px); }
@@ -75,7 +76,6 @@
       .hero::after { width: 300px; inset: -105px -150px auto auto; opacity: .45; }
       .actions { align-items: flex-start; }
       .form { padding-inline: 16px; }
-      .form iframe { height: 1040px; }
     }
   </style>
 </head>
@@ -91,39 +91,22 @@
       <p class="audience">Для учеников 9–11 классов</p>
       <h1 id="page-title">Что дальше<br>после школы?</h1>
       <p class="intro">Расскажи, какие направления АлтГПУ тебе интересны и что хотелось бы узнать об учёбе и поступлении.</p>
-      <div class="actions" id="form-actions" hidden>
+      <div class="actions">
         <a class="button" href="#anketa">Перейти к анкете</a>
-        <a data-form-link>Открыть в Яндекс Формах</a>
+        <a href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Открыть в Яндекс Формах</a>
       </div>
     </section>
     <section class="form" id="anketa" aria-labelledby="form-title">
       <h2 id="form-title">Анкета о выборе направления</h2>
       <p>Участие добровольное. В анкете нет полей для имени и контактов.</p>
-      <p id="form-status" role="status">Ссылка для заполнения появится после подключения формы.</p>
-      <p id="form-fallback" hidden>Если анкета не отображается, <a data-form-link>открой её по прямой ссылке</a>.</p>
-      <iframe id="survey" title="Профориентационная анкета в Яндекс Формах" hidden></iframe>
+      <p>Если анкета не отображается, <a href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">открой её по прямой ссылке</a>.</p>
+      <iframe id="survey" title="Профориентационная анкета в Яндекс Формах"
+        name="ya-form-6b1663fb97a377530e562df7" src="https://forms.yandex.ru/u/6b1663fb97a377530e562df7?iframe=1"
+        height="980"></iframe>
     </section>
   </main>
   <footer>
     <div class="wrap">Учебный проект производственной практики АлтГПУ</div>
   </footer>
-  <script>
-    const formLink = 'https://forms.yandex.ru/u/6b1663fb97a377530e562df7';
-    if (/^https:\/\/forms\.yandex\.ru\/u\/[a-z\d]+\/?$/i.test(formLink)) {
-      const embeddedForm = new URL(formLink);
-      embeddedForm.searchParams.set('iframe', '1');
-
-      for (const link of document.querySelectorAll('[data-form-link]')) {
-        link.href = formLink;
-      }
-
-      const frame = document.getElementById('survey');
-      frame.src = embeddedForm.href;
-      frame.hidden = false;
-      document.getElementById('form-actions').hidden = false;
-      document.getElementById('form-fallback').hidden = false;
-      document.getElementById('form-status').hidden = true;
-    }
-  </script>
 </body>
 </html>
