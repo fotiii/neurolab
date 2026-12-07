@@ -5,108 +5,136 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Профориентационный опрос о направлениях подготовки АлтГПУ для учащихся 9–11 классов.">
   <meta name="robots" content="noindex">
-  <title>Что дальше после школы? | Опрос о направлениях АлтГПУ</title>
+  <meta name="theme-color" content="#f5f7f9">
+  <title>Какие направления АлтГПУ тебе интересны? — Опрос для школьников</title>
   <script defer src="https://forms.yandex.ru/_static/embed.js"></script>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f6f7fb;
-      --ink: #242a3a;
-      --muted: #505a76;
-      --line: #dce0eb;
-      --accent: #3547d0;
-      --wash: #e9ebff;
-      font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+      --paper: #f5f7f9;
+      --white: #fff;
+      --ink: #142a3e;
+      --muted: #4b5e70;
+      --line: #dbe3eb;
+      --blue: #00578f;
+      --blue-hover: #004574;
+      --navy: #143957;
+      --light-blue: #d5e7f6;
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    [hidden] { display: none !important; }
     body { margin: 0; background: var(--paper); color: var(--ink); }
-    a { color: var(--accent); text-underline-offset: .2em; }
-    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-    .wrap { width: min(1060px, calc(100% - 48px)); margin-inline: auto; }
-    header { border-bottom: 1px solid var(--line); background: #fff; }
-    header .wrap { display: flex; align-items: center; min-height: 66px; gap: 12px; }
-    .mark { width: 20px; height: 20px; flex: none; border: 5px solid var(--accent); border-radius: 50%; }
-    .brand { font-weight: 650; }
-    main { padding-block: 36px 56px; }
+    a { color: var(--blue); text-underline-offset: .2em; }
+    a:focus-visible, #anketa:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    .wrap { width: min(1080px, calc(100% - 64px)); margin-inline: auto; }
+    .masthead { border-bottom: 1px solid var(--line); background: var(--white); }
+    .masthead .wrap { display: flex; align-items: center; min-height: 62px; gap: 15px; }
+    .wordmark { color: var(--blue); font-size: 1.15rem; font-weight: 750; letter-spacing: -.025em; }
+    .project { padding-inline-start: 15px; border-inline-start: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
     .hero {
-      min-height: 356px;
-      padding: clamp(24px, 6vw, 64px);
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      border: 1px solid #dfe3f8;
-      border-radius: 28px;
-      background: linear-gradient(128deg, #fff 15%, #edf0ff 70%, #e1e6ff);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(210px, 25vw, 276px);
+      align-items: end;
+      gap: clamp(28px, 5vw, 72px);
+      padding-block: clamp(42px, 6vw, 72px) 40px;
     }
-    .hero::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      width: 420px;
-      aspect-ratio: 1;
-      inset: -52px -112px auto auto;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fafbff 0 23%, #cbd4ff 23.2% 36%, #e2e8ff 36.2% 48%, #c4cffa 48.2% 48.7%, transparent 49% 59%, #c4cffa 59.2% 59.7%, transparent 60%);
-      opacity: .8;
-      pointer-events: none;
-    }
-    .audience { margin: 0 0 15px; color: var(--accent); font-weight: 650; }
-    h1 { max-width: 700px; margin: 0; font-size: clamp(2.4rem, 7vw, 5rem); line-height: 1.02; letter-spacing: -.055em; }
-    .intro { max-width: 520px; margin: 21px 0 0; color: var(--muted); font-size: clamp(1rem, 2.3vw, 1.2rem); }
-    .actions { display: flex; align-items: center; gap: 12px 20px; margin-top: 25px; flex-wrap: wrap; }
-    .button { display: inline-flex; min-height: 48px; align-items: center; padding: 10px 19px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 650; text-decoration: none; }
-    .button:hover { background: #2939b2; }
-    .form {
+    .context { margin: 0 0 14px; color: var(--blue); font-size: .875rem; font-weight: 650; }
+    h1 { max-width: 19ch; margin: 0; font-size: clamp(2.65rem, 5.3vw, 4.35rem); font-weight: 700; line-height: 1.04; letter-spacing: -.047em; text-wrap: balance; }
+    .intro { max-width: 36rem; margin: 19px 0 0; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.22rem); line-height: 1.5; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 48px;
       margin-top: 24px;
-      padding: clamp(20px, 4vw, 36px);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: #fff;
+      padding: 10px 18px;
+      border-radius: 9px;
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 650;
+      text-decoration: none;
     }
-    .form h2 { margin: 0 0 6px; font-size: 1.65rem; line-height: 1.2; }
-    .form p { margin: 0 0 14px; color: var(--muted); }
-    .form iframe { display: block; width: 100%; margin-top: 20px; border: 0; border-top: 1px solid var(--line); }
-    footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 18px 22px; font-size: .9rem; }
-    @media (max-width: 600px) {
-      .wrap { width: calc(100% - 28px); }
-      header .wrap { min-height: 56px; }
-      main { padding-block: 20px 36px; }
-      .hero { border-radius: 20px; min-height: auto; }
-      .hero::after { width: 300px; inset: -105px -150px auto auto; opacity: .45; }
-      .actions { align-items: flex-start; }
-      .form { padding-inline: 16px; }
+    .button:hover { background: var(--blue-hover); }
+    .facts { margin: 0; padding: 6px 21px; border-radius: 15px; background: var(--navy); color: var(--white); }
+    .facts > div { padding-block: 12px; }
+    .facts > div + div { border-top: 1px solid #496680; }
+    .facts dt { margin-bottom: 2px; color: var(--light-blue); font-size: .8rem; }
+    .facts dd { margin: 0; font-size: 1.05rem; font-weight: 650; }
+    .form {
+      scroll-margin-top: 16px;
+      margin-bottom: 44px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+    }
+    .form-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px 16px;
+      padding: 17px clamp(15px, 3vw, 30px);
+      border-bottom: 1px solid var(--line);
+    }
+    .form-head h2 { margin: 0; font-size: 1.17rem; line-height: 1.25; }
+    .form-link { display: inline-flex; align-items: center; gap: .35em; min-height: 36px; font-size: .875rem; font-weight: 600; }
+    .form iframe { display: block; width: 100%; border: 0; border-radius: 0 0 16px 16px; }
+    .footer { padding-block: 16px 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+    .footer p { margin: 0; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 22px; padding-block: 31px 24px; }
+      .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; }
+      .facts > div { padding: 11px 12px; }
+      .facts > div + div { border-top: 0; border-inline-start: 1px solid #496680; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 32px); }
+      .masthead .wrap { min-height: 51px; gap: 11px; }
+      .project { padding-inline-start: 11px; }
+      h1 { font-size: clamp(2rem, 9.4vw, 2.7rem); }
+      .intro { margin-top: 13px; }
+      .button { min-height: 44px; margin-top: 17px; }
+      .facts { border-radius: 11px; }
+      .facts > div { padding-inline: 9px; }
+      .facts dd { font-size: clamp(.8rem, 3.4vw, .98rem); }
+      .form { margin-bottom: 27px; }
+      .form-head { padding-block: 9px; }
     }
   </style>
 </head>
 <body>
-  <header>
+  <header class="masthead">
     <div class="wrap">
-      <span class="mark" aria-hidden="true"></span>
-      <span class="brand">Профориентационный опрос</span>
+      <span class="wordmark">АлтГПУ</span>
+      <span class="project">Учебный проект</span>
     </div>
   </header>
   <main class="wrap">
     <section class="hero" aria-labelledby="page-title">
-      <p class="audience">Для учеников 9–11 классов</p>
-      <h1 id="page-title">Что дальше<br>после школы?</h1>
-      <p class="intro">Расскажи, какие направления АлтГПУ тебе интересны и что хотелось бы узнать об учёбе и поступлении.</p>
-      <div class="actions">
-        <a class="button" href="#anketa">Перейти к анкете</a>
-        <a href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Открыть в Яндекс Формах</a>
+      <div>
+        <p class="context">Профориентационный опрос</p>
+        <h1 id="page-title">Какие направления АлтГПУ тебе интересны?</h1>
+        <p class="intro">Помоги понять, какие программы набора 2027 года интересуют школьников и что им важно знать перед выбором.</p>
+        <a class="button" href="#anketa">Перейти к анкете <span aria-hidden="true">↓</span></a>
       </div>
+      <dl class="facts" aria-label="Об опросе">
+        <div><dt>Для кого</dt><dd>9–11 классы</dd></div>
+        <div><dt>Время</dt><dd>Около 5 минут</dd></div>
+        <div><dt>Участие</dt><dd>Добровольное</dd></div>
+      </dl>
     </section>
-    <section class="form" id="anketa" aria-labelledby="form-title">
-      <h2 id="form-title">Анкета о выборе направления</h2>
-      <p>Участие добровольное. В анкете нет полей для имени и контактов.</p>
-      <p>Если анкета не отображается, <a href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">открой её по прямой ссылке</a>.</p>
+    <section class="form" id="anketa" aria-labelledby="form-title" tabindex="-1">
+      <div class="form-head">
+        <h2 id="form-title">Анкета</h2>
+        <a class="form-link" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Открыть в Яндекс Формах <span aria-hidden="true">↗</span></a>
+      </div>
       <iframe id="survey" title="Профориентационная анкета в Яндекс Формах"
         name="ya-form-6b1663fb97a377530e562df7" src="https://forms.yandex.ru/u/6b1663fb97a377530e562df7?iframe=1"
         height="980"></iframe>
     </section>
   </main>
-  <footer>
-    <div class="wrap">Учебный проект производственной практики АлтГПУ</div>
+  <footer class="footer">
+    <div class="wrap"><p>Опрос проводится в рамках производственной практики АлтГПУ.</p></div>
   </footer>
 </body>
 </html>
