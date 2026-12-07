@@ -269,6 +269,9 @@
     .reading progress::-webkit-progress-value { border-radius: 8px; background: var(--blue); }
     .reading progress::-moz-progress-bar { border-radius: 8px; background: var(--blue); }
     .survey-slot { width: min(744px, calc(100% - 44px)); margin-inline: auto; }
+    .survey-fallback { display: none; padding: 14px; }
+    .survey-fallback p { margin: 0 0 12px; color: var(--muted); font-size: .88rem; }
+    .survey-fallback .button { margin: 0; }
     .survey-slot iframe { display: block; width: 100%; border: 0; }
     .survey-slot[data-compact="true"] { overflow: hidden; }
     .survey-slot[data-compact="true"] iframe {
@@ -391,6 +394,7 @@
       .guide-copy h2 { grid-area: title; margin: 0; }
       .guide-copy p { grid-area: tip; min-height: 2.7em; margin: 0 1px; }
       .scene { grid-area: art; --art-scale: .33; min-height: 64px; border-radius: 8px; }
+      .stack { left: -6px; }
       .chapter-buttons { grid-area: chapters; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .chapter-buttons button { min-height: 40px; padding-inline: 3px; }
       .form { margin-bottom: var(--space-6); }
@@ -409,6 +413,10 @@
       .form-head h2 { font-size: 1rem; }
       .survey-slot { width: calc(100% - 12px); }
       .chapter-buttons button { font-size: .73rem; }
+    }
+    @media (max-width: 339px) {
+      .survey-slot, .form-external { display: none; }
+      .survey-fallback { display: block; }
     }
     @media (prefers-reduced-motion: reduce) {
       .stack, .book, .catalog-peek, .button, .chapter-buttons button, .form-head, .catalog-filters button, .catalog-teaser a { transition: none; }
@@ -477,7 +485,7 @@
         <h2 id="form-title">Анкета</h2>
         <div class="form-actions">
           <a class="form-link form-catalog" href="https://pricom.altspu.ru/" data-open-catalog aria-haspopup="dialog">О направлениях</a>
-          <a class="form-link" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7" aria-label="Открыть в Яндекс Формах">Яндекс Формы <span aria-hidden="true">↗</span></a>
+          <a class="form-link form-external" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7" aria-label="Открыть в Яндекс Формах">Яндекс Формы <span aria-hidden="true">↗</span></a>
         </div>
         <label class="reading" hidden>Прокрутка анкеты <progress id="scroll-progress" max="100" value="0"></progress></label>
       </div>
@@ -485,6 +493,10 @@
         <iframe id="survey" title="Профориентационная анкета в Яндекс Формах"
           name="ya-form-6b1663fb97a377530e562df7" src="https://forms.yandex.ru/u/6b1663fb97a377530e562df7?iframe=1"
           height="980"></iframe>
+      </div>
+      <div class="survey-fallback">
+        <p>На узком экране анкета открывается на отдельной странице.</p>
+        <a class="button" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Открыть анкету</a>
       </div>
     </section>
   </main>
@@ -656,7 +668,12 @@
     function fitSurvey() {
       // The embedded form has an intrinsic minimum width on small screens.
       const minimumWidth = 332;
-      const scale = Math.min(1, surveySlot.clientWidth / minimumWidth);
+      const availableWidth = surveySlot.clientWidth;
+      if (!availableWidth) {
+        scheduleProgress();
+        return;
+      }
+      const scale = Math.min(1, availableWidth / minimumWidth);
       surveySlot.dataset.compact = String(scale < 1);
       if (scale < 1) {
         surveySlot.style.setProperty('--survey-width', `${minimumWidth}px`);
