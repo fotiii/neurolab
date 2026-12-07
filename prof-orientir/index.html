@@ -36,10 +36,10 @@
       grid-template-columns: minmax(0, 1fr) clamp(210px, 25vw, 276px);
       align-items: end;
       gap: clamp(28px, 5vw, 72px);
-      padding-block: clamp(42px, 6vw, 72px) 40px;
+      padding-block: clamp(38px, 5vw, 58px) 34px;
     }
     .context { margin: 0 0 14px; color: var(--blue); font-size: .875rem; font-weight: 650; }
-    h1 { max-width: 19ch; margin: 0; font-size: clamp(2.65rem, 5.3vw, 4.35rem); font-weight: 700; line-height: 1.04; letter-spacing: -.047em; text-wrap: balance; }
+    h1 { max-width: 22ch; margin: 0; font-size: clamp(2.55rem, 4.7vw, 3.8rem); font-weight: 700; line-height: 1.06; letter-spacing: -.047em; text-wrap: balance; }
     .intro { max-width: 36rem; margin: 19px 0 0; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.22rem); line-height: 1.5; }
     .button {
       display: inline-flex;
@@ -62,6 +62,8 @@
     .facts dd { margin: 0; font-size: 1.05rem; font-weight: 650; }
     .form {
       scroll-margin-top: 16px;
+      max-width: 900px;
+      margin-inline: auto;
       margin-bottom: 44px;
       background: var(--white);
       border: 1px solid var(--line);
@@ -78,7 +80,7 @@
     }
     .form-head h2 { margin: 0; font-size: 1.17rem; line-height: 1.25; }
     .form-link { display: inline-flex; align-items: center; gap: .35em; min-height: 36px; font-size: .875rem; font-weight: 600; }
-    .form iframe { display: block; width: 100%; border: 0; border-radius: 0 0 16px 16px; }
+    .form iframe { display: block; width: min(744px, calc(100% - 44px)); margin-inline: auto; border: 0; }
     .footer { padding-block: 16px 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
     .footer p { margin: 0; }
     @media (max-width: 760px) {
@@ -99,6 +101,7 @@
       .facts dd { font-size: clamp(.8rem, 3.4vw, .98rem); }
       .form { margin-bottom: 27px; }
       .form-head { padding-block: 9px; }
+      .form iframe { width: calc(100% - 18px); }
     }
   </style>
 </head>
