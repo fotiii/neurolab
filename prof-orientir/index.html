@@ -5,178 +5,267 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Профориентационный опрос и справочник программ АлтГПУ для учащихся 9–11 классов.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#11476d">
+  <meta name="theme-color" content="#157fc4">
   <title>Профориентационный опрос о направлениях АлтГПУ</title>
   <script defer src="https://forms.yandex.ru/_static/embed.js"></script>
   <style>
     :root {
       color-scheme: light;
-      --ink: #173044;
+      --ink: #212529;
       --muted: #435c6e;
-      --navy: #11476d;
-      --blue: #005b93;
-      --blue-dark: #004574;
-      --pale: #e8f2f8;
-      --line: #cddfe9;
-      font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+      --blue: #005d9c;
+      --top: #157fc4;
+      --bar: #2790c0;
+      --pale: #e6eff6;
+      --line: #cfdee8;
+      --container: 1320px;
+      font: 16px/1.5 "Trebuchet MS", system-ui, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; color: var(--ink); background: #fff; }
-    a { color: var(--blue); text-underline-offset: .2em; }
-    a:hover { color: var(--blue-dark); }
-    :focus-visible { outline: 3px solid #0064a5; outline-offset: 3px; }
-    [id] { scroll-margin-block-start: 16px; }
-    .wrap { width: min(1112px, calc(100% - 48px)); margin-inline: auto; }
-    .utility { color: #fff; background: var(--navy); font-size: .88rem; }
-    .utility .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 20px; min-height: 36px; }
-    .utility a, .footer a { color: #fff; }
-    .utility a { padding-block: 6px; }
-    .utility a:focus-visible, .footer a:focus-visible { outline-color: #fff; }
-    .masthead { background: #fff; }
-    .masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 25px; }
-    .site-title { margin: 0; font-size: clamp(1.3rem, 3.3vw, 2rem); color: var(--navy); font-weight: 720; line-height: 1.15; }
-    .site-affiliation { margin: 5px 0 0; color: var(--muted); font-size: .9rem; }
-    .masthead-link { font-weight: 600; text-align: end; }
-    .navigation { background: var(--pale); border-block: 1px solid var(--line); }
-    .navigation .wrap { display: flex; flex-wrap: wrap; gap: 0 24px; }
-    .navigation a { display: inline-flex; align-items: center; min-height: 44px; font-size: .94rem; font-weight: 650; }
-    .hero {
-      background: linear-gradient(110deg, #f3f8fc 0 49%, #e8f3fa 49% 75%, #dcecf6 75%);
-      border-block-end: 1px solid var(--line);
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 3px solid #005d9c; outline-offset: 3px; }
+    [id] { scroll-margin-block-start: 14px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(100% - 24px, var(--container) - 24px); margin-inline: auto; }
+    @font-face {
+      font-family: "University Icons";
+      src: url("https://www.altspu.ru/local/templates/altspu/lib/webfonts/fa-solid-900.woff2") format("woff2");
+      font-display: block;
     }
-    .hero .wrap { padding-block: clamp(32px, 5vw, 66px); }
-    .hero-label { color: var(--blue); font-size: .91rem; font-weight: 650; margin: 0 0 10px; }
-    h1 { margin: 0; color: var(--navy); font-size: clamp(1.9rem, 4vw, 3rem); max-width: 24ch; line-height: 1.13; }
-    .intro { max-width: 61ch; margin: 14px 0 0; }
-    .hero-actions, .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .icon { font-family: "University Icons"; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .utility { background: var(--top); }
+    .utility-row { display: flex; justify-content: space-between; gap: 8px; }
+    .utility a { min-height: 42px; display: inline-flex; align-items: center; gap: 6px; padding: 8px; color: #fff; border-radius: 6px; }
+    .utility a:hover { background: #0e6ca9; }
+    .quick-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; padding: 4px 12px; background: var(--pale); font-size: .875rem; }
+    .quick-links .icon { margin-inline-end: 2px; }
+    .masthead { padding-top: 31px; }
+    .ministry, .university { display: flex; align-items: center; gap: 16px; font-weight: 700; }
+    .ministry { padding: 16px 0; justify-content: center; font-size: 22px; text-transform: uppercase; }
+    .university { margin-top: 16px; padding: 16px 0; font-size: 28px; line-height: 1.2; }
+    .university span { max-width: 700px; }
+    .masthead img { object-fit: contain; flex: none; }
+    .navigation { display: flex; flex-wrap: wrap; }
+    .navigation a { display: inline-flex; align-items: center; min-height: 46px; padding: 8px; font-size: 20px; font-weight: 700; }
+    .navigation a:hover { background: var(--pale); text-decoration: none; }
+    .banner { overflow: hidden; background: #dce5f0; }
+    .banner-window { position: relative; width: min(100%, var(--container)); margin-inline: auto; }
+    .banner-window > a, .banner-window img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 425; }
+    .banner-preview { position: absolute; top: 0; filter: brightness(.42); }
+    #banner-before { right: 100%; }
+    #banner-after { left: 100%; }
+    .banner-button {
+      display: grid; place-items: center; position: absolute; top: calc(50% - 23px); width: 46px; height: 46px;
+      padding: 0; border: 0; background: #10233130; color: #fff; cursor: pointer;
+    }
+    .banner-button:hover { background: #102331a6; }
+    .banner-button::before { content: ""; width: 16px; height: 16px; border: solid currentColor; border-width: 0 3px 3px 0; }
+    .banner-prev { left: 0; } .banner-next { right: 0; }
+    .banner-prev::before { transform: translateX(3px) rotate(135deg); }
+    .banner-next::before { transform: translateX(-3px) rotate(-45deg); }
+    .page-content { padding-block: 35px 32px; }
+    .intro h1 { margin: 0 0 8px; color: var(--blue); font-size: clamp(1.65rem, 3vw, 2rem); line-height: 1.2; }
+    .intro p { max-width: 78ch; margin: 0; }
+    .event-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 20px 0 40px; }
+    .event-row a { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--pale); padding: 12px 10px 22px; text-align: center; }
+    .event-row a:hover { background: #d8e9f4; text-decoration: none; }
+    .event-row strong { font-size: 1.1rem; }
+    .event-row span { font-size: .875rem; }
+    .section-bar, .resources h2, .directory-group h3 { background: var(--bar); color: #fff; }
+    .section-bar { display: flex; flex-wrap: wrap; padding-inline: clamp(8px, 3.5vw, 48px); }
+    .section-bar a { display: inline-flex; align-items: center; min-height: 42px; padding-inline: 8px; color: #fff; font-size: 1rem; text-transform: uppercase; }
+    .utility a:focus-visible, .section-bar a:focus-visible, .footer a:focus-visible { outline-color: #fff; outline-offset: -2px; }
+    .survey-layout { display: grid; grid-template-columns: minmax(0, 2.08fr) minmax(0, 1fr); align-items: start; gap: 24px; margin: 28px 0 34px; }
+    .form { min-width: 0; }
+    .form-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+    .section-title { margin: 0; color: var(--blue); font-size: clamp(1.35rem, 3vw, 1.75rem); line-height: 1.2; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .button {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 8px 15px;
-      background: var(--blue); color: #fff; text-align: center; text-decoration: none; font-weight: 650; border: 1px solid var(--blue); border-radius: 3px;
-      transition: background-color 140ms ease, color 140ms ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 6px 15px 5px; min-height: 29px; text-align: center; font-size: 15px; font-weight: 700; line-height: 16px;
+      background: #e0e9ec; color: var(--blue); box-shadow: 0 1px 2px #0003;
     }
-    .button:hover { color: #fff; background: var(--blue-dark); }
-    .button.secondary { color: var(--blue-dark); background: #fff; }
-    .button.secondary:hover { color: var(--blue-dark); background: var(--pale); }
-    .facts { margin: 11px 0 0; font-size: .88rem; color: var(--muted); }
-    .page-content { display: grid; gap: 38px; padding-block: clamp(24px, 4vw, 42px) 48px; }
-    .section-title { margin: 0 0 9px; font-size: clamp(1.35rem, 3vw, 1.85rem); line-height: 1.2; color: var(--navy); }
-    .directory-intro { max-width: 78ch; margin: 0; }
-    .directory-index { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 12px 0; margin: 7px 0 0; border-top: 1px solid var(--line); }
-    .directory-index a { font-size: .94rem; display: inline-flex; align-items: center; min-height: 36px; }
-    .directory-group + .directory-group { margin-top: 17px; }
-    .directory-group h3 { margin: 0; padding: 8px 13px; font-size: .98rem; letter-spacing: .01em; background: var(--blue); color: #fff; }
+    .button:hover { background: #d2e2eb; text-decoration: none; }
+    .survey-slot { width: 100%; margin-top: 12px; }
+    .survey-slot iframe { display: block; width: 100%; border: 0; }
+    .survey-slot[data-compact="true"] iframe { width: var(--survey-width); transform: scale(var(--survey-scale)); transform-origin: top left; }
+    .survey-fallback { display: none; }
+    .resources { background: var(--pale); padding: 24px; }
+    .resources h2 { margin: 0; padding: 9px 14px; font-size: 1rem; font-weight: 700; text-transform: uppercase; text-align: center; }
+    .resources ul { list-style: none; padding: 0; margin: 11px 0 0; }
+    .resources li + li { border-top: 1px solid var(--line); }
+    .resources li a { display: block; padding: 10px 6px; font-weight: 700; }
+    .directory-intro { max-width: 90ch; margin: 10px 0; }
+    .directory-index { display: flex; flex-wrap: wrap; gap: 2px 18px; padding-block: 4px 12px; }
+    .directory-index a { display: inline-flex; align-items: center; min-height: 36px; font-weight: 700; }
+    .directory-group + .directory-group { margin-top: 20px; }
+    .directory-group h3 { font-size: 1rem; margin: 0; padding: 8px 12px; text-transform: uppercase; }
     .program { border: 1px solid var(--line); border-top: 0; }
     .program summary {
-      display: grid; grid-template-columns: minmax(0, 1fr) max-content 24px; align-items: center; gap: 4px 12px;
-      min-height: 51px; padding: 8px 12px 8px 14px; list-style: none; cursor: pointer; color: var(--blue-dark);
-      transition: background-color 140ms ease;
+      display: grid; grid-template-columns: minmax(0, 1fr) max-content 24px; align-items: center; gap: 3px 10px;
+      min-height: 47px; padding: 8px 12px; list-style: none; cursor: pointer; color: var(--blue);
     }
     .program summary::-webkit-details-marker { display: none; }
     .program summary:hover, .program[open] summary { background: var(--pale); }
     .program summary:focus-visible { outline-offset: -3px; }
-    .program-title { font-weight: 680; }
-    .program-meta { color: var(--muted); font-size: .82rem; }
-    .chevron { display: grid; place-items: center; justify-self: end; width: 24px; height: 24px; }
-    .chevron::before { content: ""; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 160ms ease; }
+    .program-title { font-weight: 700; }
+    .program-meta { color: var(--muted); font-size: .86rem; }
+    .chevron { display: grid; place-items: center; width: 24px; height: 24px; }
+    .chevron::before { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
     .program[open] .chevron::before { transform: translateY(2px) rotate(225deg); }
-    .program-content { padding: clamp(13px, 2.5vw, 24px); border-top: 1px solid var(--line); }
-    .program[open] .program-content { animation: reveal 190ms ease-out; }
-    @keyframes reveal { from { opacity: .35; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
-    .program-content p { margin: 0 0 9px; max-width: 78ch; }
-    .profile { font-weight: 700; color: var(--navy); }
+    .program-content { padding: 17px 19px; border-top: 1px solid var(--line); }
+    .program-content p { margin: 0 0 9px; max-width: 85ch; }
+    .profile { font-weight: 700; color: var(--blue); }
     .format { color: var(--muted); font-size: .9rem; }
-    .program-facts { margin: 16px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 23px; }
-    .program-facts div { padding: 9px 0; border-top: 1px solid var(--line); }
-    .program-facts dt { font-weight: 700; margin-bottom: 3px; }
+    .program-facts { margin: 15px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+    .program-facts div { padding: 8px 0; border-top: 1px solid var(--line); }
+    .program-facts dt { font-weight: 700; margin-bottom: 3px; color: var(--blue); }
     .program-facts dd { margin: 0; }
-    .program-links { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 9px 18px; font-size: .9rem; }
-    .admission-note { margin: 17px 0 0; padding: 12px 14px; border-inline-start: 3px solid var(--blue); background: #f3f8fc; }
-    .form { min-width: 0; border: 1px solid var(--line); }
-    .form-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px 14px; padding: 12px 14px; background: var(--pale); border-bottom: 1px solid var(--line); }
-    .form-head .section-title, .form-actions { margin: 0; }
-    .form-actions .button { font-size: .9rem; }
-    .survey-slot { width: min(100% - 16px, 840px); margin-inline: auto; padding: 0; }
-    .survey-slot iframe { display: block; width: 100%; border: 0; }
-    .survey-slot[data-compact="true"] iframe { width: var(--survey-width); transform: scale(var(--survey-scale)); transform-origin: top left; }
-    .survey-fallback { display: none; padding: 0 14px 15px; }
-    .footer { background: var(--navy); color: #fff; padding-block: 20px; font-size: .88rem; }
-    .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; }
-    .footer p { margin: 0; }
-    @media (max-width: 600px) {
-      .wrap { width: calc(100% - 28px); }
-      .masthead .wrap { padding-block: 17px; }
-      .masthead-link { display: none; }
-      .navigation .wrap { gap: 0 14px; }
-      .hero-actions .button { flex: 1 1 145px; }
+    .program-links { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; }
+    .program-links a, .admission-note a { text-decoration: underline; text-underline-offset: .15em; }
+    .admission-note { margin: 17px 0 0; padding: 12px 14px; background: var(--pale); }
+    .footer { background: var(--bar); color: #fff; padding: 24px 0; }
+    .footer-grid { display: grid; grid-template-columns: 5fr 5fr 2fr; gap: 24px; }
+    .footer-grid p { margin: 0 0 7px; }
+    .footer-ministry { justify-self: center; align-self: center; }
+    .footer-ministry img { max-width: 100%; object-fit: contain; }
+    .footer a { color: #fff; }
+    .footer-legal { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid #ffffff50; font-size: .9rem; font-weight: 700; }
+    @media (max-width: 1399px) { :root { --container: 1140px; } }
+    @media (max-width: 1199px) { :root { --container: 960px; } }
+    @media (max-width: 991px) {
+      :root { --container: 720px; }
+      .masthead { padding-top: 10px; }
+      .navigation a { font-size: 16px; min-height: 40px; }
+      .ministry { font-size: 18px; }
+      .university { font-size: 23px; margin-top: 0; }
+      .survey-layout { grid-template-columns: minmax(0, 1fr); }
+      .event-row { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+    }
+    @media (max-width: 575px) {
+      .utility-row { font-size: .82rem; }
+      .quick-links { display: none; }
+      .masthead { padding-top: 0; }
+      .ministry, .university { justify-content: flex-start; gap: 10px; padding: 10px 0; font-size: 1rem; }
+      .ministry img { width: 50px; height: auto; }
+      .university img { width: 58px; height: auto; }
+      .navigation a { min-height: 38px; padding: 6px; font-size: .87rem; }
+      .banner-button { width: 38px; height: 42px; top: calc(50% - 21px); }
+      .page-content { padding-top: 22px; }
+      .event-row { margin-bottom: 23px; }
+      .event-row a { padding-block: 9px 14px; }
+      .section-bar a { font-size: .82rem; }
+      .form-actions .button { min-height: 44px; }
       .program summary { grid-template-columns: minmax(0, 1fr) 24px; }
       .program-meta { grid-row: 2; grid-column: 1; }
       .chevron { grid-column: 2; grid-row: 1 / span 2; }
-      .program-facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
-      .form-actions .button { flex: 1 1 120px; }
-      .form-actions { width: 100%; }
+      .program-facts, .footer-grid { grid-template-columns: minmax(0, 1fr); }
+      .footer-ministry { justify-self: start; }
     }
     @media (max-width: 374px) {
       .survey-slot, .form-actions .external { display: none; }
       .survey-fallback { display: block; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .program summary, .chevron::before, .button { transition: none; }
-      .program[open] .program-content { animation: none; }
-    }
   </style>
 </head>
 <body>
   <div class="utility">
-    <div class="wrap"><span>Профориентация · 9–11 классы</span><a href="https://www.altspu.ru/" target="_blank" rel="noopener">Официальный сайт АлтГПУ <span aria-hidden="true">↗</span></a></div>
+    <div class="wrap utility-row">
+      <a href="https://my.altspu.ru/"><span class="icon" aria-hidden="true">&#xf2bd;</span> Личный кабинет</a>
+      <a href="https://www.altspu.ru/search/"><span class="icon" aria-hidden="true">&#xf002;</span> Поиск по сайту</a>
+    </div>
   </div>
-  <header class="masthead">
-    <div class="wrap">
-      <div>
-        <p class="site-title">Профориентационный опрос</p>
-        <p class="site-affiliation">Производственная практика Алтайского государственного педагогического университета</p>
-      </div>
-      <a class="masthead-link" href="https://pricom.altspu.ru/" target="_blank" rel="noopener">Приёмная комиссия АлтГПУ <span aria-hidden="true">↗</span></a>
-    </div>
+  <nav class="quick-links" aria-label="Сервисы АлтГПУ">
+    <a href="https://www.altspu.ru/schedule/students/"><span class="icon" aria-hidden="true">&#xf073;</span> Расписание занятий</a>
+    <a href="https://moodle.altspu.ru/"><span class="icon" aria-hidden="true">&#xf19c;</span> Образовательный портал</a>
+    <a href="https://old.altspu.ru/press_center/"><span class="icon" aria-hidden="true">&#xf108;</span> Пресс-служба</a>
+    <a href="https://phone.altspu.ru/"><span class="icon" aria-hidden="true">&#xf095;</span> Телефонный справочник</a>
+    <a href="https://zimbra.altspu.ru/"><span class="icon" aria-hidden="true">&#xf0e0;</span> Корпоративная почта</a>
+    <a href="https://www.altspu.ru/contacts/"><span class="icon" aria-hidden="true">&#xf3c5;</span> Контакты</a>
+  </nav>
+  <header class="masthead wrap">
+    <a class="ministry" href="https://edu.gov.ru/">
+      <img src="https://www.altspu.ru/local/templates/altspu/media/orel_logo2.png" width="120" height="101" alt="">
+      <span>Министерство просвещения Российской Федерации</span>
+    </a>
+    <a class="university" href="https://www.altspu.ru/">
+      <img src="https://www.altspu.ru/local/templates/altspu/favicon.png" width="120" height="120" alt="">
+      <span>Алтайский государственный педагогический университет</span>
+    </a>
   </header>
-  <nav class="navigation" aria-label="Разделы опроса">
-    <div class="wrap">
-      <a href="#anketa">Анкета</a>
-      <a href="#napravleniya">Направления подготовки</a>
-      <a href="https://pricom.altspu.ru/" target="_blank" rel="noopener">Поступление <span aria-hidden="true">↗</span></a>
-    </div>
+  <nav class="navigation wrap" aria-label="Основное меню АлтГПУ">
+    <a href="https://www.altspu.ru/about_the_university/">Университет</a>
+    <a href="https://pricom.altspu.ru/">Абитуриенту</a>
+    <a href="https://www.altspu.ru/schedule/">Расписание</a>
+    <a href="https://www.altspu.ru/students/">Студенту</a>
+    <a href="https://www.altspu.ru/graduates/">Выпускнику</a>
+    <a href="https://www.altspu.ru/contacts/">Контакты</a>
+    <a href="https://www.altspu.ru/fakultet/">Институты</a>
+    <a href="https://www.altspu.ru/colledge/">Колледж</a>
+    <a href="https://www.altspu.ru/appeal/">Обращение ректора</a>
   </nav>
   <main>
-    <section class="hero" aria-labelledby="page-title">
-      <div class="wrap">
-        <p class="hero-label">Планируемый набор 2027</p>
-        <h1 id="page-title">Какие направления АлтГПУ тебе интересны?</h1>
-        <p class="intro">Расскажи, какие программы ты рассматриваешь и что хочешь узнать о поступлении. В справочнике можно посмотреть, чему учат и кем можно работать после выпуска.</p>
-        <div class="hero-actions">
-          <a class="button" href="#anketa">Начать опрос <span aria-hidden="true">↓</span></a>
-          <a class="button secondary" href="#napravleniya">Посмотреть направления <span aria-hidden="true">↓</span></a>
-        </div>
-        <p class="facts">Около 5 минут · Без имени и контактов</p>
+    <section class="banner" aria-label="Баннеры АлтГПУ">
+      <div class="banner-window">
+        <img class="banner-preview" id="banner-before" alt="" aria-hidden="true" width="1200" height="425" src="https://www.altspu.ru/upload/resize_cache/iblock/be4/1200_1200_1/345-_1_.png">
+        <a id="banner-link" href="https://www.altspu.ru/appeal/">
+          <img id="banner-img" src="https://www.altspu.ru/upload/resize_cache/iblock/9b0/1200_1200_1/ir_9b08f3bb38742efe9b2c947b5db64d74.png" width="1200" height="425" alt="Обращение ректора АлтГПУ">
+        </a>
+        <img class="banner-preview" id="banner-after" alt="" aria-hidden="true" width="1200" height="425" src="https://www.altspu.ru/upload/resize_cache/iblock/62a/1200_1200_1/ir_62ab7d8cc0510261a64e77d30d4019fd.png">
+        <button type="button" class="banner-button banner-prev" aria-label="Предыдущий баннер" hidden></button>
+        <button type="button" class="banner-button banner-next" aria-label="Следующий баннер" hidden></button>
+        <span class="visually-hidden" id="banner-status" aria-live="polite"></span>
       </div>
     </section>
     <div class="wrap page-content">
-      <section class="form" id="anketa" aria-labelledby="form-title" tabindex="-1">
-        <div class="form-head">
-          <h2 class="section-title" id="form-title">Анкета</h2>
-          <div class="form-actions">
-            <a class="button secondary" href="#napravleniya">О направлениях</a>
-            <a class="button secondary external" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Яндекс Формы <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="survey-slot" id="survey-slot">
-          <iframe id="survey" title="Профориентационная анкета в Яндекс Формах"
-            name="ya-form-6b1663fb97a377530e562df7" src="https://forms.yandex.ru/u/6b1663fb97a377530e562df7?iframe=1"
-            height="980"></iframe>
-        </div>
-        <div class="survey-fallback">
-          <p>На узком экране анкету удобнее открыть в Яндекс Формах.</p>
-          <a class="button" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Открыть анкету</a>
-        </div>
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">Профориентационный опрос АлтГПУ</h1>
+        <p>Для учащихся 9–11 классов. Расскажи, какие программы набора 2027 года ты рассматриваешь и что хочешь узнать о поступлении. Анкета займёт около 5 минут.</p>
+        <nav class="event-row" aria-label="Быстрые ссылки">
+          <a href="#anketa"><strong>Анкета</strong><span>Пройти опрос</span></a>
+          <a href="#pedagogika"><strong>Педагогика</strong><span>Школьные предметы и дополнительное образование</span></a>
+          <a href="#prikladnaya-matematika"><strong>Математика и логистика</strong><span>Прикладная математика и организация перевозок</span></a>
+          <a href="#iskusstvo"><strong>Искусство и дизайн</strong><span>Живопись, графика и дизайн</span></a>
+          <a href="https://pricom.altspu.ru/"><strong>Поступление</strong><span>Приёмная комиссия АлтГПУ</span></a>
+        </nav>
       </section>
+      <nav class="section-bar" aria-label="Разделы опроса">
+        <a href="#anketa">Анкета</a>
+        <a href="#napravleniya">Направления подготовки</a>
+        <a href="https://pricom.altspu.ru/">Абитуриенту</a>
+      </nav>
+      <div class="survey-layout">
+        <section class="form" id="anketa" aria-labelledby="form-title" tabindex="-1">
+          <div class="form-head">
+            <h2 class="section-title" id="form-title">Анкета</h2>
+            <div class="form-actions">
+              <a class="button secondary" href="#napravleniya">О направлениях</a>
+              <a class="button secondary external" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Яндекс Формы <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="survey-slot" id="survey-slot">
+            <iframe id="survey" title="Профориентационная анкета в Яндекс Формах"
+              name="ya-form-6b1663fb97a377530e562df7" src="https://forms.yandex.ru/u/6b1663fb97a377530e562df7?iframe=1"
+              height="980"></iframe>
+          </div>
+          <div class="survey-fallback">
+            <p>На узком экране анкету удобнее открыть в Яндекс Формах.</p>
+            <a class="button" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Открыть анкету</a>
+          </div>
+        </section>
+      <aside class="resources" aria-labelledby="resources-title">
+        <h2 id="resources-title">Абитуриенту</h2>
+        <ul>
+          <li><a href="#napravleniya">Направления подготовки</a></li>
+          <li><a href="https://pricom.altspu.ru/">Приёмная комиссия</a></li>
+          <li><a href="https://altspu.ru/sveden/education/eduop/">Учебные планы</a></li>
+          <li><a href="https://pricom.altspu.ru/vstupitelnye-ispytaniya/dop-test/">Творческие и профессиональные испытания</a></li>
+        </ul>
+      </aside>
+      </div>
       <section class="directory" id="napravleniya" aria-labelledby="directory-title" tabindex="-1">
         <h2 class="section-title" id="directory-title">Направления подготовки</h2>
         <p class="directory-intro">В справочнике собраны 10 позиций из анкеты по программам Института информационных технологий и физико-математического образования. У некоторых педагогических программ два профиля. Раскрой интересующее направление, чтобы посмотреть официальное название, содержание обучения и условия поступления.</p>
@@ -420,11 +509,59 @@
   </main>
   <footer class="footer">
     <div class="wrap">
-      <p>Опрос проводится в рамках производственной практики АлтГПУ.</p>
-      <a href="https://altspu.ru/sveden/education/eduop/" target="_blank" rel="noopener">Образовательные программы АлтГПУ <span aria-hidden="true">↗</span></a>
+      <div class="footer-grid">
+        <div>
+          <p>КОНТАКТЫ</p>
+          <p>656031 г. Барнаул, ул. Молодёжная, 55</p>
+          <p><a href="https://phone.altspu.ru/">Телефонный справочник</a></p>
+          <p>Приёмная комиссия <a href="tel:+73852629539">+7 (3852) 62-95-39</a></p>
+        </div>
+        <div>
+          <p><a href="https://www.altspu.ru/">Официальный сайт АлтГПУ</a></p>
+          <p><a href="https://altspu.ru/sveden/">Сведения об образовательной организации</a></p>
+          <p><a href="https://www.altspu.ru/ask_rector/">Подать электронное обращение</a></p>
+        </div>
+        <a class="footer-ministry" href="https://edu.gov.ru/" aria-label="Министерство просвещения Российской Федерации">
+          <img src="https://www.altspu.ru/local/templates/altspu/media/orel_logo.png" width="105" height="90" alt="">
+        </a>
+      </div>
+      <p class="footer-legal">Опрос проводится в рамках производственной практики АлтГПУ.</p>
     </div>
   </footer>
   <script>
+    const bannerSlides = [
+      ['https://www.altspu.ru/upload/resize_cache/iblock/be4/1200_1200_1/345-_1_.png', 'Студенческая жизнь АлтГПУ', 'https://www.altspu.ru/'],
+      ['https://www.altspu.ru/upload/resize_cache/iblock/9b0/1200_1200_1/ir_9b08f3bb38742efe9b2c947b5db64d74.png', 'Обращение ректора АлтГПУ', 'https://www.altspu.ru/appeal/'],
+      ['https://www.altspu.ru/upload/resize_cache/iblock/62a/1200_1200_1/ir_62ab7d8cc0510261a64e77d30d4019fd.png', 'Год единства народов России', 'https://www.altspu.ru/']
+    ];
+    const bannerImage = document.getElementById('banner-img');
+    const bannerLink = document.getElementById('banner-link');
+    const bannerBefore = document.getElementById('banner-before');
+    const bannerAfter = document.getElementById('banner-after');
+    const bannerStatus = document.getElementById('banner-status');
+    let activeSlide = 1;
+
+    function slideAt(index) {
+      return bannerSlides[(index + bannerSlides.length) % bannerSlides.length];
+    }
+
+    function moveBanner(offset) {
+      activeSlide = (activeSlide + offset + bannerSlides.length) % bannerSlides.length;
+      const [src, alt, href] = slideAt(activeSlide);
+      bannerImage.src = src;
+      bannerImage.alt = alt;
+      bannerLink.href = href;
+      bannerBefore.src = slideAt(activeSlide - 1)[0];
+      bannerAfter.src = slideAt(activeSlide + 1)[0];
+      bannerStatus.textContent = alt;
+    }
+
+    for (const [selector, offset] of [['.banner-prev', -1], ['.banner-next', 1]]) {
+      const button = document.querySelector(selector);
+      button.hidden = false;
+      button.addEventListener('click', () => moveBanner(offset));
+    }
+
     const frame = document.getElementById('survey');
     const formSection = document.getElementById('anketa');
     const surveySlot = document.getElementById('survey-slot');
