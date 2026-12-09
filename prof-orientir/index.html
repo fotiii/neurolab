@@ -374,6 +374,7 @@
       <div class="form-head">
         <h2 id="form-title">Анкета</h2>
         <div class="form-actions">
+          <a class="form-link" href="#anketa" aria-label="К началу анкеты">К началу <span aria-hidden="true">↑</span></a>
           <a class="form-link form-catalog" href="https://pricom.altspu.ru/" data-open-catalog aria-haspopup="dialog">О направлениях</a>
           <a class="form-link form-external" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7" aria-label="Открыть в Яндекс Формах">Яндекс Формы <span aria-hidden="true">↗</span></a>
         </div>
@@ -464,6 +465,7 @@
   <script>
     const scene = document.querySelector('.scene');
     const frame = document.getElementById('survey');
+    const formSection = document.getElementById('anketa');
     const surveySlot = document.getElementById('survey-slot');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -523,7 +525,22 @@
     }
 
     window.addEventListener('resize', fitSurvey);
-    if ('ResizeObserver' in window) new ResizeObserver(fitSurvey).observe(frame);
+    let previousSize;
+    function handleSurveyResize() {
+      const current = frame.getBoundingClientRect();
+      const movedToAnotherStep = previousSize && previousSize.height > 500 && current.height > 500
+        && Math.abs(current.width - previousSize.width) < 1
+        && Math.abs(current.height - previousSize.height) >= 48
+        && document.activeElement === frame
+        && current.top < -64
+        && current.top + previousSize.height < window.innerHeight * 1.8;
+      previousSize = current;
+      fitSurvey();
+      // The embedded form resizes its iframe after moving between pages.
+      // Return the reader to the section heading when it is off-screen.
+      if (movedToAnotherStep) formSection.scrollIntoView({block: 'start'});
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(handleSurveyResize).observe(frame);
     frame.addEventListener('load', fitSurvey);
     fitSurvey();
   </script>
