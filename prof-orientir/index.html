@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Профориентационный опрос о направлениях подготовки АлтГПУ для учащихся 9–11 классов.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#f3f6fa">
+  <meta name="theme-color" content="#eef4fa">
   <title>Какие направления АлтГПУ тебе интересны? — Опрос для школьников</title>
   <script defer src="https://forms.yandex.ru/_static/embed.js"></script>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f3f6fa;
+      --paper: #eef4fa;
       --white: #fff;
-      --ink: #152b42;
+      --ink: #18304a;
       --muted: #4e6178;
       --line: #dce5ef;
-      --blue: #075995;
-      --blue-hover: #064979;
+      --blue: #165e98;
+      --blue-hover: #114c7c;
       --navy: #183e64;
       --light-blue: #e5effb;
       --control: #edf2f8;
@@ -53,29 +53,30 @@
       grid-template-areas: "hero hero" "form guide";
       gap: var(--space-4) clamp(16px, 2.4vw, 28px);
       align-items: start;
-      padding-block-start: var(--space-6);
+      padding-block: var(--space-6) 36px;
     }
     .hero {
       grid-area: hero;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(180px, 236px);
+      grid-template-columns: minmax(0, 1fr) clamp(172px, 23vw, 276px);
       align-items: center;
-      gap: 22px 34px;
-      padding: clamp(23px, 4.1vw, 43px);
+      gap: 20px 36px;
+      padding: clamp(22px, 4vw, 45px);
       border: 1px solid #d5e4f2;
-      border-radius: calc(var(--radius) + 4px);
-      background: linear-gradient(116deg, #f8fbff 26%, #e8f1fc);
+      border-radius: 22px;
+      background: var(--white);
     }
-    .context { margin: 0 0 10px; color: var(--blue-hover); font-size: .82rem; font-weight: 650; }
-    h1 { max-width: 23ch; margin: 0; font-size: clamp(2.25rem, 4.15vw, 3.4rem); font-weight: 720; line-height: 1.08; letter-spacing: -.04em; text-wrap: balance; }
-    .intro { max-width: 35rem; margin: 14px 0 0; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.1rem); line-height: 1.5; }
+    .context { margin: 0 0 11px; color: var(--blue-hover); font-size: .88rem; font-weight: 650; }
+    h1 { max-width: 20ch; margin: 0; font-size: clamp(2.05rem, 4.2vw, 3.5rem); font-weight: 740; line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
+    .intro { max-width: 54ch; margin: 14px 0 0; color: var(--muted); font-size: clamp(.98rem, 1.7vw, 1.1rem); line-height: 1.5; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 16px; margin-top: 21px; }
     .button {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      justify-content: center;
+      gap: 10px;
       min-height: 48px;
-      margin-top: 20px;
-      padding: 10px 16px;
+      padding: 10px 17px;
       border-radius: 11px;
       background: var(--blue);
       color: var(--white);
@@ -85,23 +86,19 @@
     }
     .button:hover { background: var(--blue-hover); }
     .button:active { transform: translateY(1px); }
-    .facts { margin: 0; padding: 0 13px; border: 1px solid #d5e3f1; border-radius: 14px; background: #ffffffcf; }
-    .facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 10px; padding-block: 9px; }
-    .facts > div + div { border-top: 1px solid var(--line); }
-    .facts dt { color: var(--muted); font-size: .79rem; }
-    .facts dd { margin: 0; font-size: .83rem; font-weight: 650; }
-    .guide { grid-area: guide; align-self: stretch; min-width: 0; padding-bottom: 36px; }
+    .facts { margin: 0; color: var(--muted); font-size: .87rem; }
+    .guide { grid-area: guide; align-self: stretch; min-width: 0; }
     .guide-rail { position: sticky; top: var(--space-4); display: grid; gap: var(--space-3); }
     .guide-panel { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--card-shadow); }
     .scene {
       --lean-x: 0deg;
       --lean-y: 0deg;
-      --roll: 0deg;
-      --art-scale: .79;
+      --art-scale: 1.09;
       position: relative;
       display: grid;
       place-items: center;
-      min-height: 142px;
+      min-height: 200px;
+      border-radius: 14px;
       isolation: isolate;
       overflow: hidden;
       background: radial-gradient(ellipse at 60% 19%, #f6faff, #e1edf9 82%);
@@ -121,18 +118,15 @@
       width: 116px;
       height: 74px;
       pointer-events: none;
-      transform: scale(var(--art-scale)) rotateX(calc(53deg + var(--lean-x))) rotateY(var(--lean-y)) rotateZ(calc(-31deg + var(--roll)));
+      transform: scale(var(--art-scale)) rotateX(calc(53deg + var(--lean-x))) rotateY(var(--lean-y)) rotateZ(-31deg);
       transform-style: preserve-3d;
       transition: transform var(--medium) var(--motion);
     }
     .book {
-      --lift: 0px;
-      --pull: 0px;
       position: absolute;
       inset: 0;
-      transform: translate3d(calc(var(--x) + var(--pull)), var(--y), calc(var(--z) + var(--lift)));
+      transform: translate3d(var(--x), var(--y), var(--z));
       transform-style: preserve-3d;
-      transition: transform var(--medium) var(--enter);
     }
     .book--lower { --x: -18px; --y: 16px; --z: -25px; --paper-tone: #afc7e7; --pages: #80a1c7; --binding: #4e719a; --rule: #52779c; }
     .book--middle { --x: 2px; --y: 5px; --z: 0px; --paper-tone: #d0e6f9; --pages: #9abad5; --binding: #668aa9; --rule: #7093b2; }
@@ -170,30 +164,13 @@
         linear-gradient(var(--rule), var(--rule)) 0 18px / 82% 1px no-repeat;
       opacity: .73;
     }
-    .scene[data-chapter="about"] .book--upper,
-    .scene[data-chapter="programs"] .book--middle,
-    .scene[data-chapter="choice"] .book--lower { --lift: 13px; --pull: 13px; }
-    .guide-copy { padding: 12px; }
-    .guide-copy h2 { margin: 0 0 9px; font-size: .92rem; }
-    .chapter-buttons { display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 10px; background: var(--control); }
-    .chapter-buttons button {
-      flex: 1 1 auto;
-      min-height: 36px;
-      padding: 5px 6px;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      font-family: inherit;
-      font-size: .78rem;
-      font-weight: 600;
-      line-height: 1.2;
-      transition: color var(--fast) var(--motion), background-color var(--fast) var(--motion), box-shadow var(--fast) var(--motion);
-    }
-    .chapter-buttons button:hover { background: #f7fbff; color: var(--blue-hover); }
-    .chapter-buttons button[aria-pressed="true"] { border-color: #d8e3ee; background: var(--white); color: var(--blue-hover); box-shadow: var(--card-shadow); }
-    .guide-copy p { min-height: 3em; margin: 8px 1px 0; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+    .guide-copy { padding: 16px 15px; }
+    .guide-copy h2 { margin: 0 0 12px; font-size: .98rem; }
+    .stages { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .stages li { display: grid; grid-template-columns: 29px minmax(0, 1fr); align-items: start; gap: 9px; }
+    .stage-number { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 9px; color: var(--blue-hover); background: var(--light-blue); font-size: .78rem; font-weight: 700; }
+    .stages strong { display: block; font-size: .88rem; }
+    .stages p { margin: 1px 0 0; color: var(--muted); font-size: .81rem; line-height: 1.4; }
     .catalog-teaser { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--card-shadow); }
     .catalog-teaser a { display: flex; align-items: center; gap: 11px; padding: 13px 13px; color: var(--ink); text-decoration: none; transition: background-color var(--fast) var(--motion); }
     .catalog-teaser a:hover { background: #f3f8fe; }
@@ -203,24 +180,10 @@
     .catalog-icon { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--light-blue); color: var(--blue); }
     .catalog-icon::before { width: 14px; height: 15px; content: ""; border: 1.5px solid currentColor; border-radius: 2px 4px 4px 2px; background: linear-gradient(currentColor, currentColor) 3px 4px / 6px 1px no-repeat, linear-gradient(currentColor, currentColor) 3px 7px / 4px 1px no-repeat; }
     .catalog-chevron { margin-inline-start: auto; flex: none; color: var(--blue); font-size: 1.15rem; }
-    .catalog-peek {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(6px);
-      transition: grid-template-rows var(--medium) var(--motion), opacity var(--fast) var(--motion), transform var(--medium) var(--enter), visibility var(--medium);
-    }
-    .catalog-peek[data-visible="true"] { grid-template-rows: 1fr; opacity: 1; visibility: visible; transform: translateY(0); }
-    .catalog-peek > div { min-height: 0; overflow: hidden; }
-    .catalog-peek p { margin: 0 12px 12px; padding: 9px; border-radius: 9px; background: #f0f6fd; }
-    .catalog-peek strong { display: block; color: var(--ink); font-size: .83rem; }
-    .catalog-peek span { display: block; margin-top: 2px; }
     .form {
       grid-area: form;
       min-width: 0;
       scroll-margin-top: var(--space-2);
-      margin-bottom: var(--space-6);
       background: var(--white);
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -239,39 +202,17 @@
       border-bottom: 1px solid var(--line);
       border-radius: var(--radius) var(--radius) 0 0;
       background: var(--white);
-      transition: box-shadow var(--fast) var(--motion);
+      box-shadow: 0 3px 9px #1636530a;
     }
-    .form-head[data-scrolling="true"] { box-shadow: 0 6px 12px #16365313; }
     .form-head h2 { margin: 0; font-size: 1.17rem; line-height: 1.25; }
-    .form-link { display: inline-flex; align-items: center; gap: .35em; min-height: 36px; padding-inline: 8px; border-radius: 8px; color: var(--blue-hover); font-size: .875rem; font-weight: 600; text-decoration: none; }
+    .form-link { display: inline-flex; align-items: center; gap: .35em; min-height: 42px; padding-inline: 8px; border-radius: 8px; color: var(--blue-hover); font-size: .875rem; font-weight: 600; text-decoration: none; }
     .form-link:hover { background: var(--light-blue); }
     .form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 4px; }
     .form-catalog { display: none; }
-    .reading {
-      display: flex;
-      flex: 1 0 100%;
-      align-items: center;
-      gap: 10px;
-      color: var(--muted);
-      font-size: .75rem;
-    }
-    .reading progress {
-      appearance: none;
-      flex: 1;
-      height: 4px;
-      border: 0;
-      border-radius: 8px;
-      background: var(--light-blue);
-      color: var(--blue);
-      accent-color: var(--blue);
-    }
-    .reading progress::-webkit-progress-bar { border-radius: 8px; background: var(--light-blue); }
-    .reading progress::-webkit-progress-value { border-radius: 8px; background: var(--blue); }
-    .reading progress::-moz-progress-bar { border-radius: 8px; background: var(--blue); }
     .survey-slot { width: min(744px, calc(100% - 44px)); margin-inline: auto; }
     .survey-fallback { display: none; padding: 14px; }
     .survey-fallback p { margin: 0 0 12px; color: var(--muted); font-size: .88rem; }
-    .survey-fallback .button { margin: 0; }
+    .survey-fallback .button { width: 100%; }
     .survey-slot iframe { display: block; width: 100%; border: 0; }
     .survey-slot[data-compact="true"] { overflow: hidden; }
     .survey-slot[data-compact="true"] iframe {
@@ -340,20 +281,16 @@
     .footer { padding-block: 16px 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
     .footer p { margin: 0; }
     @media (max-width: 900px) {
-      .experience { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "guide" "form"; }
-      .hero { grid-template-columns: minmax(0, 1fr); gap: 15px; }
-      .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; }
-      .facts > div { display: block; min-width: 0; padding: 8px 9px; }
-      .facts > div + div { border-top: 0; border-inline-start: 1px solid var(--line); }
-      .guide { padding-bottom: 0; }
-      .guide-rail { position: static; grid-template-columns: minmax(0, 1.4fr) minmax(190px, 1fr); gap: var(--space-2); }
-      .guide-panel { display: grid; grid-template-columns: clamp(105px, 29%, 160px) minmax(0, 1fr); }
-      .scene { --art-scale: .56; min-height: 111px; }
-      .catalog-peek { display: none; }
+      .experience { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "form" "guide"; }
+      .guide-rail { position: static; grid-template-columns: minmax(0, 1.45fr) minmax(190px, 1fr); gap: var(--space-2); }
+      .scene { --art-scale: .81; min-height: 164px; }
       .form-catalog { display: inline-flex; }
     }
     @media (max-width: 640px) {
       .guide-rail { grid-template-columns: minmax(0, 1fr); }
+      .hero { display: block; }
+      .scene { display: none; }
+      .hero-actions { align-items: flex-start; flex-direction: column; }
       .catalog {
         inset: auto 0 0;
         width: 100%;
@@ -378,29 +315,13 @@
       .masthead .wrap { min-height: 51px; gap: 11px; }
       .experience { gap: var(--space-2); padding-top: var(--space-3); }
       .hero { padding: 17px 14px; border-radius: var(--radius); }
-      h1 { font-size: clamp(1.82rem, 8.3vw, 2.52rem); text-wrap: initial; }
-      .intro { margin-top: 13px; }
-      .button { min-height: 44px; margin-top: 17px; }
-      .facts dt { font-size: .72rem; }
-      .facts dd { font-size: .76rem; }
-      .guide-panel {
-        grid-template-columns: 1fr 86px;
-        grid-template-areas: "title art" "chapters chapters" "tip tip";
-        align-items: center;
-        gap: 6px var(--space-2);
-        padding: 8px 10px 10px;
-      }
-      .guide-copy { display: contents; }
-      .guide-copy h2 { grid-area: title; margin: 0; }
-      .guide-copy p { grid-area: tip; min-height: 2.7em; margin: 0 1px; }
-      .scene { grid-area: art; --art-scale: .33; min-height: 64px; border-radius: 8px; }
-      .stack { left: -6px; }
-      .chapter-buttons { grid-area: chapters; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .chapter-buttons button { min-height: 40px; padding-inline: 3px; }
-      .form { margin-bottom: var(--space-6); }
+      h1 { max-width: none; font-size: clamp(1.8rem, 7.6vw, 2.4rem); text-wrap: initial; }
+      .hero-actions { margin-top: 16px; }
+      .hero-actions .button { width: 100%; }
+      .intro { margin-top: 12px; }
       .form-head { padding-block: 9px; }
       .survey-slot { width: calc(100% - 18px); }
-      .form-link { padding-inline: 5px; font-size: .78rem; min-height: 36px; }
+      .form-link { padding-inline: 5px; font-size: .8rem; min-height: 40px; }
       .catalog-head { padding: 13px 15px 11px; }
       .catalog-body { padding-inline: 15px; }
       .catalog-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -412,14 +333,13 @@
       .form-head { column-gap: var(--space-2); padding-inline: 9px; }
       .form-head h2 { font-size: 1rem; }
       .survey-slot { width: calc(100% - 12px); }
-      .chapter-buttons button { font-size: .73rem; }
     }
     @media (max-width: 374px) {
       .survey-slot, .form-external { display: none; }
       .survey-fallback { display: block; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .stack, .book, .catalog-peek, .button, .chapter-buttons button, .form-head, .catalog-filters button, .catalog-teaser a { transition: none; }
+      .stack, .button, .catalog-filters button, .catalog-teaser a { transition: none; }
       .catalog[open], .catalog::backdrop { animation: none; }
     }
   </style>
@@ -427,44 +347,57 @@
 <body>
   <header class="masthead">
     <div class="wrap">
-      <span class="wordmark">АлтГПУ</span>
-      <span class="project">Учебный проект</span>
+      <span class="wordmark">Профориентир</span>
+      <span class="project">Учебный проект АлтГПУ</span>
     </div>
   </header>
   <main class="wrap experience">
     <section class="hero" aria-labelledby="page-title">
       <div>
-        <p class="context">Профориентационный опрос</p>
+        <p class="context">Опрос для 9–11 классов</p>
         <h1 id="page-title">Какие направления АлтГПУ тебе интересны?</h1>
-        <p class="intro">Помоги понять, какие программы набора 2027 года интересуют школьников и что им важно знать перед выбором.</p>
-        <a class="button" href="#anketa">Перейти к анкете <span aria-hidden="true">↓</span></a>
+        <p class="intro">Расскажи, какие программы набора 2027 года ты рассматриваешь и что хочешь узнать о них.</p>
+        <div class="hero-actions">
+          <a class="button" href="#anketa">Начать опрос <span aria-hidden="true">↓</span></a>
+          <p class="facts">Около 5 минут · Без имени и контактов</p>
+        </div>
       </div>
-      <dl class="facts" aria-label="Об опросе">
-        <div><dt>Классы</dt><dd>9–11</dd></div>
-        <div><dt>Время</dt><dd>Около 5 минут</dd></div>
-        <div><dt>Участие</dt><dd>По желанию</dd></div>
-      </dl>
+      <div class="scene" aria-hidden="true">
+        <div class="stack">
+          <div class="book book--lower"><span class="book-cover"></span></div>
+          <div class="book book--middle"><span class="book-cover"></span></div>
+          <div class="book book--upper"><span class="book-cover"></span></div>
+        </div>
+      </div>
+    </section>
+    <section class="form" id="anketa" aria-labelledby="form-title" tabindex="-1">
+      <div class="form-head">
+        <h2 id="form-title">Анкета</h2>
+        <div class="form-actions">
+          <a class="form-link form-catalog" href="https://pricom.altspu.ru/" data-open-catalog aria-haspopup="dialog">О направлениях</a>
+          <a class="form-link form-external" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7" aria-label="Открыть в Яндекс Формах">Яндекс Формы <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="survey-slot" id="survey-slot">
+        <iframe id="survey" title="Профориентационная анкета в Яндекс Формах"
+          name="ya-form-6b1663fb97a377530e562df7" src="https://forms.yandex.ru/u/6b1663fb97a377530e562df7?iframe=1"
+          height="980"></iframe>
+      </div>
+      <div class="survey-fallback">
+        <p>Все три этапа доступны в Яндекс Формах.</p>
+        <a class="button" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Открыть анкету</a>
+      </div>
     </section>
     <aside class="guide" aria-label="Об анкете и направлениях">
       <div class="guide-rail">
-        <div class="guide-panel">
-          <div class="scene" data-chapter="about" aria-hidden="true">
-            <div class="stack">
-              <div class="book book--lower"><span class="book-cover"></span></div>
-              <div class="book book--middle"><span class="book-cover"></span></div>
-              <div class="book book--upper"><span class="book-cover"></span></div>
-            </div>
-          </div>
-          <div class="guide-copy">
-            <h2>Что в анкете</h2>
-            <div class="chapter-buttons" role="group" aria-label="Части анкеты" hidden>
-              <button type="button" data-chapter="about" aria-pressed="true">О себе</button>
-              <button type="button" data-chapter="programs" aria-pressed="false">Направления</button>
-              <button type="button" data-chapter="choice" aria-pressed="false">Поступление</button>
-            </div>
-            <p id="chapter-description" aria-live="polite">Класс, планы после школы и знакомство с АлтГПУ.</p>
-          </div>
-        </div>
+        <section class="guide-panel guide-copy" aria-labelledby="stages-title">
+          <h2 id="stages-title">Что будет в анкете</h2>
+          <ol class="stages">
+            <li><span class="stage-number" aria-hidden="true">1</span><div><strong>О себе</strong><p>Класс, планы и знакомство с АлтГПУ.</p></div></li>
+            <li><span class="stage-number" aria-hidden="true">2</span><div><strong>Интересы</strong><p>Какие направления ты рассматриваешь.</p></div></li>
+            <li><span class="stage-number" aria-hidden="true">3</span><div><strong>Поступление</strong><p>Что важно при выборе программы.</p></div></li>
+          </ol>
+        </section>
         <section class="catalog-teaser" aria-labelledby="catalog-teaser-title">
           <a href="https://pricom.altspu.ru/" data-open-catalog aria-haspopup="dialog">
             <span class="catalog-icon" aria-hidden="true"></span>
@@ -474,31 +407,9 @@
             </div>
             <span class="catalog-chevron" aria-hidden="true">›</span>
           </a>
-          <div class="catalog-peek" data-visible="false">
-            <div><p><strong id="peek-title"></strong><span id="peek-text"></span></p></div>
-          </div>
         </section>
       </div>
     </aside>
-    <section class="form" id="anketa" aria-labelledby="form-title" tabindex="-1">
-      <div class="form-head">
-        <h2 id="form-title">Анкета</h2>
-        <div class="form-actions">
-          <a class="form-link form-catalog" href="https://pricom.altspu.ru/" data-open-catalog aria-haspopup="dialog">О направлениях</a>
-          <a class="form-link form-external" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7" aria-label="Открыть в Яндекс Формах">Яндекс Формы <span aria-hidden="true">↗</span></a>
-        </div>
-        <label class="reading" hidden>Прокрутка анкеты <progress id="scroll-progress" max="100" value="0"></progress></label>
-      </div>
-      <div class="survey-slot" id="survey-slot">
-        <iframe id="survey" title="Профориентационная анкета в Яндекс Формах"
-          name="ya-form-6b1663fb97a377530e562df7" src="https://forms.yandex.ru/u/6b1663fb97a377530e562df7?iframe=1"
-          height="980"></iframe>
-      </div>
-      <div class="survey-fallback">
-        <p>На узком экране анкета открывается на отдельной странице.</p>
-        <a class="button" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Открыть анкету</a>
-      </div>
-    </section>
   </main>
   <footer class="footer">
     <div class="wrap"><p>Опрос проводится в рамках производственной практики АлтГПУ.</p></div>
@@ -551,33 +462,14 @@
     </div>
   </dialog>
   <script>
-    const descriptions = {
-      about: 'Класс, планы после школы и знакомство с АлтГПУ.',
-      programs: 'Какие направления интересны и какое ты рассмотрел бы первым.',
-      choice: 'Что важно при выборе программы и где искать информацию.'
-    };
-
     const scene = document.querySelector('.scene');
-    const controls = document.querySelector('.chapter-buttons');
-    const buttons = controls.querySelectorAll('button');
-    const description = document.getElementById('chapter-description');
-    const meter = document.getElementById('scroll-progress');
     const frame = document.getElementById('survey');
     const surveySlot = document.getElementById('survey-slot');
-    const formHead = document.querySelector('.form-head');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
     const catalog = document.getElementById('program-catalog');
     const catalogFilters = catalog.querySelectorAll('[data-catalog-filter]');
     const catalogGroups = catalog.querySelectorAll('[data-catalog-group]');
-    const peek = document.querySelector('.catalog-peek');
-    const peekTitle = document.getElementById('peek-title');
-    const peekText = document.getElementById('peek-text');
-    const peekTopics = [
-      ['Педагогические профили', 'Узнай, как изучение школьных предметов сочетается с подготовкой к преподаванию.'],
-      ['Математика и логистика', 'Посмотри, как математические модели помогают сравнивать маршруты и затраты.'],
-      ['Искусство и дизайн', 'Сравни живопись, графику, проектирование пространств и дизайн мультимедиа.']
-    ];
     let catalogOpener;
     let catalogScroll = 0;
 
@@ -603,27 +495,6 @@
       });
     }
 
-    function revealText(element) {
-      if (reducedMotion.matches || typeof element.animate !== 'function') return;
-      for (const animation of element.getAnimations()) animation.cancel();
-      element.animate(
-        [{opacity: .45, transform: 'translateY(5px)'}, {opacity: 1, transform: 'translateY(0)'}],
-        {duration: 220, easing: 'cubic-bezier(.05, .69, .1, 1)'}
-      );
-    }
-
-    for (const button of buttons) {
-      button.addEventListener('click', () => {
-        const chapter = button.dataset.chapter;
-        if (scene.dataset.chapter === chapter) return;
-        scene.dataset.chapter = chapter;
-        description.textContent = descriptions[chapter];
-        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
-        revealText(description);
-      });
-    }
-    controls.hidden = false;
-
     scene.addEventListener('pointermove', (event) => {
       if (reducedMotion.matches || !finePointer.matches) return;
       const box = scene.getBoundingClientRect();
@@ -635,44 +506,11 @@
       scene.style.removeProperty('--lean-y');
     });
 
-    let updateQueued = false;
-    let activePeek = -1;
-    function updateProgress() {
-      updateQueued = false;
-      const bounds = frame.getBoundingClientRect();
-      const start = Math.min(140, window.innerHeight * 0.22);
-      const distance = Math.max(1, bounds.height - window.innerHeight + start);
-      const position = Math.min(1, Math.max(0, (start - bounds.top) / distance));
-      meter.value = Math.round(position * 100);
-      meter.parentElement.hidden = bounds.height < 500;
-      const scrolled = String(bounds.height >= 500 && position > 0.015);
-      if (formHead.dataset.scrolling !== scrolled) formHead.dataset.scrolling = scrolled;
-      scene.style.setProperty('--roll', reducedMotion.matches ? '0deg' : `${position * 20}deg`);
-
-      const topic = bounds.height < 500 || position < 0.18 || position > 0.88
-        ? -1
-        : Math.min(2, Math.floor((position - 0.18) / 0.23));
-      if (topic === activePeek) return;
-      activePeek = topic;
-      peek.dataset.visible = String(topic !== -1);
-      if (topic === -1) return;
-      [peekTitle.textContent, peekText.textContent] = peekTopics[topic];
-      revealText(peekTitle.parentElement);
-    }
-    function scheduleProgress() {
-      if (updateQueued) return;
-      updateQueued = true;
-      window.requestAnimationFrame(updateProgress);
-    }
-
     function fitSurvey() {
       // The embedded form has an intrinsic minimum width on small screens.
       const minimumWidth = 332;
       const availableWidth = surveySlot.clientWidth;
-      if (!availableWidth) {
-        scheduleProgress();
-        return;
-      }
+      if (!availableWidth) return;
       const scale = Math.min(1, availableWidth / minimumWidth);
       surveySlot.dataset.compact = String(scale < 1);
       if (scale < 1) {
@@ -682,12 +520,9 @@
       } else {
         surveySlot.style.removeProperty('height');
       }
-      scheduleProgress();
     }
 
-    window.addEventListener('scroll', scheduleProgress, {passive: true});
     window.addEventListener('resize', fitSurvey);
-    reducedMotion.addEventListener('change', scheduleProgress);
     if ('ResizeObserver' in window) new ResizeObserver(fitSurvey).observe(frame);
     frame.addEventListener('load', fitSurvey);
     fitSurvey();
