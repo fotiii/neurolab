@@ -532,8 +532,7 @@
         && Math.abs(current.width - previousSize.width) < 1
         && Math.abs(current.height - previousSize.height) >= 48
         && document.activeElement === frame
-        && current.top < -64
-        && current.top + previousSize.height < window.innerHeight * 1.8;
+        && current.top < -64;
       previousSize = current;
       fitSurvey();
       // The embedded form resizes its iframe after moving between pages.
