@@ -14,95 +14,45 @@
       --ink: #212529;
       --muted: #435c6e;
       --blue: #005d9c;
-      --top: #157fc4;
       --bar: #2790c0;
       --pale: #e6eff6;
       --line: #cfdee8;
-      --container: 1320px;
       font: 16px/1.5 "Trebuchet MS", system-ui, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; color: var(--ink); background: #fff; }
     a { color: var(--blue); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    :focus-visible { outline: 3px solid #005d9c; outline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
     [id] { scroll-margin-block-start: 14px; }
-    [hidden] { display: none !important; }
-    .wrap { width: min(100% - 24px, var(--container) - 24px); margin-inline: auto; }
-    .icon-library { position: absolute; }
-    .icon { width: .9em; height: .9em; vertical-align: -.1em; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-    .utility { background: var(--top); }
-    .utility-row { display: flex; justify-content: space-between; gap: 8px; }
-    .utility a { min-height: 42px; display: inline-flex; align-items: center; gap: 6px; padding: 8px; color: #fff; border-radius: 6px; }
-    .utility a:hover { background: #0e6ca9; }
-    .quick-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; padding: 4px 12px; background: var(--pale); font-size: .875rem; }
-    .quick-links .icon { margin-inline-end: 2px; }
-    .masthead { padding-top: 31px; }
-    .ministry, .university { display: flex; align-items: center; gap: 16px; font-weight: 700; }
-    .ministry { padding: 16px 0; justify-content: center; font-size: 22px; text-transform: uppercase; }
-    .university { margin-top: 16px; padding: 16px 0; font-size: 28px; line-height: 1.2; }
-    .university span { max-width: 700px; }
-    .university-emblem {
-      width: 120px; aspect-ratio: 1; flex: none; border-radius: 50%;
-      background: url("https://www.altspu.ru/upload/resize_cache/iblock/9b0/1200_1200_1/ir_9b08f3bb38742efe9b2c947b5db64d74.png") 1.73% 5.86% / 1188.12% 420.79% no-repeat;
+    .wrap { width: min(1116px, calc(100% - 24px)); margin-inline: auto; }
+    .masthead { padding-block: 16px; border-block: 4px solid #157fc4; border-bottom-width: 1px; border-bottom-color: var(--line); }
+    .masthead p { margin: 0; color: var(--blue); font-size: clamp(1.02rem, 3vw, 1.45rem); font-weight: 700; line-height: 1.25; }
+    .page-content { padding-block: clamp(16px, 3vw, 28px) 32px; }
+    .section-title {
+      margin: 0; padding: 9px 13px; font-size: clamp(1.05rem, 2.5vw, 1.25rem); font-weight: 700;
+      color: #fff; background: var(--blue); line-height: 1.25;
     }
-    .masthead img { object-fit: contain; flex: none; }
-    .navigation { display: flex; flex-wrap: wrap; }
-    .navigation a { display: inline-flex; align-items: center; min-height: 46px; padding: 8px; font-size: 20px; font-weight: 700; }
-    .navigation a:hover { background: var(--pale); text-decoration: none; }
-    .banner { overflow: hidden; background: #dce5f0; }
-    .banner-window { position: relative; width: min(100%, var(--container)); margin-inline: auto; }
-    .banner-window > a, .banner-window img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 425; }
-    .banner-preview { position: absolute; top: 0; filter: brightness(.42); }
-    #banner-before { right: 100%; }
-    #banner-after { left: 100%; }
-    .banner-button {
-      display: grid; place-items: center; position: absolute; top: calc(50% - 23px); width: 46px; height: 46px;
-      padding: 0; border: 0; background: #10233130; color: #fff; cursor: pointer;
-    }
-    .banner-button:hover { background: #102331a6; }
-    .banner-button::before { content: ""; width: 16px; height: 16px; border: solid currentColor; border-width: 0 3px 3px 0; }
-    .banner-prev { left: 0; } .banner-next { right: 0; }
-    .banner-prev::before { transform: translateX(3px) rotate(135deg); }
-    .banner-next::before { transform: translateX(-3px) rotate(-45deg); }
-    .page-content { padding-block: 35px 32px; }
-    .intro h1 { margin: 0 0 8px; color: var(--blue); font-size: clamp(1.65rem, 3vw, 2rem); line-height: 1.2; }
-    .intro p { max-width: 78ch; margin: 0; }
-    .event-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 20px 0 40px; }
-    .event-row a { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--pale); padding: 12px 10px 22px; text-align: center; }
-    .event-row a:hover { background: #d8e9f4; text-decoration: none; }
-    .event-row strong { font-size: 1.1rem; }
-    .event-row span { font-size: .875rem; }
-    .section-bar, .resources h2, .directory-group h3 { background: var(--bar); color: #fff; }
-    .section-bar { display: flex; flex-wrap: wrap; padding-inline: clamp(8px, 3.5vw, 48px); }
-    .section-bar a { display: inline-flex; align-items: center; min-height: 42px; padding-inline: 8px; color: #fff; font-size: 1rem; text-transform: uppercase; }
-    .utility a:focus-visible, .section-bar a:focus-visible, .footer a:focus-visible { outline-color: #fff; outline-offset: -2px; }
-    .survey-layout { display: grid; grid-template-columns: minmax(0, 2.08fr) minmax(0, 1fr); align-items: start; gap: 24px; margin: 28px 0 34px; }
-    .form { min-width: 0; }
-    .form-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
-    .section-title { margin: 0; color: var(--blue); font-size: clamp(1.35rem, 3vw, 1.75rem); line-height: 1.2; }
+    .form { min-width: 0; margin-bottom: 30px; }
+    .form-body { border: 1px solid var(--line); border-top: 0; padding: 12px; }
+    .form-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px 12px; }
+    .form-head p { margin: 0; color: var(--muted); font-size: .9rem; }
     .form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .button {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      padding: 6px 15px 5px; min-height: 29px; text-align: center; font-size: 15px; font-weight: 700; line-height: 16px;
-      background: #e0e9ec; color: var(--blue); box-shadow: 0 1px 2px #0003;
+      min-height: 37px; padding: 6px 12px; text-align: center; font-size: .9rem; font-weight: 700;
+      line-height: 1.2; background: #e0e9ec; color: var(--blue); box-shadow: 0 1px 2px #0003;
     }
     .button:hover { background: #d2e2eb; text-decoration: none; }
-    .survey-slot { width: 100%; margin-top: 12px; }
+    .survey-slot { width: min(100%, 840px); margin: 10px auto 0; }
     .survey-slot iframe { display: block; width: 100%; border: 0; }
-    .survey-slot[data-compact="true"] iframe { width: var(--survey-width); transform: scale(var(--survey-scale)); transform-origin: top left; }
     .survey-fallback { display: none; }
-    .resources { background: var(--pale); padding: 24px; }
-    .resources h2 { margin: 0; padding: 9px 14px; font-size: 1rem; font-weight: 700; text-transform: uppercase; text-align: center; }
-    .resources ul { list-style: none; padding: 0; margin: 11px 0 0; }
-    .resources li + li { border-top: 1px solid var(--line); }
-    .resources li a { display: block; padding: 10px 6px; font-weight: 700; }
+    .survey-slot[data-compact="true"] iframe { width: var(--survey-width); transform: scale(var(--survey-scale)); transform-origin: top left; }
+    .directory-group h3 { margin: 0; padding: 8px 12px; background: var(--pale); color: var(--blue); border: 1px solid var(--line); font-size: 1rem; text-transform: uppercase; }
     .directory-intro { max-width: 90ch; margin: 10px 0; }
     .directory-index { display: flex; flex-wrap: wrap; gap: 2px 18px; padding-block: 4px 12px; }
     .directory-index a { display: inline-flex; align-items: center; min-height: 36px; font-weight: 700; }
     .directory-group + .directory-group { margin-top: 20px; }
-    .directory-group h3 { font-size: 1rem; margin: 0; padding: 8px 12px; text-transform: uppercase; }
     .program { border: 1px solid var(--line); border-top: 0; }
     .program summary {
       display: grid; grid-template-columns: minmax(0, 1fr) max-content 24px; align-items: center; gap: 3px 10px;
@@ -127,451 +77,289 @@
     .program-links { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; }
     .program-links a, .admission-note a { text-decoration: underline; text-underline-offset: .15em; }
     .admission-note { margin: 17px 0 0; padding: 12px 14px; background: var(--pale); }
-    .footer { background: var(--bar); color: #fff; padding: 24px 0; }
-    .footer-grid { display: grid; grid-template-columns: 5fr 5fr 2fr; gap: 24px; }
-    .footer-grid p { margin: 0 0 7px; }
-    .footer-ministry { justify-self: center; align-self: center; }
-    .footer-ministry img { max-width: 100%; object-fit: contain; }
-    .footer a { color: #fff; }
-    .footer-legal { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid #ffffff50; font-size: .9rem; font-weight: 700; }
-    @media (max-width: 1399px) { :root { --container: 1140px; } }
-    @media (max-width: 1199px) { :root { --container: 960px; } }
-    @media (max-width: 991px) {
-      :root { --container: 720px; }
-      .masthead { padding-top: 10px; }
-      .navigation a { font-size: 16px; min-height: 40px; }
-      .ministry { font-size: 18px; }
-      .university { font-size: 23px; margin-top: 0; }
-      .survey-layout { grid-template-columns: minmax(0, 1fr); }
-      .event-row { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
-    }
     @media (max-width: 575px) {
-      .utility-row { font-size: .82rem; }
-      .quick-links { display: none; }
-      .masthead { padding-top: 0; }
-      .ministry, .university { justify-content: flex-start; gap: 10px; padding: 10px 0; font-size: 1rem; }
-      .ministry img { width: 50px; height: auto; }
-      .university-emblem { width: 58px; }
-      .navigation a { min-height: 38px; padding: 6px; font-size: .87rem; }
-      .banner-button { width: 38px; height: 42px; top: calc(50% - 21px); }
-      .page-content { padding-top: 22px; }
-      .event-row { margin-bottom: 23px; }
-      .event-row a { padding-block: 9px 14px; }
-      .section-bar a { font-size: .82rem; }
+      .masthead { padding-block: 12px; }
+      .form-body { padding-inline: 5px; }
+      .form-head { padding-inline: 6px; }
       .form-actions .button { min-height: 44px; }
       .program summary { grid-template-columns: minmax(0, 1fr) 24px; }
       .program-meta { grid-row: 2; grid-column: 1; }
       .chevron { grid-column: 2; grid-row: 1 / span 2; }
-      .program-facts, .footer-grid { grid-template-columns: minmax(0, 1fr); }
-      .footer-ministry { justify-self: start; }
+      .program-facts { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 374px) {
       .survey-slot, .form-actions .external { display: none; }
-      .survey-fallback { display: block; }
+      .survey-fallback { display: block; padding-inline: 6px; }
     }
   </style>
 </head>
 <body>
-  <svg width="0" height="0" class="icon-library" aria-hidden="true">
-    <symbol id="icon-account" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><circle cx="8" cy="6" r="2"/><path d="M4.2 12a4 4 0 0 1 7.6 0"/></symbol>
-    <symbol id="icon-search" viewBox="0 0 16 16"><circle cx="6.8" cy="6.8" r="4.6"/><path d="m10.5 10.5 4 4"/></symbol>
-    <symbol id="icon-calendar" viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="11" rx="1"/><path d="M1.5 7h13M5 1.5v4m6-4v4"/></symbol>
-    <symbol id="icon-university" viewBox="0 0 16 16"><path d="m1 5 7-3 7 3H1Zm1 9h12M4 7v5m4-5v5m4-5v5"/></symbol>
-    <symbol id="icon-screen" viewBox="0 0 16 16"><rect x="1.5" y="2" width="13" height="9.5" rx="1"/><path d="M8 11.5V14m-3 0h6"/></symbol>
-    <symbol id="icon-phone" viewBox="0 0 16 16"><path d="M3 2 2 3c-1 2.5 1 6 3.2 8.3 2.3 2.3 5.8 4 7.9 3.1l1.2-1.2c.4-.4.3-.9-.1-1.2l-2.6-2c-.4-.4-.8-.3-1.2.1l-.5.6c-.7.4-2.1-.7-3.1-1.7S4.9 6.7 5.4 6l.6-.6c.4-.4.3-.8 0-1.2L4.1 2c-.3-.4-.8-.4-1.1 0Z"/></symbol>
-    <symbol id="icon-mail" viewBox="0 0 16 16"><rect x="1.3" y="3" width="13.4" height="10" rx="1"/><path d="m2 4 6 4.8 6-4.8"/></symbol>
-    <symbol id="icon-location" viewBox="0 0 16 16"><path d="M8 14.5s4.5-4.5 4.5-8a4.5 4.5 0 0 0-9 0c0 3.5 4.5 8 4.5 8Z"/><circle cx="8" cy="6.3" r="1.5"/></symbol>
-  </svg>
-  <div class="utility">
-    <div class="wrap utility-row">
-      <a href="https://my.altspu.ru/"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#icon-account"></use></svg> Личный кабинет</a>
-      <a href="https://www.altspu.ru/search/"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#icon-search"></use></svg> Поиск по сайту</a>
-    </div>
-  </div>
-  <nav class="quick-links" aria-label="Сервисы АлтГПУ">
-    <a href="https://www.altspu.ru/schedule/students/"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#icon-calendar"></use></svg> Расписание занятий</a>
-    <a href="https://moodle.altspu.ru/"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#icon-university"></use></svg> Образовательный портал</a>
-    <a href="https://old.altspu.ru/press_center/"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#icon-screen"></use></svg> Пресс-служба</a>
-    <a href="https://phone.altspu.ru/"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#icon-phone"></use></svg> Телефонный справочник</a>
-    <a href="https://zimbra.altspu.ru/"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#icon-mail"></use></svg> Корпоративная почта</a>
-    <a href="https://www.altspu.ru/contacts/"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#icon-location"></use></svg> Контакты</a>
-  </nav>
-  <header class="masthead wrap">
-    <a class="ministry" href="https://edu.gov.ru/">
-      <img src="https://www.altspu.ru/local/templates/altspu/media/orel_logo2.png" width="120" height="101" alt="">
-      <span>Министерство просвещения Российской Федерации</span>
-    </a>
-    <a class="university" href="https://www.altspu.ru/">
-      <span class="university-emblem" aria-hidden="true"></span>
-      <span>Алтайский государственный педагогический университет</span>
-    </a>
+  <header class="masthead">
+    <div class="wrap"><p>Алтайский государственный педагогический университет</p></div>
   </header>
-  <nav class="navigation wrap" aria-label="Основное меню АлтГПУ">
-    <a href="https://www.altspu.ru/about_the_university/">Университет</a>
-    <a href="https://pricom.altspu.ru/">Абитуриенту</a>
-    <a href="https://www.altspu.ru/schedule/">Расписание</a>
-    <a href="https://www.altspu.ru/students/">Студенту</a>
-    <a href="https://www.altspu.ru/graduates/">Выпускнику</a>
-    <a href="https://www.altspu.ru/contacts/">Контакты</a>
-    <a href="https://www.altspu.ru/fakultet/">Институты</a>
-    <a href="https://www.altspu.ru/colledge/">Колледж</a>
-    <a href="https://www.altspu.ru/appeal/">Обращение ректора</a>
-  </nav>
-  <main>
-    <section class="banner" aria-label="Баннеры АлтГПУ">
-      <div class="banner-window">
-        <img class="banner-preview" id="banner-before" alt="" aria-hidden="true" width="1200" height="425" src="https://www.altspu.ru/upload/resize_cache/iblock/be4/1200_1200_1/345-_1_.png">
-        <a id="banner-link" href="https://www.altspu.ru/appeal/">
-          <img id="banner-img" src="https://www.altspu.ru/upload/resize_cache/iblock/9b0/1200_1200_1/ir_9b08f3bb38742efe9b2c947b5db64d74.png" width="1200" height="425" alt="Обращение ректора АлтГПУ">
-        </a>
-        <img class="banner-preview" id="banner-after" alt="" aria-hidden="true" width="1200" height="425" src="https://www.altspu.ru/upload/resize_cache/iblock/62a/1200_1200_1/ir_62ab7d8cc0510261a64e77d30d4019fd.png">
-        <button type="button" class="banner-button banner-prev" aria-label="Предыдущий баннер" hidden></button>
-        <button type="button" class="banner-button banner-next" aria-label="Следующий баннер" hidden></button>
-        <span class="visually-hidden" id="banner-status" aria-live="polite"></span>
+  <main class="wrap page-content">
+    <section class="form" id="anketa" aria-labelledby="form-title" tabindex="-1">
+      <h1 class="section-title" id="form-title">Профориентационный опрос</h1>
+      <div class="form-body">
+        <div class="form-head">
+          <p>Для учащихся 9–11 классов · Около 5 минут</p>
+          <div class="form-actions">
+            <a class="button" href="#napravleniya">О направлениях</a>
+            <a class="button external" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Яндекс Формы <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="survey-slot" id="survey-slot">
+          <iframe id="survey" title="Профориентационная анкета в Яндекс Формах"
+            name="ya-form-6b1663fb97a377530e562df7" src="https://forms.yandex.ru/u/6b1663fb97a377530e562df7?iframe=1"
+            height="980"></iframe>
+        </div>
+        <div class="survey-fallback">
+          <p>На узком экране анкету удобнее открыть в Яндекс Формах.</p>
+          <a class="button" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Открыть анкету</a>
+        </div>
       </div>
     </section>
-    <div class="wrap page-content">
-      <section class="intro" aria-labelledby="page-title">
-        <h1 id="page-title">Профориентационный опрос АлтГПУ</h1>
-        <p>Для учащихся 9–11 классов. Расскажи, какие программы набора 2027 года ты рассматриваешь и что хочешь узнать о поступлении. Анкета займёт около 5 минут.</p>
-        <nav class="event-row" aria-label="Быстрые ссылки">
-          <a href="#anketa"><strong>Анкета</strong><span>Пройти опрос</span></a>
-          <a href="#pedagogika"><strong>Педагогика</strong><span>Школьные предметы и дополнительное образование</span></a>
-          <a href="#prikladnaya-matematika"><strong>Математика и логистика</strong><span>Прикладная математика и организация перевозок</span></a>
-          <a href="#iskusstvo"><strong>Искусство и дизайн</strong><span>Живопись, графика и дизайн</span></a>
-          <a href="https://pricom.altspu.ru/"><strong>Поступление</strong><span>Приёмная комиссия АлтГПУ</span></a>
-        </nav>
-      </section>
-      <nav class="section-bar" aria-label="Разделы опроса">
-        <a href="#anketa">Анкета</a>
-        <a href="#napravleniya">Направления подготовки</a>
-        <a href="https://pricom.altspu.ru/">Абитуриенту</a>
+    <section class="directory" id="napravleniya" aria-labelledby="directory-title" tabindex="-1">
+      <h2 class="section-title" id="directory-title">Направления подготовки</h2>
+      <p class="directory-intro">В справочнике собраны 10 позиций из анкеты по программам Института информационных технологий и физико-математического образования. У некоторых педагогических программ два профиля. Раскрой интересующее направление, чтобы посмотреть официальное название, содержание обучения и условия поступления.</p>
+      <nav class="directory-index" aria-label="Группы направлений">
+        <a href="#pedagogika">Педагогика</a>
+        <a href="#prikladnaya-matematika">Прикладная математика</a>
+        <a href="#iskusstvo">Искусство и дизайн</a>
       </nav>
-      <div class="survey-layout">
-        <section class="form" id="anketa" aria-labelledby="form-title" tabindex="-1">
-          <div class="form-head">
-            <h2 class="section-title" id="form-title">Анкета</h2>
-            <div class="form-actions">
-              <a class="button secondary" href="#napravleniya">О направлениях</a>
-              <a class="button secondary external" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Яндекс Формы <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <div class="survey-slot" id="survey-slot">
-            <iframe id="survey" title="Профориентационная анкета в Яндекс Формах"
-              name="ya-form-6b1663fb97a377530e562df7" src="https://forms.yandex.ru/u/6b1663fb97a377530e562df7?iframe=1"
-              height="980"></iframe>
-          </div>
-          <div class="survey-fallback">
-            <p>На узком экране анкету удобнее открыть в Яндекс Формах.</p>
-            <a class="button" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Открыть анкету</a>
-          </div>
-        </section>
-      <aside class="resources" aria-labelledby="resources-title">
-        <h2 id="resources-title">Абитуриенту</h2>
-        <ul>
-          <li><a href="#napravleniya">Направления подготовки</a></li>
-          <li><a href="https://pricom.altspu.ru/">Приёмная комиссия</a></li>
-          <li><a href="https://altspu.ru/sveden/education/eduop/">Учебные планы</a></li>
-          <li><a href="https://pricom.altspu.ru/vstupitelnye-ispytaniya/dop-test/">Творческие и профессиональные испытания</a></li>
-        </ul>
-      </aside>
-      </div>
-      <section class="directory" id="napravleniya" aria-labelledby="directory-title" tabindex="-1">
-        <h2 class="section-title" id="directory-title">Направления подготовки</h2>
-        <p class="directory-intro">В справочнике собраны 10 позиций из анкеты по программам Института информационных технологий и физико-математического образования. У некоторых педагогических программ два профиля. Раскрой интересующее направление, чтобы посмотреть официальное название, содержание обучения и условия поступления.</p>
-        <nav class="directory-index" aria-label="Группы направлений">
-          <a href="#pedagogika">Педагогика</a>
-          <a href="#prikladnaya-matematika">Прикладная математика</a>
-          <a href="#iskusstvo">Искусство и дизайн</a>
-        </nav>
-      <section class="directory-group" aria-labelledby="pedagogika">
-        <h3 id="pedagogika">Педагогика</h3>
-        <details class="program" id="matematika">
-          <summary>
-            <span class="program-title">Математика</span>
-            <span class="program-meta">44.03.05 · Бакалавриат</span>
-            <span class="chevron" aria-hidden="true"></span>
-          </summary>
-          <div class="program-content">
-            <p class="profile">Математика и информатика; Математика и экономика; Математика и технология</p>
-            <p class="format">Бакалавриат · очно 5 лет</p>
-            <p>Подготовка учителя математики с дополнительной специализацией. Второй профиль определяет, будет ли выпускник также готов преподавать информатику, экономику или технологию.</p>
-            <dl class="program-facts">
-              <div><dt>Что изучают</dt><dd>Алгебра и теория чисел, геометрия, математический анализ. Педагогическая часть посвящена методике обучения математике, возрастной психологии и оцениванию.</dd></div>
-              <div><dt>Практика и проекты</dt><dd>На педагогической практике студенты осваивают проектирование уроков, подбор заданий и разбор ошибок учеников.</dd></div>
-              <div><dt>Кем можно работать</dt><dd>Учитель математики и предмета второго профиля, педагог дополнительного образования.</dd></div>
-              <div><dt>Вступительные испытания</dt><dd>Сочетание вступительных испытаний зависит от второго профиля. У «Математики и технологии» в 2026 году были русский язык, профильная математика и профессиональное испытание по технологии.</dd></div>
-            </dl>
-            <ul class="program-links">
-              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%20%D0%B8%20%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </details>
-        <details class="program" id="informatika">
-          <summary>
-            <span class="program-title">Информатика</span>
-            <span class="program-meta">44.03.05 · Бакалавриат</span>
-            <span class="chevron" aria-hidden="true"></span>
-          </summary>
-          <div class="program-content">
-            <p class="profile">Математика и информатика</p>
-            <p class="format">Бакалавриат · очно 5 лет · заочно 5 лет 6 месяцев</p>
-            <p>Двухпрофильная программа для тех, кому интересно изучать математику, программировать и объяснять цифровые технологии школьникам.</p>
-            <dl class="program-facts">
-              <div><dt>Что изучают</dt><dd>Программирование и алгоритмы, устройство вычислительных систем, информационные технологии, математические дисциплины и методика преподавания двух школьных предметов.</dd></div>
-              <div><dt>Практика и проекты</dt><dd>Педагогическая практика связывает предметную подготовку со школьным уроком: нужно спланировать объяснение, подобрать задания и организовать работу учеников за компьютером.</dd></div>
-              <div><dt>Кем можно работать</dt><dd>Учитель информатики и математики, педагог кружка программирования или другой программы дополнительного образования.</dd></div>
-              <div><dt>Вступительные испытания</dt><dd>Условия для очной и заочной форм уточняй по карточке программы в год поступления.</dd></div>
-            </dl>
-            <ul class="program-links">
-              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%20%D0%B8%20%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </details>
-        <details class="program" id="fizika">
-          <summary>
-            <span class="program-title">Физика</span>
-            <span class="program-meta">44.03.05 · Бакалавриат</span>
-            <span class="chevron" aria-hidden="true"></span>
-          </summary>
-          <div class="program-content">
-            <p class="profile">Технология и физика</p>
-            <p class="format">Бакалавриат · очно 5 лет</p>
-            <p>Двухпрофильная подготовка для преподавания физики и технологии. Она соединяет изучение физических явлений с практической работой в школьной лаборатории и мастерской.</p>
-            <dl class="program-facts">
-              <div><dt>Что изучают</dt><dd>Механика, электричество, оптика, работа с измерениями, методика преподавания физики и технологическая подготовка.</dd></div>
-              <div><dt>Практика и проекты</dt><dd>Студенты осваивают подготовку демонстраций и лабораторных работ, объяснение результатов измерений и безопасную организацию занятий.</dd></div>
-              <div><dt>Кем можно работать</dt><dd>Учитель физики и технологии, педагог естественно-научных и технических кружков.</dd></div>
-              <div><dt>Вступительные испытания</dt><dd>В 2026 году для этой программы требовались русский язык, обществознание и профессиональное испытание по технологии.</dd></div>
-            </dl>
-            <ul class="program-links">
-              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </details>
-        <details class="program" id="tehnologiya">
-          <summary>
-            <span class="program-title">Технология</span>
-            <span class="program-meta">44.03.05 · Бакалавриат</span>
-            <span class="chevron" aria-hidden="true"></span>
-          </summary>
-          <div class="program-content">
-            <p class="profile">Технология и физика; Математика и технология</p>
-            <p class="format">Бакалавриат · очно 5 лет</p>
-            <p>Подготовка учителя труда и технологии в сочетании с физикой или математикой. Здесь важны проектирование и изготовление, а также умение научить этому школьников.</p>
-            <dl class="program-facts">
-              <div><dt>Что изучают</dt><dd>Материалы и способы обработки, техническая графика, проектная деятельность, организация школьной мастерской и методика обучения технологии. Предметная подготовка дополняется дисциплинами второго профиля.</dd></div>
-              <div><dt>Практика и проекты</dt><dd>Студенты отрабатывают планирование технологического процесса, разработку учебных проектов, проведение практических занятий и инструктаж по безопасности.</dd></div>
-              <div><dt>Кем можно работать</dt><dd>Учитель труда (технологии) и второго предмета, педагог дополнительного технического образования.</dd></div>
-              <div><dt>Вступительные испытания</dt><dd>В 2026 году для обоих профилей были русский язык и профессиональное испытание по технологии. Ещё один предмет зависел от программы: обществознание либо профильная математика.</dd></div>
-            </dl>
-            <ul class="program-links">
-              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%20%D0%B8%20%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </details>
-        <details class="program" id="izo">
-          <summary>
-            <span class="program-title">Изобразительное искусство</span>
-            <span class="program-meta">44.03.05 · Бакалавриат</span>
-            <span class="chevron" aria-hidden="true"></span>
-          </summary>
-          <div class="program-content">
-            <p class="profile">Изобразительное искусство и дополнительное образование (компьютерная графика)</p>
-            <p class="format">Бакалавриат · очно 5 лет</p>
-            <p>Профиль для будущих учителей ИЗО и педагогов художественных кружков. Подготовка соединяет изобразительное искусство с цифровой графикой и методикой работы с учениками.</p>
-            <dl class="program-facts">
-              <div><dt>Что изучают</dt><dd>Рисунок, живопись, композиция, история искусств, компьютерная графика и методика преподавания. Педагогические дисциплины помогают выбирать задания по возрасту и уровню подготовки.</dd></div>
-              <div><dt>Практика и проекты</dt><dd>Студенты развивают собственные художественные навыки и учатся строить занятия для школы, студии и программ дополнительного образования.</dd></div>
-              <div><dt>Кем можно работать</dt><dd>Учитель ИЗО, педагог художественной студии или кружка компьютерной графики.</dd></div>
-              <div><dt>Вступительные испытания</dt><dd>В 2026 году были русский язык, обществознание и два профессиональных испытания: изобразительное искусство и композиция по дизайну.</dd></div>
-            </dl>
-            <ul class="program-links">
-              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%BE%20%D0%B8%20%D0%94%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </details>
-      </section>
-      <section class="directory-group" aria-labelledby="prikladnaya-matematika">
-        <h3 id="prikladnaya-matematika">Прикладная математика</h3>
-        <details class="program" id="logistika">
-          <summary>
-            <span class="program-title">Прикладная математика и логистика</span>
-            <span class="program-meta">01.03.04 · Бакалавриат</span>
-            <span class="chevron" aria-hidden="true"></span>
-          </summary>
-          <div class="program-content">
-            <p class="profile">Прикладная математика, профиль «Логистическая деятельность организации»</p>
-            <p class="format">Бакалавриат · очно 4 года</p>
-            <p>Студенты учатся применять математику и цифровые инструменты к управлению запасами, перевозками и сроками поставок.</p>
-            <dl class="program-facts">
-              <div><dt>Что изучают</dt><dd>Математическое моделирование, методы оптимизации, анализ данных, инструменты автоматизации логистических процессов и теория логистики.</dd></div>
-              <div><dt>Практика и проекты</dt><dd>В проектах сравнивают варианты работы по показателям затрат, времени и загрузки ресурсов. Учебный план и виды практики опубликованы в карточке программы.</dd></div>
-              <div><dt>Кем можно работать</dt><dd>Логист, специалист по планированию доставки и запасов, аналитик логистических процессов.</dd></div>
-              <div><dt>Вступительные испытания</dt><dd>В 2026 году были русский язык, профильная математика и физика либо информатика на выбор.</dd></div>
-            </dl>
-            <ul class="program-links">
-              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%9B%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </details>
-      </section>
-      <section class="directory-group" aria-labelledby="iskusstvo">
-        <h3 id="iskusstvo">Искусство и дизайн</h3>
-        <details class="program" id="zhivopis">
-          <summary>
-            <span class="program-title">Живопись</span>
-            <span class="program-meta">54.05.02 · Специалитет</span>
-            <span class="chevron" aria-hidden="true"></span>
-          </summary>
-          <div class="program-content">
-            <p class="profile">Художник-живописец (театрально-декорационная живопись)</p>
-            <p class="format">Специалитет · очно 6 лет</p>
-            <p>Художественная подготовка для работы со сценическим пространством. От замысла спектакля студенты переходят к эскизам, декорациям, сценическим костюмам и макетам.</p>
-            <dl class="program-facts">
-              <div><dt>Что изучают</dt><dd>Живопись и рисунок, колористика, композиция, пластическая анатомия, история костюма, техника сцены и макета, художественное оформление спектакля.</dd></div>
-              <div><dt>Практика и проекты</dt><dd>В программе есть пленэрная, творческая, музейная и исполнительская практики. Студенты осваивают живописные материалы, оформление сцены и мультимедийные технологии для спектакля.</dd></div>
-              <div><dt>Кем можно работать</dt><dd>Художник-живописец, художник-декоратор. Навыки применимы в театре, выставочных и культурных проектах.</dd></div>
-              <div><dt>Вступительные испытания</dt><dd>В 2026 году были русский язык, литература, живопись и композиция по театрально-декорационной живописи.</dd></div>
-            </dl>
-            <ul class="program-links">
-              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%A5%D1%83%D0%B4%D0%BE%D0%B6%D0%BD%D0%B8%D0%BA-%D0%B6%D0%B8%D0%B2%D0%BE%D0%BF%D0%B8%D1%81%D0%B5%D1%86%20(%D1%82%D0%B5%D0%B0%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE-%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B6%D0%B8%D0%B2%D0%BE%D0%BF%D0%B8%D1%81%D1%8C)" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </details>
-        <details class="program" id="grafika">
-          <summary>
-            <span class="program-title">Графика</span>
-            <span class="program-meta">54.05.03 · Специалитет</span>
-            <span class="chevron" aria-hidden="true"></span>
-          </summary>
-          <div class="program-content">
-            <p class="profile">Художник анимации и компьютерной графики</p>
-            <p class="format">Специалитет · очно 6 лет</p>
-            <p>Специальность для работы с визуальными образами в анимации: от идеи и персонажа до движения, монтажа и презентации проекта.</p>
-            <dl class="program-facts">
-              <div><dt>Что изучают</dt><dd>Рисунок, композиция, концепт-арт, классическая анимация, компьютерная графика, режиссура анимационного фильма, сценарное мастерство, монтаж и звуковое оформление.</dd></div>
-              <div><dt>Практика и проекты</dt><dd>Технологическая, творческая и художественно-проектная практики помогают пройти путь от эскизов и визуальной разработки до представления анимационного проекта.</dd></div>
-              <div><dt>Кем можно работать</dt><dd>Художник-аниматор, художник компьютерной графики, концепт-художник. Профессиональные области включают анимацию, кино и цифровые медиа.</dd></div>
-              <div><dt>Вступительные испытания</dt><dd>В 2026 году были русский язык, литература, рисунок и композиция по анимации и компьютерной графике.</dd></div>
-            </dl>
-            <ul class="program-links">
-              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%A5%D1%83%D0%B4%D0%BE%D0%B6%D0%BD%D0%B8%D0%BA%20%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%86%D0%B8%D0%B8%20%D0%B8%20%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%BE%D0%B9%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B8" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </details>
-        <details class="program" id="sreda">
-          <summary>
-            <span class="program-title">Предметно-средовой дизайн</span>
-            <span class="program-meta">44.03.04 · Бакалавриат</span>
-            <span class="chevron" aria-hidden="true"></span>
-          </summary>
-          <div class="program-content">
-            <p class="profile">Профессиональное обучение (по отраслям), профиль «Предметно-средовой дизайн»</p>
-            <p class="format">Бакалавриат · очно 4 года</p>
-            <p>Подготовка в проектировании предметов и пространств с учётом человека, назначения среды и свойств материалов. Включает педагогику и методику преподавания специальных дисциплин.</p>
-            <dl class="program-facts">
-              <div><dt>Что изучают</dt><dd>Проектирование, материаловедение, макетирование, эргономика, ландшафтное проектирование, проектная графика и компьютерные инструменты для работы со средой.</dd></div>
-              <div><dt>Практика и проекты</dt><dd>Есть технологическая и педагогическая практики. В учебной работе студенты развивают замысел до схем, макета и презентации проекта.</dd></div>
-              <div><dt>Кем можно работать</dt><dd>Дизайнер среды, участник проектных команд по оформлению выставок и пространств, преподаватель профильных дисциплин при соблюдении требований работодателя.</dd></div>
-              <div><dt>Вступительные испытания</dt><dd>В 2026 году были русский язык, обществознание, рисунок и композиция по дизайну.</dd></div>
-            </dl>
-            <ul class="program-links">
-              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%9F%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%D0%BD%D0%BE-%D1%81%D1%80%D0%B5%D0%B4%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </details>
-        <details class="program" id="multimedia">
-          <summary>
-            <span class="program-title">Дизайн мультимедиа</span>
-            <span class="program-meta">44.03.04 · Бакалавриат</span>
-            <span class="chevron" aria-hidden="true"></span>
-          </summary>
-          <div class="program-content">
-            <p class="profile">Профессиональное обучение (по отраслям), профиль «Дизайн мультимедиа»</p>
-            <p class="format">Бакалавриат · очно 4 года</p>
-            <p>Программа по визуальной коммуникации в цифровых медиа. Она включает графический и веб-дизайн, аудиовизуальные форматы и подготовку к преподаванию специальных дисциплин.</p>
-            <dl class="program-facts">
-              <div><dt>Что изучают</dt><dd>Веб-графика и веб-дизайн, дизайн лендинга, аудиовизуальные и мультимедийные технологии, история дизайна и основы интеллектуальной собственности.</dd></div>
-              <div><dt>Практика и проекты</dt><dd>Технологическая, профессионально-квалификационная и педагогическая практики связывают проектную работу с профессиональной деятельностью. Изучается также методика преподавания специальных дисциплин.</dd></div>
-              <div><dt>Кем можно работать</dt><dd>Мультимедийный или веб-дизайнер, специалист по визуальным материалам для образовательных и медиапроектов.</dd></div>
-              <div><dt>Вступительные испытания</dt><dd>Вступительные испытания проверяй по строке программы в действующем перечне. Программы профессиональных и творческих испытаний опубликованы у приёмной комиссии.</dd></div>
-            </dl>
-            <ul class="program-links">
-              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BC%D0%B5%D0%B4%D0%B8%D0%B0" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </details>
-      </section>
-        <p class="admission-note">Сведения о программах и испытаниях сверены с опубликованными учебными планами и перечнем приёма 2026 года. Актуальные условия набора 2027 года публикует <a href="https://pricom.altspu.ru/" target="_blank" rel="noopener">приёмная комиссия АлтГПУ</a>.</p>
-      </section>
-    </div>
+    <section class="directory-group" aria-labelledby="pedagogika">
+      <h3 id="pedagogika">Педагогика</h3>
+      <details class="program" id="matematika">
+        <summary>
+          <span class="program-title">Математика</span>
+          <span class="program-meta">44.03.05 · Бакалавриат</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="program-content">
+          <p class="profile">Математика и информатика; Математика и экономика; Математика и технология</p>
+          <p class="format">Бакалавриат · очно 5 лет</p>
+          <p>Подготовка учителя математики с дополнительной специализацией. Второй профиль определяет, будет ли выпускник также готов преподавать информатику, экономику или технологию.</p>
+          <dl class="program-facts">
+            <div><dt>Что изучают</dt><dd>Алгебра и теория чисел, геометрия, математический анализ. Педагогическая часть посвящена методике обучения математике, возрастной психологии и оцениванию.</dd></div>
+            <div><dt>Практика и проекты</dt><dd>На педагогической практике студенты осваивают проектирование уроков, подбор заданий и разбор ошибок учеников.</dd></div>
+            <div><dt>Кем можно работать</dt><dd>Учитель математики и предмета второго профиля, педагог дополнительного образования.</dd></div>
+            <div><dt>Вступительные испытания</dt><dd>Сочетание вступительных испытаний зависит от второго профиля. У «Математики и технологии» в 2026 году были русский язык, профильная математика и профессиональное испытание по технологии.</dd></div>
+          </dl>
+          <ul class="program-links">
+            <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%20%D0%B8%20%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </details>
+      <details class="program" id="informatika">
+        <summary>
+          <span class="program-title">Информатика</span>
+          <span class="program-meta">44.03.05 · Бакалавриат</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="program-content">
+          <p class="profile">Математика и информатика</p>
+          <p class="format">Бакалавриат · очно 5 лет · заочно 5 лет 6 месяцев</p>
+          <p>Двухпрофильная программа для тех, кому интересно изучать математику, программировать и объяснять цифровые технологии школьникам.</p>
+          <dl class="program-facts">
+            <div><dt>Что изучают</dt><dd>Программирование и алгоритмы, устройство вычислительных систем, информационные технологии, математические дисциплины и методика преподавания двух школьных предметов.</dd></div>
+            <div><dt>Практика и проекты</dt><dd>Педагогическая практика связывает предметную подготовку со школьным уроком: нужно спланировать объяснение, подобрать задания и организовать работу учеников за компьютером.</dd></div>
+            <div><dt>Кем можно работать</dt><dd>Учитель информатики и математики, педагог кружка программирования или другой программы дополнительного образования.</dd></div>
+            <div><dt>Вступительные испытания</dt><dd>Условия для очной и заочной форм уточняй по карточке программы в год поступления.</dd></div>
+          </dl>
+          <ul class="program-links">
+            <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%20%D0%B8%20%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </details>
+      <details class="program" id="fizika">
+        <summary>
+          <span class="program-title">Физика</span>
+          <span class="program-meta">44.03.05 · Бакалавриат</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="program-content">
+          <p class="profile">Технология и физика</p>
+          <p class="format">Бакалавриат · очно 5 лет</p>
+          <p>Двухпрофильная подготовка для преподавания физики и технологии. Она соединяет изучение физических явлений с практической работой в школьной лаборатории и мастерской.</p>
+          <dl class="program-facts">
+            <div><dt>Что изучают</dt><dd>Механика, электричество, оптика, работа с измерениями, методика преподавания физики и технологическая подготовка.</dd></div>
+            <div><dt>Практика и проекты</dt><dd>Студенты осваивают подготовку демонстраций и лабораторных работ, объяснение результатов измерений и безопасную организацию занятий.</dd></div>
+            <div><dt>Кем можно работать</dt><dd>Учитель физики и технологии, педагог естественно-научных и технических кружков.</dd></div>
+            <div><dt>Вступительные испытания</dt><dd>В 2026 году для этой программы требовались русский язык, обществознание и профессиональное испытание по технологии.</dd></div>
+          </dl>
+          <ul class="program-links">
+            <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </details>
+      <details class="program" id="tehnologiya">
+        <summary>
+          <span class="program-title">Технология</span>
+          <span class="program-meta">44.03.05 · Бакалавриат</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="program-content">
+          <p class="profile">Технология и физика; Математика и технология</p>
+          <p class="format">Бакалавриат · очно 5 лет</p>
+          <p>Подготовка учителя труда и технологии в сочетании с физикой или математикой. Здесь важны проектирование и изготовление, а также умение научить этому школьников.</p>
+          <dl class="program-facts">
+            <div><dt>Что изучают</dt><dd>Материалы и способы обработки, техническая графика, проектная деятельность, организация школьной мастерской и методика обучения технологии. Предметная подготовка дополняется дисциплинами второго профиля.</dd></div>
+            <div><dt>Практика и проекты</dt><dd>Студенты отрабатывают планирование технологического процесса, разработку учебных проектов, проведение практических занятий и инструктаж по безопасности.</dd></div>
+            <div><dt>Кем можно работать</dt><dd>Учитель труда (технологии) и второго предмета, педагог дополнительного технического образования.</dd></div>
+            <div><dt>Вступительные испытания</dt><dd>В 2026 году для обоих профилей были русский язык и профессиональное испытание по технологии. Ещё один предмет зависел от программы: обществознание либо профильная математика.</dd></div>
+          </dl>
+          <ul class="program-links">
+            <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%20%D0%B8%20%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </details>
+      <details class="program" id="izo">
+        <summary>
+          <span class="program-title">Изобразительное искусство</span>
+          <span class="program-meta">44.03.05 · Бакалавриат</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="program-content">
+          <p class="profile">Изобразительное искусство и дополнительное образование (компьютерная графика)</p>
+          <p class="format">Бакалавриат · очно 5 лет</p>
+          <p>Профиль для будущих учителей ИЗО и педагогов художественных кружков. Подготовка соединяет изобразительное искусство с цифровой графикой и методикой работы с учениками.</p>
+          <dl class="program-facts">
+            <div><dt>Что изучают</dt><dd>Рисунок, живопись, композиция, история искусств, компьютерная графика и методика преподавания. Педагогические дисциплины помогают выбирать задания по возрасту и уровню подготовки.</dd></div>
+            <div><dt>Практика и проекты</dt><dd>Студенты развивают собственные художественные навыки и учатся строить занятия для школы, студии и программ дополнительного образования.</dd></div>
+            <div><dt>Кем можно работать</dt><dd>Учитель ИЗО, педагог художественной студии или кружка компьютерной графики.</dd></div>
+            <div><dt>Вступительные испытания</dt><dd>В 2026 году были русский язык, обществознание и два профессиональных испытания: изобразительное искусство и композиция по дизайну.</dd></div>
+          </dl>
+          <ul class="program-links">
+            <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%BE%20%D0%B8%20%D0%94%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+    <section class="directory-group" aria-labelledby="prikladnaya-matematika">
+      <h3 id="prikladnaya-matematika">Прикладная математика</h3>
+      <details class="program" id="logistika">
+        <summary>
+          <span class="program-title">Прикладная математика и логистика</span>
+          <span class="program-meta">01.03.04 · Бакалавриат</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="program-content">
+          <p class="profile">Прикладная математика, профиль «Логистическая деятельность организации»</p>
+          <p class="format">Бакалавриат · очно 4 года</p>
+          <p>Студенты учатся применять математику и цифровые инструменты к управлению запасами, перевозками и сроками поставок.</p>
+          <dl class="program-facts">
+            <div><dt>Что изучают</dt><dd>Математическое моделирование, методы оптимизации, анализ данных, инструменты автоматизации логистических процессов и теория логистики.</dd></div>
+            <div><dt>Практика и проекты</dt><dd>В проектах сравнивают варианты работы по показателям затрат, времени и загрузки ресурсов. Учебный план и виды практики опубликованы в карточке программы.</dd></div>
+            <div><dt>Кем можно работать</dt><dd>Логист, специалист по планированию доставки и запасов, аналитик логистических процессов.</dd></div>
+            <div><dt>Вступительные испытания</dt><dd>В 2026 году были русский язык, профильная математика и физика либо информатика на выбор.</dd></div>
+          </dl>
+          <ul class="program-links">
+            <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%9B%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+    <section class="directory-group" aria-labelledby="iskusstvo">
+      <h3 id="iskusstvo">Искусство и дизайн</h3>
+      <details class="program" id="zhivopis">
+        <summary>
+          <span class="program-title">Живопись</span>
+          <span class="program-meta">54.05.02 · Специалитет</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="program-content">
+          <p class="profile">Художник-живописец (театрально-декорационная живопись)</p>
+          <p class="format">Специалитет · очно 6 лет</p>
+          <p>Художественная подготовка для работы со сценическим пространством. От замысла спектакля студенты переходят к эскизам, декорациям, сценическим костюмам и макетам.</p>
+          <dl class="program-facts">
+            <div><dt>Что изучают</dt><dd>Живопись и рисунок, колористика, композиция, пластическая анатомия, история костюма, техника сцены и макета, художественное оформление спектакля.</dd></div>
+            <div><dt>Практика и проекты</dt><dd>В программе есть пленэрная, творческая, музейная и исполнительская практики. Студенты осваивают живописные материалы, оформление сцены и мультимедийные технологии для спектакля.</dd></div>
+            <div><dt>Кем можно работать</dt><dd>Художник-живописец, художник-декоратор. Навыки применимы в театре, выставочных и культурных проектах.</dd></div>
+            <div><dt>Вступительные испытания</dt><dd>В 2026 году были русский язык, литература, живопись и композиция по театрально-декорационной живописи.</dd></div>
+          </dl>
+          <ul class="program-links">
+            <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%A5%D1%83%D0%B4%D0%BE%D0%B6%D0%BD%D0%B8%D0%BA-%D0%B6%D0%B8%D0%B2%D0%BE%D0%BF%D0%B8%D1%81%D0%B5%D1%86%20(%D1%82%D0%B5%D0%B0%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE-%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B6%D0%B8%D0%B2%D0%BE%D0%BF%D0%B8%D1%81%D1%8C)" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </details>
+      <details class="program" id="grafika">
+        <summary>
+          <span class="program-title">Графика</span>
+          <span class="program-meta">54.05.03 · Специалитет</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="program-content">
+          <p class="profile">Художник анимации и компьютерной графики</p>
+          <p class="format">Специалитет · очно 6 лет</p>
+          <p>Специальность для работы с визуальными образами в анимации: от идеи и персонажа до движения, монтажа и презентации проекта.</p>
+          <dl class="program-facts">
+            <div><dt>Что изучают</dt><dd>Рисунок, композиция, концепт-арт, классическая анимация, компьютерная графика, режиссура анимационного фильма, сценарное мастерство, монтаж и звуковое оформление.</dd></div>
+            <div><dt>Практика и проекты</dt><dd>Технологическая, творческая и художественно-проектная практики помогают пройти путь от эскизов и визуальной разработки до представления анимационного проекта.</dd></div>
+            <div><dt>Кем можно работать</dt><dd>Художник-аниматор, художник компьютерной графики, концепт-художник. Профессиональные области включают анимацию, кино и цифровые медиа.</dd></div>
+            <div><dt>Вступительные испытания</dt><dd>В 2026 году были русский язык, литература, рисунок и композиция по анимации и компьютерной графике.</dd></div>
+          </dl>
+          <ul class="program-links">
+            <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%A5%D1%83%D0%B4%D0%BE%D0%B6%D0%BD%D0%B8%D0%BA%20%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%86%D0%B8%D0%B8%20%D0%B8%20%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%BE%D0%B9%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B8" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </details>
+      <details class="program" id="sreda">
+        <summary>
+          <span class="program-title">Предметно-средовой дизайн</span>
+          <span class="program-meta">44.03.04 · Бакалавриат</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="program-content">
+          <p class="profile">Профессиональное обучение (по отраслям), профиль «Предметно-средовой дизайн»</p>
+          <p class="format">Бакалавриат · очно 4 года</p>
+          <p>Подготовка в проектировании предметов и пространств с учётом человека, назначения среды и свойств материалов. Включает педагогику и методику преподавания специальных дисциплин.</p>
+          <dl class="program-facts">
+            <div><dt>Что изучают</dt><dd>Проектирование, материаловедение, макетирование, эргономика, ландшафтное проектирование, проектная графика и компьютерные инструменты для работы со средой.</dd></div>
+            <div><dt>Практика и проекты</dt><dd>Есть технологическая и педагогическая практики. В учебной работе студенты развивают замысел до схем, макета и презентации проекта.</dd></div>
+            <div><dt>Кем можно работать</dt><dd>Дизайнер среды, участник проектных команд по оформлению выставок и пространств, преподаватель профильных дисциплин при соблюдении требований работодателя.</dd></div>
+            <div><dt>Вступительные испытания</dt><dd>В 2026 году были русский язык, обществознание, рисунок и композиция по дизайну.</dd></div>
+          </dl>
+          <ul class="program-links">
+            <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%9F%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%D0%BD%D0%BE-%D1%81%D1%80%D0%B5%D0%B4%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </details>
+      <details class="program" id="multimedia">
+        <summary>
+          <span class="program-title">Дизайн мультимедиа</span>
+          <span class="program-meta">44.03.04 · Бакалавриат</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="program-content">
+          <p class="profile">Профессиональное обучение (по отраслям), профиль «Дизайн мультимедиа»</p>
+          <p class="format">Бакалавриат · очно 4 года</p>
+          <p>Программа по визуальной коммуникации в цифровых медиа. Она включает графический и веб-дизайн, аудиовизуальные форматы и подготовку к преподаванию специальных дисциплин.</p>
+          <dl class="program-facts">
+            <div><dt>Что изучают</dt><dd>Веб-графика и веб-дизайн, дизайн лендинга, аудиовизуальные и мультимедийные технологии, история дизайна и основы интеллектуальной собственности.</dd></div>
+            <div><dt>Практика и проекты</dt><dd>Технологическая, профессионально-квалификационная и педагогическая практики связывают проектную работу с профессиональной деятельностью. Изучается также методика преподавания специальных дисциплин.</dd></div>
+            <div><dt>Кем можно работать</dt><dd>Мультимедийный или веб-дизайнер, специалист по визуальным материалам для образовательных и медиапроектов.</dd></div>
+            <div><dt>Вступительные испытания</dt><dd>Вступительные испытания проверяй по строке программы в действующем перечне. Программы профессиональных и творческих испытаний опубликованы у приёмной комиссии.</dd></div>
+          </dl>
+          <ul class="program-links">
+            <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BC%D0%B5%D0%B4%D0%B8%D0%B0" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+      <p class="admission-note">Сведения о программах и испытаниях сверены с опубликованными учебными планами и перечнем приёма 2026 года. Актуальные условия набора 2027 года публикует <a href="https://pricom.altspu.ru/" target="_blank" rel="noopener">приёмная комиссия АлтГПУ</a>.</p>
+    </section>
   </main>
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <p>КОНТАКТЫ</p>
-          <p>656031 г. Барнаул, ул. Молодёжная, 55</p>
-          <p><a href="https://phone.altspu.ru/">Телефонный справочник</a></p>
-          <p>Приёмная комиссия <a href="tel:+73852629539">+7 (3852) 62-95-39</a></p>
-        </div>
-        <div>
-          <p><a href="https://www.altspu.ru/">Официальный сайт АлтГПУ</a></p>
-          <p><a href="https://altspu.ru/sveden/">Сведения об образовательной организации</a></p>
-          <p><a href="https://www.altspu.ru/ask_rector/">Подать электронное обращение</a></p>
-        </div>
-        <a class="footer-ministry" href="https://edu.gov.ru/" aria-label="Министерство просвещения Российской Федерации">
-          <img src="https://www.altspu.ru/local/templates/altspu/media/orel_logo.png" width="105" height="90" alt="">
-        </a>
-      </div>
-      <p class="footer-legal">Опрос проводится в рамках производственной практики АлтГПУ.</p>
-    </div>
-  </footer>
   <script>
-    const bannerSlides = [
-      ['https://www.altspu.ru/upload/resize_cache/iblock/be4/1200_1200_1/345-_1_.png', 'Студенческая жизнь АлтГПУ', 'https://www.altspu.ru/'],
-      ['https://www.altspu.ru/upload/resize_cache/iblock/9b0/1200_1200_1/ir_9b08f3bb38742efe9b2c947b5db64d74.png', 'Обращение ректора АлтГПУ', 'https://www.altspu.ru/appeal/'],
-      ['https://www.altspu.ru/upload/resize_cache/iblock/62a/1200_1200_1/ir_62ab7d8cc0510261a64e77d30d4019fd.png', 'Год единства народов России', 'https://www.altspu.ru/']
-    ];
-    const bannerImage = document.getElementById('banner-img');
-    const bannerLink = document.getElementById('banner-link');
-    const bannerBefore = document.getElementById('banner-before');
-    const bannerAfter = document.getElementById('banner-after');
-    const bannerStatus = document.getElementById('banner-status');
-    let activeSlide = 1;
-
-    function slideAt(index) {
-      return bannerSlides[(index + bannerSlides.length) % bannerSlides.length];
-    }
-
-    function moveBanner(offset) {
-      activeSlide = (activeSlide + offset + bannerSlides.length) % bannerSlides.length;
-      const [src, alt, href] = slideAt(activeSlide);
-      bannerImage.src = src;
-      bannerImage.alt = alt;
-      bannerLink.href = href;
-      bannerBefore.src = slideAt(activeSlide - 1)[0];
-      bannerAfter.src = slideAt(activeSlide + 1)[0];
-      bannerStatus.textContent = alt;
-    }
-
-    for (const [selector, offset] of [['.banner-prev', -1], ['.banner-next', 1]]) {
-      const button = document.querySelector(selector);
-      button.hidden = false;
-      button.addEventListener('click', () => moveBanner(offset));
-    }
-
     const frame = document.getElementById('survey');
     const formSection = document.getElementById('anketa');
     const surveySlot = document.getElementById('survey-slot');
