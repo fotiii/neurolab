@@ -3,569 +3,431 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Профориентационный опрос о направлениях подготовки АлтГПУ для учащихся 9–11 классов.">
+  <meta name="description" content="Профориентационный опрос и справочник программ АлтГПУ для учащихся 9–11 классов.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#eef4fa">
-  <title>Какие направления АлтГПУ тебе интересны? — Опрос для школьников</title>
+  <meta name="theme-color" content="#11476d">
+  <title>Профориентационный опрос о направлениях АлтГПУ</title>
   <script defer src="https://forms.yandex.ru/_static/embed.js"></script>
   <style>
     :root {
       color-scheme: light;
-      --paper: #eef4fa;
-      --white: #fff;
-      --ink: #18304a;
-      --muted: #4e6178;
-      --line: #dce5ef;
-      --blue: #0866a5;
-      --university-blue: #167db7;
-      --blue-hover: #114c7c;
-      --navy: #183e64;
-      --light-blue: #e5effb;
-      --control: #edf2f8;
-      --card-shadow: 0 2px 6px #1939570e;
-      --space-2: 8px;
-      --space-3: 12px;
-      --space-4: 16px;
-      --space-6: 24px;
-      --radius: 16px;
-      --motion: cubic-bezier(.2, 0, 0, 1);
-      --enter: cubic-bezier(.16, 1, .3, 1);
-      --fast: 160ms;
-      --medium: 260ms;
-      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --ink: #173044;
+      --muted: #435c6e;
+      --navy: #11476d;
+      --blue: #005b93;
+      --blue-dark: #004574;
+      --pale: #e8f2f8;
+      --line: #cddfe9;
+      font: 16px/1.55 "Segoe UI", Arial, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html { scrollbar-gutter: stable; }
-    [hidden] { display: none !important; }
-    body { margin: 0; background: var(--paper); color: var(--ink); }
+    body { margin: 0; color: var(--ink); background: #fff; }
     a { color: var(--blue); text-underline-offset: .2em; }
-    a:focus-visible, button:focus-visible, #anketa:focus-visible {
-      outline: 3px solid var(--blue);
-      outline-offset: 4px;
-    }
-    .wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
-    .masthead { border-block: 4px solid var(--university-blue); border-block-end: 1px solid var(--line); background: var(--white); }
-    .masthead .wrap { display: flex; align-items: center; min-height: 60px; gap: 12px; }
-    .wordmark { padding: 5px 10px; border-radius: 9px; background: var(--light-blue); color: var(--blue-hover); font-size: 1.01rem; font-weight: 750; letter-spacing: -.025em; }
-    .project { color: var(--muted); font-size: .875rem; }
-    .experience {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(250px, 27vw, 304px);
-      grid-template-areas: "hero hero" "form guide";
-      gap: var(--space-4) clamp(16px, 2.4vw, 28px);
-      align-items: start;
-      padding-block: var(--space-6) 36px;
-    }
+    a:hover { color: var(--blue-dark); }
+    :focus-visible { outline: 3px solid #0064a5; outline-offset: 3px; }
+    [id] { scroll-margin-block-start: 16px; }
+    .wrap { width: min(1112px, calc(100% - 48px)); margin-inline: auto; }
+    .utility { color: #fff; background: var(--navy); font-size: .88rem; }
+    .utility .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 20px; min-height: 36px; }
+    .utility a, .footer a { color: #fff; }
+    .utility a { padding-block: 6px; }
+    .utility a:focus-visible, .footer a:focus-visible { outline-color: #fff; }
+    .masthead { background: #fff; }
+    .masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 25px; }
+    .site-title { margin: 0; font-size: clamp(1.3rem, 3.3vw, 2rem); color: var(--navy); font-weight: 720; line-height: 1.15; }
+    .site-affiliation { margin: 5px 0 0; color: var(--muted); font-size: .9rem; }
+    .masthead-link { font-weight: 600; text-align: end; }
+    .navigation { background: var(--pale); border-block: 1px solid var(--line); }
+    .navigation .wrap { display: flex; flex-wrap: wrap; gap: 0 24px; }
+    .navigation a { display: inline-flex; align-items: center; min-height: 44px; font-size: .94rem; font-weight: 650; }
     .hero {
-      grid-area: hero;
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(172px, 23vw, 276px);
-      align-items: center;
-      gap: 20px 36px;
-      padding: clamp(22px, 4vw, 45px);
-      border: 1px solid #d5e4f2;
-      border-radius: 22px;
-      background: linear-gradient(118deg, #fff 25%, #f6faff 63%, #e0effc);
+      background: linear-gradient(110deg, #f3f8fc 0 49%, #e8f3fa 49% 75%, #dcecf6 75%);
+      border-block-end: 1px solid var(--line);
     }
-    .hero::before {
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      content: "";
-      background: linear-gradient(126deg, transparent 63%, #d4e6f8 63% 70%, transparent 70% 76%, #e4f0fb 76% 88%, transparent 88%);
-    }
-    .hero-content { min-width: 0; animation: content-in 440ms var(--enter) both; }
-    @keyframes content-in {
-      from { opacity: .45; translate: 0 10px; }
-      to { opacity: 1; translate: 0 0; }
-    }
-    .context { margin: 0 0 11px; color: var(--blue-hover); font-size: .88rem; font-weight: 650; }
-    h1 { max-width: 20ch; margin: 0; font-size: clamp(2.05rem, 4.2vw, 3.5rem); font-weight: 740; line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
-    .intro { max-width: 54ch; margin: 14px 0 0; color: var(--muted); font-size: clamp(.98rem, 1.7vw, 1.1rem); line-height: 1.5; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 16px; margin-top: 21px; }
+    .hero .wrap { padding-block: clamp(32px, 5vw, 66px); }
+    .hero-label { color: var(--blue); font-size: .91rem; font-weight: 650; margin: 0 0 10px; }
+    h1 { margin: 0; color: var(--navy); font-size: clamp(1.9rem, 4vw, 3rem); max-width: 24ch; line-height: 1.13; }
+    .intro { max-width: 61ch; margin: 14px 0 0; }
+    .hero-actions, .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 10px 17px;
-      border-radius: 11px;
-      background: var(--blue);
-      color: var(--white);
-      font-weight: 650;
-      text-decoration: none;
-      transition: background-color var(--fast) var(--motion), transform var(--fast) var(--motion);
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 8px 15px;
+      background: var(--blue); color: #fff; text-align: center; text-decoration: none; font-weight: 650; border: 1px solid var(--blue); border-radius: 3px;
+      transition: background-color 140ms ease, color 140ms ease;
     }
-    .button:hover { background: var(--blue-hover); }
-    .button:active { transform: translateY(1px); }
-    .button--secondary { border: 1px solid #b2d1e9; background: #f9fcff; color: var(--blue-hover); }
-    .button--secondary:hover { background: #e0effd; }
-    .button span { transition: translate var(--fast) var(--motion); }
-    .button:hover span { translate: 0 2px; }
-    .button--secondary:hover span { translate: 3px 0; }
-    .facts { flex-basis: 100%; margin: 3px 0 0; color: var(--muted); font-size: .87rem; }
-    .guide-panel { animation: content-in 460ms 70ms var(--enter) both; }
-    .catalog-teaser { animation: content-in 460ms 120ms var(--enter) both; }
-    .guide { grid-area: guide; align-self: stretch; min-width: 0; }
-    .guide-rail { position: sticky; top: var(--space-4); display: grid; gap: var(--space-3); }
-    .guide-panel { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--card-shadow); }
-    .scene {
-      --lean-x: 0deg;
-      --lean-y: 0deg;
-      --art-scale: 1.09;
-      position: relative;
-      display: grid;
-      place-items: center;
-      min-height: 200px;
-      border-radius: 14px;
-      isolation: isolate;
-      overflow: hidden;
-      background: linear-gradient(135deg, #0973ad, #07518e);
-      perspective: 620px;
+    .button:hover { color: #fff; background: var(--blue-dark); }
+    .button.secondary { color: var(--blue-dark); background: #fff; }
+    .button.secondary:hover { color: var(--blue-dark); background: var(--pale); }
+    .facts { margin: 11px 0 0; font-size: .88rem; color: var(--muted); }
+    .page-content { display: grid; gap: 38px; padding-block: clamp(24px, 4vw, 42px) 48px; }
+    .section-title { margin: 0 0 9px; font-size: clamp(1.35rem, 3vw, 1.85rem); line-height: 1.2; color: var(--navy); }
+    .directory-intro { max-width: 78ch; margin: 0; }
+    .directory-index { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 12px 0; margin: 7px 0 0; border-top: 1px solid var(--line); }
+    .directory-index a { font-size: .94rem; display: inline-flex; align-items: center; min-height: 36px; }
+    .directory-group + .directory-group { margin-top: 17px; }
+    .directory-group h3 { margin: 0; padding: 8px 13px; font-size: .98rem; letter-spacing: .01em; background: var(--blue); color: #fff; }
+    .program { border: 1px solid var(--line); border-top: 0; }
+    .program summary {
+      display: grid; grid-template-columns: minmax(0, 1fr) max-content 24px; align-items: center; gap: 4px 12px;
+      min-height: 51px; padding: 8px 12px 8px 14px; list-style: none; cursor: pointer; color: var(--blue-dark);
+      transition: background-color 140ms ease;
     }
-    .scene::after {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      content: "";
-      background: linear-gradient(133deg, transparent 24%, #ffffff38 24% 31%, transparent 31% 57%, #ffffff22 57% 77%, transparent 77%);
-    }
-    .scene::before {
-      position: absolute;
-      width: 184px;
-      height: 100px;
-      content: "";
-      background: radial-gradient(ellipse, #07315fba, transparent 70%);
-      transform: translate(-6px, 48px) rotate(-8deg) scale(var(--art-scale));
-    }
-    .stack {
-      position: relative;
-      z-index: 1;
-      width: 116px;
-      height: 74px;
-      pointer-events: none;
-      animation: content-in 560ms 90ms var(--enter) both;
-      transform: scale(var(--art-scale)) rotateX(calc(53deg + var(--lean-x))) rotateY(var(--lean-y)) rotateZ(-31deg);
-      transform-style: preserve-3d;
-      transition: transform var(--medium) var(--motion);
-    }
-    .book {
-      position: absolute;
-      inset: 0;
-      transform: translate3d(var(--x), var(--y), var(--z));
-      transform-style: preserve-3d;
-    }
-    .book--lower { --x: -18px; --y: 16px; --z: -25px; --paper-tone: #afc7e7; --pages: #80a1c7; --binding: #4e719a; --rule: #52779c; }
-    .book--middle { --x: 2px; --y: 5px; --z: 0px; --paper-tone: #d0e6f9; --pages: #9abad5; --binding: #668aa9; --rule: #7093b2; }
-    .book--upper { --x: 18px; --y: -12px; --z: 23px; --paper-tone: #f3f8ff; --pages: #bed0e5; --binding: #869fbe; --rule: #6d8bab; }
-    .book::before, .book::after { position: absolute; content: ""; }
-    .book::before {
-      inset: auto 0 0;
-      height: 10px;
-      background: repeating-linear-gradient(to bottom, var(--pages) 0 2px, var(--binding) 2px 3px);
-      transform: rotateX(-90deg);
-      transform-origin: bottom;
-    }
-    .book::after {
-      inset: 0 0 0 auto;
-      width: 10px;
-      background: var(--binding);
-      transform: rotateY(90deg);
-      transform-origin: right;
-    }
-    .book-cover {
-      position: absolute;
-      inset: 0;
-      border: 1px solid #fff9;
-      border-radius: 5px;
-      background: linear-gradient(90deg, var(--binding) 0 9px, var(--paper-tone) 9px);
-      transform: translateZ(10px);
-    }
-    .book-cover::after {
-      position: absolute;
-      inset: 19px 16px auto 24px;
-      height: 22px;
-      content: "";
-      background: linear-gradient(var(--rule), var(--rule)) 0 1px / 70% 2px no-repeat,
-        linear-gradient(var(--rule), var(--rule)) 0 10px / 100% 1px no-repeat,
-        linear-gradient(var(--rule), var(--rule)) 0 18px / 82% 1px no-repeat;
-      opacity: .73;
-    }
-    .guide-copy { padding: 16px 15px; }
-    .guide-copy h2 { margin: 0 0 12px; font-size: .98rem; }
-    .stages { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-    .stages li { display: grid; grid-template-columns: 29px minmax(0, 1fr); align-items: start; gap: 9px; }
-    .stage-number { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 9px; color: var(--blue-hover); background: var(--light-blue); font-size: .78rem; font-weight: 700; }
-    .stages strong { display: block; font-size: .88rem; }
-    .stages p { margin: 1px 0 0; color: var(--muted); font-size: .81rem; line-height: 1.4; }
-    .catalog-teaser { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--card-shadow); }
-    .catalog-teaser a { display: flex; align-items: center; gap: 11px; padding: 13px 13px; color: var(--ink); text-decoration: none; transition: background-color var(--fast) var(--motion); }
-    .catalog-teaser a:hover { background: #f3f8fe; }
-    .catalog-teaser a:focus-visible { outline-offset: -5px; }
-    .catalog-teaser h2 { margin: 0; font-size: .94rem; }
-    .catalog-teaser p { margin: 2px 0 0; color: var(--muted); font-size: .8rem; }
-    .catalog-icon { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--light-blue); color: var(--blue); }
-    .catalog-icon::before { width: 14px; height: 15px; content: ""; border: 1.5px solid currentColor; border-radius: 2px 4px 4px 2px; background: linear-gradient(currentColor, currentColor) 3px 4px / 6px 1px no-repeat, linear-gradient(currentColor, currentColor) 3px 7px / 4px 1px no-repeat; }
-    .catalog-chevron { margin-inline-start: auto; flex: none; color: var(--blue); font-size: 1.15rem; }
-    .form {
-      grid-area: form;
-      min-width: 0;
-      scroll-margin-top: var(--space-2);
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--card-shadow);
-    }
-    .form-head {
-      position: sticky;
-      z-index: 2;
-      top: 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 5px 16px;
-      padding: 10px clamp(13px, 2.4vw, 24px);
-      border-bottom: 1px solid var(--line);
-      border-radius: var(--radius) var(--radius) 0 0;
-      background: var(--white);
-      box-shadow: 0 3px 9px #1636530a;
-    }
-    .form-head h2 { margin: 0; font-size: 1.17rem; line-height: 1.25; }
-    .form-link { display: inline-flex; align-items: center; justify-content: center; gap: .35em; min-height: 44px; padding: 5px 10px; border: 1px solid #d6e5f1; border-radius: 9px; background: #f8fbff; color: var(--blue-hover); font-size: .85rem; font-weight: 650; line-height: 1.15; text-align: center; text-decoration: none; transition: background-color var(--fast) var(--motion), border-color var(--fast) var(--motion); }
-    .form-link:hover { background: var(--light-blue); border-color: #b2d1e9; }
-    .form-actions { display: flex; align-items: stretch; flex-wrap: wrap; gap: 6px; }
-    .form-catalog { display: none; }
-    .survey-slot { width: min(744px, calc(100% - 44px)); margin-inline: auto; }
-    .survey-fallback { display: none; padding: 14px; }
-    .survey-fallback p { margin: 0 0 12px; color: var(--muted); font-size: .88rem; }
-    .survey-fallback .button { width: 100%; }
+    .program summary::-webkit-details-marker { display: none; }
+    .program summary:hover, .program[open] summary { background: var(--pale); }
+    .program summary:focus-visible { outline-offset: -3px; }
+    .program-title { font-weight: 680; }
+    .program-meta { color: var(--muted); font-size: .82rem; }
+    .chevron { display: grid; place-items: center; justify-self: end; width: 24px; height: 24px; }
+    .chevron::before { content: ""; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 160ms ease; }
+    .program[open] .chevron::before { transform: translateY(2px) rotate(225deg); }
+    .program-content { padding: clamp(13px, 2.5vw, 24px); border-top: 1px solid var(--line); }
+    .program[open] .program-content { animation: reveal 190ms ease-out; }
+    @keyframes reveal { from { opacity: .35; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+    .program-content p { margin: 0 0 9px; max-width: 78ch; }
+    .profile { font-weight: 700; color: var(--navy); }
+    .format { color: var(--muted); font-size: .9rem; }
+    .program-facts { margin: 16px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 23px; }
+    .program-facts div { padding: 9px 0; border-top: 1px solid var(--line); }
+    .program-facts dt { font-weight: 700; margin-bottom: 3px; }
+    .program-facts dd { margin: 0; }
+    .program-links { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 9px 18px; font-size: .9rem; }
+    .admission-note { margin: 17px 0 0; padding: 12px 14px; border-inline-start: 3px solid var(--blue); background: #f3f8fc; }
+    .form { min-width: 0; border: 1px solid var(--line); }
+    .form-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px 14px; padding: 12px 14px; background: var(--pale); border-bottom: 1px solid var(--line); }
+    .form-head .section-title, .form-actions { margin: 0; }
+    .form-actions .button { font-size: .9rem; }
+    .survey-slot { width: min(100% - 16px, 840px); margin-inline: auto; padding: 0; }
     .survey-slot iframe { display: block; width: 100%; border: 0; }
-    .survey-slot[data-compact="true"] { overflow: hidden; }
-    .survey-slot[data-compact="true"] iframe {
-      width: var(--survey-width);
-      transform: scale(var(--survey-scale));
-      transform-origin: top left;
-    }
-    html:has(.catalog[open]) { overflow: hidden; }
-    .catalog {
-      position: fixed;
-      inset: 16px 16px auto auto;
-      width: min(668px, calc(100% - 32px));
-      height: auto;
-      max-height: calc(100vh - 32px);
-      max-height: calc(100dvh - 32px);
-      margin: 0;
-      padding: 0;
-      border: 1px solid var(--line);
-      border-radius: calc(var(--radius) + 2px);
-      background: var(--white);
-      color: var(--ink);
-      overflow: auto;
-      overscroll-behavior: contain;
-    }
-    .catalog[open] { animation: catalog-in var(--medium) var(--enter) both; }
-    .catalog::backdrop { background: #152b426b; animation: backdrop-in var(--medium) var(--motion) both; }
-    @keyframes catalog-in {
-      from { opacity: 0; transform: translateX(24px); }
-      to { opacity: 1; transform: none; }
-    }
-    @keyframes sheet-in {
-      from { opacity: .65; transform: translateY(36px); }
-      to { opacity: 1; transform: none; }
-    }
-    @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
-    .catalog-head {
-      position: sticky;
-      top: 0;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 18px 22px 14px;
-      border-bottom: 1px solid var(--line);
-      background: var(--white);
-    }
-    .catalog-head h2 { margin: 2px 0 0; font-size: clamp(1.37rem, 3.9vw, 1.76rem); line-height: 1.14; letter-spacing: -.025em; }
-    .catalog-head p { margin: 0; color: var(--blue); font-size: .8rem; font-weight: 650; }
-    .catalog-head form { flex: 0 0 auto; margin: 0; }
-    .catalog-close { position: relative; display: block; width: 44px; height: 44px; padding: 0; border: 1px solid #d5e5f3; border-radius: 11px; background: var(--control); color: var(--ink); cursor: pointer; transition: background-color var(--fast) var(--motion); }
-    .catalog-close::before, .catalog-close::after {
-      position: absolute; inset: 50% auto auto 50%; width: 17px; height: 2px;
-      border-radius: 1px; background: currentColor; content: ""; transform: translate(-50%, -50%) rotate(45deg);
-    }
-    .catalog-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
-    .catalog-close:hover { background: var(--light-blue); }
-    .catalog-body { padding: 16px 22px 24px; }
-    .catalog-intro { max-width: 62ch; margin: 0 0 10px; color: var(--muted); font-size: .91rem; }
-    .catalog-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 14px 0 18px; }
-    .catalog-filters button { --filter-color: #07578f; min-height: 46px; padding: 6px; border: 1px solid #d0e0ee; border-radius: 10px; background: #f0f7fd; color: var(--blue-hover); cursor: pointer; font: inherit; font-size: .83rem; font-weight: 640; line-height: 1.2; transition: background-color var(--fast) var(--motion), color var(--fast) var(--motion), transform var(--fast) var(--motion); }
-    .catalog-filters button[data-catalog-filter="arts"] { --filter-color: #4c4388; }
-    .catalog-filters button:hover { background: #e0effc; }
-    .catalog-filters button:active { transform: scale(.97); }
-    .catalog-filters button[aria-pressed="true"] { border-color: var(--filter-color); background: var(--filter-color); color: var(--white); }
-    .catalog-filters button[aria-pressed="true"]::before { margin-inline-end: 5px; content: "✓" / ""; }
-    .catalog-group { --group-ink: #125481; --group-tint: #f2f8fe; --group-border: #cfdfed; }
-    .catalog-group[data-catalog-group="applied"] { --group-ink: #196e74; --group-tint: #f0faf9; --group-border: #cde8e7; }
-    .catalog-group[data-catalog-group="arts"] { --group-ink: #4c4388; --group-tint: #f6f4fd; --group-border: #dfd9f3; }
-    .catalog-group:not([hidden]) ~ .catalog-group:not([hidden]) { margin-top: 21px; }
-    .catalog-group h3 { margin: 0 0 9px; color: var(--group-ink); font-size: 1.05rem; }
-    .catalog-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(224px, 100%), 1fr)); gap: 8px; margin: 0; }
-    .catalog-cards > div { min-width: 0; padding: 12px 13px 13px; border: 1px solid var(--group-border); border-inline-start: 3px solid var(--group-ink); border-radius: 11px; background: var(--group-tint); }
-    .catalog-cards dt { color: var(--group-ink); font-weight: 700; }
-    .catalog-cards dd { margin: 4px 0 0; color: var(--muted); font-size: .87rem; line-height: 1.45; }
-    .catalog-sources { margin: 20px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
-    .catalog-sources a { display: inline-block; margin: 3px 12px 0 0; }
-    .footer { padding-block: 16px 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+    .survey-slot[data-compact="true"] iframe { width: var(--survey-width); transform: scale(var(--survey-scale)); transform-origin: top left; }
+    .survey-fallback { display: none; padding: 0 14px 15px; }
+    .footer { background: var(--navy); color: #fff; padding-block: 20px; font-size: .88rem; }
+    .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; }
     .footer p { margin: 0; }
-    @media (max-width: 900px) {
-      .experience { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "form" "guide"; }
-      .guide-rail { position: static; grid-template-columns: minmax(0, 1.45fr) minmax(190px, 1fr); gap: var(--space-2); }
-      .scene { --art-scale: .81; min-height: 164px; }
-      .form-catalog { display: inline-flex; }
-    }
-    @media (max-width: 640px) {
-      .guide-rail { grid-template-columns: minmax(0, 1fr); }
-      .hero { display: block; }
-      .scene { display: none; }
-      .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .hero-actions .button { text-align: center; }
-      .facts { grid-column: 1 / -1; }
-      .catalog {
-        inset: auto 0 0;
-        width: 100%;
-        max-width: none;
-        height: auto;
-        max-height: calc(100% - 26px);
-        max-height: calc(100dvh - 26px);
-        border-radius: 20px 20px 0 0;
-      }
-      .catalog[open] { animation-name: sheet-in; }
-      .catalog-body { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
-    }
-    @media (min-width: 641px) and (max-width: 900px) {
-      .catalog-teaser a { min-height: 100%; }
-    }
-    @media (min-width: 901px) and (max-height: 560px) {
-      .guide-rail { position: static; }
-      .form-catalog { display: inline-flex; }
-    }
-    @media (max-width: 480px) {
-      .wrap { width: calc(100% - 24px); }
-      .masthead .wrap { min-height: 51px; gap: 11px; }
-      .experience { gap: var(--space-2); padding-top: var(--space-3); }
-      .hero { padding: 17px 14px; border-radius: var(--radius); }
-      h1 { max-width: none; font-size: clamp(1.8rem, 7.6vw, 2.4rem); text-wrap: initial; }
-      .hero-actions { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
-      .hero-actions .button { min-height: 44px; }
-      .hero::before { opacity: .6; }
-      .intro { margin-top: 12px; }
-      .form-head { padding-block: 9px; }
-      .form-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
-      .survey-slot { width: calc(100% - 18px); }
-      .form-link { padding-inline: 4px; font-size: .75rem; min-height: 44px; }
-      .catalog-head { padding: 13px 15px 11px; }
-      .catalog-body { padding-inline: 15px; }
-      .catalog-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .catalog-filters button { min-height: 44px; }
-    }
-    @media (max-width: 379px) {
-      h1 { font-size: clamp(1.6rem, 7.7vw, 1.9rem); }
-      .form { margin-inline: -8px; }
-      .form-head { column-gap: var(--space-2); padding-inline: 9px; }
-      .form-head h2 { font-size: 1rem; }
-      .survey-slot { width: calc(100% - 12px); }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 28px); }
+      .masthead .wrap { padding-block: 17px; }
+      .masthead-link { display: none; }
+      .navigation .wrap { gap: 0 14px; }
+      .hero-actions .button { flex: 1 1 145px; }
+      .program summary { grid-template-columns: minmax(0, 1fr) 24px; }
+      .program-meta { grid-row: 2; grid-column: 1; }
+      .chevron { grid-column: 2; grid-row: 1 / span 2; }
+      .program-facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .form-actions .button { flex: 1 1 120px; }
+      .form-actions { width: 100%; }
     }
     @media (max-width: 374px) {
-      .survey-slot, .form-external { display: none; }
-      .form-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .survey-slot, .form-actions .external { display: none; }
       .survey-fallback { display: block; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .stack, .button, .button span, .form-link, .catalog-close, .catalog-filters button, .catalog-teaser a { transition: none; }
-      .catalog[open], .catalog::backdrop, .hero-content, .stack, .guide-panel, .catalog-teaser { animation: none; }
+      .program summary, .chevron::before, .button { transition: none; }
+      .program[open] .program-content { animation: none; }
     }
   </style>
 </head>
 <body>
+  <div class="utility">
+    <div class="wrap"><span>Профориентация · 9–11 классы</span><a href="https://www.altspu.ru/" target="_blank" rel="noopener">Официальный сайт АлтГПУ <span aria-hidden="true">↗</span></a></div>
+  </div>
   <header class="masthead">
     <div class="wrap">
-      <span class="wordmark">Профориентир</span>
-      <span class="project">Учебный проект АлтГПУ</span>
+      <div>
+        <p class="site-title">Профориентационный опрос</p>
+        <p class="site-affiliation">Производственная практика Алтайского государственного педагогического университета</p>
+      </div>
+      <a class="masthead-link" href="https://pricom.altspu.ru/" target="_blank" rel="noopener">Приёмная комиссия АлтГПУ <span aria-hidden="true">↗</span></a>
     </div>
   </header>
-  <main class="wrap experience">
+  <nav class="navigation" aria-label="Разделы опроса">
+    <div class="wrap">
+      <a href="#anketa">Анкета</a>
+      <a href="#napravleniya">Направления подготовки</a>
+      <a href="https://pricom.altspu.ru/" target="_blank" rel="noopener">Поступление <span aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
+  <main>
     <section class="hero" aria-labelledby="page-title">
-      <div class="hero-content">
-        <p class="context">Опрос для 9–11 классов</p>
+      <div class="wrap">
+        <p class="hero-label">Планируемый набор 2027</p>
         <h1 id="page-title">Какие направления АлтГПУ тебе интересны?</h1>
-        <p class="intro">Расскажи, какие программы набора 2027 года ты рассматриваешь и что хочешь узнать о них.</p>
+        <p class="intro">Расскажи, какие программы ты рассматриваешь и что хочешь узнать о поступлении. В справочнике можно посмотреть, чему учат и кем можно работать после выпуска.</p>
         <div class="hero-actions">
           <a class="button" href="#anketa">Начать опрос <span aria-hidden="true">↓</span></a>
-          <a class="button button--secondary" href="https://pricom.altspu.ru/" data-open-catalog aria-haspopup="dialog">Справочник направлений <span aria-hidden="true">›</span></a>
-          <p class="facts">Около 5 минут · Без имени и контактов</p>
+          <a class="button secondary" href="#napravleniya">Посмотреть направления <span aria-hidden="true">↓</span></a>
         </div>
-      </div>
-      <div class="scene" aria-hidden="true">
-        <div class="stack">
-          <div class="book book--lower"><span class="book-cover"></span></div>
-          <div class="book book--middle"><span class="book-cover"></span></div>
-          <div class="book book--upper"><span class="book-cover"></span></div>
-        </div>
+        <p class="facts">Около 5 минут · Без имени и контактов</p>
       </div>
     </section>
-    <section class="form" id="anketa" aria-labelledby="form-title" tabindex="-1">
-      <div class="form-head">
-        <h2 id="form-title">Анкета</h2>
-        <div class="form-actions">
-          <a class="form-link" href="#anketa" aria-label="К началу анкеты">К началу <span aria-hidden="true">↑</span></a>
-          <a class="form-link form-catalog" href="https://pricom.altspu.ru/" data-open-catalog aria-haspopup="dialog">О направлениях</a>
-          <a class="form-link form-external" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7" aria-label="Открыть в Яндекс Формах">Яндекс Формы <span aria-hidden="true">↗</span></a>
+    <div class="wrap page-content">
+      <section class="form" id="anketa" aria-labelledby="form-title" tabindex="-1">
+        <div class="form-head">
+          <h2 class="section-title" id="form-title">Анкета</h2>
+          <div class="form-actions">
+            <a class="button secondary" href="#napravleniya">О направлениях</a>
+            <a class="button secondary external" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Яндекс Формы <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-      </div>
-      <div class="survey-slot" id="survey-slot">
-        <iframe id="survey" title="Профориентационная анкета в Яндекс Формах"
-          name="ya-form-6b1663fb97a377530e562df7" src="https://forms.yandex.ru/u/6b1663fb97a377530e562df7?iframe=1"
-          height="980"></iframe>
-      </div>
-      <div class="survey-fallback">
-        <p>Все три этапа доступны в Яндекс Формах.</p>
-        <a class="button" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Открыть анкету</a>
-      </div>
-    </section>
-    <aside class="guide" aria-label="Об анкете и направлениях">
-      <div class="guide-rail">
-        <section class="guide-panel guide-copy" aria-labelledby="stages-title">
-          <h2 id="stages-title">Что будет в анкете</h2>
-          <ol class="stages">
-            <li><span class="stage-number" aria-hidden="true">1</span><div><strong>О себе</strong><p>Класс, планы и знакомство с АлтГПУ.</p></div></li>
-            <li><span class="stage-number" aria-hidden="true">2</span><div><strong>Интересы</strong><p>Какие направления ты рассматриваешь.</p></div></li>
-            <li><span class="stage-number" aria-hidden="true">3</span><div><strong>Поступление</strong><p>Что важно при выборе программы.</p></div></li>
-          </ol>
-        </section>
-        <section class="catalog-teaser" aria-labelledby="catalog-teaser-title">
-          <a href="https://pricom.altspu.ru/" data-open-catalog aria-haspopup="dialog">
-            <span class="catalog-icon" aria-hidden="true"></span>
-            <div>
-              <h2 id="catalog-teaser-title">Направления АлтГПУ</h2>
-              <p>Что изучают и какие задачи решают</p>
-            </div>
-            <span class="catalog-chevron" aria-hidden="true">›</span>
-          </a>
-        </section>
-      </div>
-    </aside>
+        <div class="survey-slot" id="survey-slot">
+          <iframe id="survey" title="Профориентационная анкета в Яндекс Формах"
+            name="ya-form-6b1663fb97a377530e562df7" src="https://forms.yandex.ru/u/6b1663fb97a377530e562df7?iframe=1"
+            height="980"></iframe>
+        </div>
+        <div class="survey-fallback">
+          <p>На узком экране анкету удобнее открыть в Яндекс Формах.</p>
+          <a class="button" href="https://forms.yandex.ru/u/6b1663fb97a377530e562df7">Открыть анкету</a>
+        </div>
+      </section>
+      <section class="directory" id="napravleniya" aria-labelledby="directory-title" tabindex="-1">
+        <h2 class="section-title" id="directory-title">Направления подготовки</h2>
+        <p class="directory-intro">В справочнике собраны 10 позиций из анкеты по программам Института информационных технологий и физико-математического образования. У некоторых педагогических программ два профиля. Раскрой интересующее направление, чтобы посмотреть официальное название, содержание обучения и условия поступления.</p>
+        <nav class="directory-index" aria-label="Группы направлений">
+          <a href="#pedagogika">Педагогика</a>
+          <a href="#prikladnaya-matematika">Прикладная математика</a>
+          <a href="#iskusstvo">Искусство и дизайн</a>
+        </nav>
+      <section class="directory-group" aria-labelledby="pedagogika">
+        <h3 id="pedagogika">Педагогика</h3>
+        <details class="program" id="matematika">
+          <summary>
+            <span class="program-title">Математика</span>
+            <span class="program-meta">44.03.05 · Бакалавриат</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="program-content">
+            <p class="profile">Математика и информатика; Математика и экономика; Математика и технология</p>
+            <p class="format">Бакалавриат · очно 5 лет</p>
+            <p>Подготовка учителя математики с дополнительной специализацией. Второй профиль определяет, будет ли выпускник также готов преподавать информатику, экономику или технологию.</p>
+            <dl class="program-facts">
+              <div><dt>Что изучают</dt><dd>Алгебра и теория чисел, геометрия, математический анализ. Педагогическая часть посвящена методике обучения математике, возрастной психологии и оцениванию.</dd></div>
+              <div><dt>Практика и проекты</dt><dd>На педагогической практике студенты осваивают проектирование уроков, подбор заданий и разбор ошибок учеников.</dd></div>
+              <div><dt>Кем можно работать</dt><dd>Учитель математики и предмета второго профиля, педагог дополнительного образования.</dd></div>
+              <div><dt>Вступительные испытания</dt><dd>Сочетание вступительных испытаний зависит от второго профиля. У «Математики и технологии» в 2026 году были русский язык, профильная математика и профессиональное испытание по технологии.</dd></div>
+            </dl>
+            <ul class="program-links">
+              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%20%D0%B8%20%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="program" id="informatika">
+          <summary>
+            <span class="program-title">Информатика</span>
+            <span class="program-meta">44.03.05 · Бакалавриат</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="program-content">
+            <p class="profile">Математика и информатика</p>
+            <p class="format">Бакалавриат · очно 5 лет · заочно 5 лет 6 месяцев</p>
+            <p>Двухпрофильная программа для тех, кому интересно изучать математику, программировать и объяснять цифровые технологии школьникам.</p>
+            <dl class="program-facts">
+              <div><dt>Что изучают</dt><dd>Программирование и алгоритмы, устройство вычислительных систем, информационные технологии, математические дисциплины и методика преподавания двух школьных предметов.</dd></div>
+              <div><dt>Практика и проекты</dt><dd>Педагогическая практика связывает предметную подготовку со школьным уроком: нужно спланировать объяснение, подобрать задания и организовать работу учеников за компьютером.</dd></div>
+              <div><dt>Кем можно работать</dt><dd>Учитель информатики и математики, педагог кружка программирования или другой программы дополнительного образования.</dd></div>
+              <div><dt>Вступительные испытания</dt><dd>Условия для очной и заочной форм уточняй по карточке программы в год поступления.</dd></div>
+            </dl>
+            <ul class="program-links">
+              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%20%D0%B8%20%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="program" id="fizika">
+          <summary>
+            <span class="program-title">Физика</span>
+            <span class="program-meta">44.03.05 · Бакалавриат</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="program-content">
+            <p class="profile">Технология и физика</p>
+            <p class="format">Бакалавриат · очно 5 лет</p>
+            <p>Двухпрофильная подготовка для преподавания физики и технологии. Она соединяет изучение физических явлений с практической работой в школьной лаборатории и мастерской.</p>
+            <dl class="program-facts">
+              <div><dt>Что изучают</dt><dd>Механика, электричество, оптика, работа с измерениями, методика преподавания физики и технологическая подготовка.</dd></div>
+              <div><dt>Практика и проекты</dt><dd>Студенты осваивают подготовку демонстраций и лабораторных работ, объяснение результатов измерений и безопасную организацию занятий.</dd></div>
+              <div><dt>Кем можно работать</dt><dd>Учитель физики и технологии, педагог естественно-научных и технических кружков.</dd></div>
+              <div><dt>Вступительные испытания</dt><dd>В 2026 году для этой программы требовались русский язык, обществознание и профессиональное испытание по технологии.</dd></div>
+            </dl>
+            <ul class="program-links">
+              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="program" id="tehnologiya">
+          <summary>
+            <span class="program-title">Технология</span>
+            <span class="program-meta">44.03.05 · Бакалавриат</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="program-content">
+            <p class="profile">Технология и физика; Математика и технология</p>
+            <p class="format">Бакалавриат · очно 5 лет</p>
+            <p>Подготовка учителя труда и технологии в сочетании с физикой или математикой. Здесь важны проектирование и изготовление, а также умение научить этому школьников.</p>
+            <dl class="program-facts">
+              <div><dt>Что изучают</dt><dd>Материалы и способы обработки, техническая графика, проектная деятельность, организация школьной мастерской и методика обучения технологии. Предметная подготовка дополняется дисциплинами второго профиля.</dd></div>
+              <div><dt>Практика и проекты</dt><dd>Студенты отрабатывают планирование технологического процесса, разработку учебных проектов, проведение практических занятий и инструктаж по безопасности.</dd></div>
+              <div><dt>Кем можно работать</dt><dd>Учитель труда (технологии) и второго предмета, педагог дополнительного технического образования.</dd></div>
+              <div><dt>Вступительные испытания</dt><dd>В 2026 году для обоих профилей были русский язык и профессиональное испытание по технологии. Ещё один предмет зависел от программы: обществознание либо профильная математика.</dd></div>
+            </dl>
+            <ul class="program-links">
+              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%20%D0%B8%20%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="program" id="izo">
+          <summary>
+            <span class="program-title">Изобразительное искусство</span>
+            <span class="program-meta">44.03.05 · Бакалавриат</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="program-content">
+            <p class="profile">Изобразительное искусство и дополнительное образование (компьютерная графика)</p>
+            <p class="format">Бакалавриат · очно 5 лет</p>
+            <p>Профиль для будущих учителей ИЗО и педагогов художественных кружков. Подготовка соединяет изобразительное искусство с цифровой графикой и методикой работы с учениками.</p>
+            <dl class="program-facts">
+              <div><dt>Что изучают</dt><dd>Рисунок, живопись, композиция, история искусств, компьютерная графика и методика преподавания. Педагогические дисциплины помогают выбирать задания по возрасту и уровню подготовки.</dd></div>
+              <div><dt>Практика и проекты</dt><dd>Студенты развивают собственные художественные навыки и учатся строить занятия для школы, студии и программ дополнительного образования.</dd></div>
+              <div><dt>Кем можно работать</dt><dd>Учитель ИЗО, педагог художественной студии или кружка компьютерной графики.</dd></div>
+              <div><dt>Вступительные испытания</dt><dd>В 2026 году были русский язык, обществознание и два профессиональных испытания: изобразительное искусство и композиция по дизайну.</dd></div>
+            </dl>
+            <ul class="program-links">
+              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%BE%20%D0%B8%20%D0%94%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </details>
+      </section>
+      <section class="directory-group" aria-labelledby="prikladnaya-matematika">
+        <h3 id="prikladnaya-matematika">Прикладная математика</h3>
+        <details class="program" id="logistika">
+          <summary>
+            <span class="program-title">Прикладная математика и логистика</span>
+            <span class="program-meta">01.03.04 · Бакалавриат</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="program-content">
+            <p class="profile">Прикладная математика, профиль «Логистическая деятельность организации»</p>
+            <p class="format">Бакалавриат · очно 4 года</p>
+            <p>Студенты учатся применять математику и цифровые инструменты к управлению запасами, перевозками и сроками поставок.</p>
+            <dl class="program-facts">
+              <div><dt>Что изучают</dt><dd>Математическое моделирование, методы оптимизации, анализ данных, инструменты автоматизации логистических процессов и теория логистики.</dd></div>
+              <div><dt>Практика и проекты</dt><dd>В проектах сравнивают варианты работы по показателям затрат, времени и загрузки ресурсов. Учебный план и виды практики опубликованы в карточке программы.</dd></div>
+              <div><dt>Кем можно работать</dt><dd>Логист, специалист по планированию доставки и запасов, аналитик логистических процессов.</dd></div>
+              <div><dt>Вступительные испытания</dt><dd>В 2026 году были русский язык, профильная математика и физика либо информатика на выбор.</dd></div>
+            </dl>
+            <ul class="program-links">
+              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%9B%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </details>
+      </section>
+      <section class="directory-group" aria-labelledby="iskusstvo">
+        <h3 id="iskusstvo">Искусство и дизайн</h3>
+        <details class="program" id="zhivopis">
+          <summary>
+            <span class="program-title">Живопись</span>
+            <span class="program-meta">54.05.02 · Специалитет</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="program-content">
+            <p class="profile">Художник-живописец (театрально-декорационная живопись)</p>
+            <p class="format">Специалитет · очно 6 лет</p>
+            <p>Художественная подготовка для работы со сценическим пространством. От замысла спектакля студенты переходят к эскизам, декорациям, сценическим костюмам и макетам.</p>
+            <dl class="program-facts">
+              <div><dt>Что изучают</dt><dd>Живопись и рисунок, колористика, композиция, пластическая анатомия, история костюма, техника сцены и макета, художественное оформление спектакля.</dd></div>
+              <div><dt>Практика и проекты</dt><dd>В программе есть пленэрная, творческая, музейная и исполнительская практики. Студенты осваивают живописные материалы, оформление сцены и мультимедийные технологии для спектакля.</dd></div>
+              <div><dt>Кем можно работать</dt><dd>Художник-живописец, художник-декоратор. Навыки применимы в театре, выставочных и культурных проектах.</dd></div>
+              <div><dt>Вступительные испытания</dt><dd>В 2026 году были русский язык, литература, живопись и композиция по театрально-декорационной живописи.</dd></div>
+            </dl>
+            <ul class="program-links">
+              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%A5%D1%83%D0%B4%D0%BE%D0%B6%D0%BD%D0%B8%D0%BA-%D0%B6%D0%B8%D0%B2%D0%BE%D0%BF%D0%B8%D1%81%D0%B5%D1%86%20(%D1%82%D0%B5%D0%B0%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE-%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B6%D0%B8%D0%B2%D0%BE%D0%BF%D0%B8%D1%81%D1%8C)" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="program" id="grafika">
+          <summary>
+            <span class="program-title">Графика</span>
+            <span class="program-meta">54.05.03 · Специалитет</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="program-content">
+            <p class="profile">Художник анимации и компьютерной графики</p>
+            <p class="format">Специалитет · очно 6 лет</p>
+            <p>Специальность для работы с визуальными образами в анимации: от идеи и персонажа до движения, монтажа и презентации проекта.</p>
+            <dl class="program-facts">
+              <div><dt>Что изучают</dt><dd>Рисунок, композиция, концепт-арт, классическая анимация, компьютерная графика, режиссура анимационного фильма, сценарное мастерство, монтаж и звуковое оформление.</dd></div>
+              <div><dt>Практика и проекты</dt><dd>Технологическая, творческая и художественно-проектная практики помогают пройти путь от эскизов и визуальной разработки до представления анимационного проекта.</dd></div>
+              <div><dt>Кем можно работать</dt><dd>Художник-аниматор, художник компьютерной графики, концепт-художник. Профессиональные области включают анимацию, кино и цифровые медиа.</dd></div>
+              <div><dt>Вступительные испытания</dt><dd>В 2026 году были русский язык, литература, рисунок и композиция по анимации и компьютерной графике.</dd></div>
+            </dl>
+            <ul class="program-links">
+              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%A5%D1%83%D0%B4%D0%BE%D0%B6%D0%BD%D0%B8%D0%BA%20%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%86%D0%B8%D0%B8%20%D0%B8%20%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%BE%D0%B9%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B8" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="program" id="sreda">
+          <summary>
+            <span class="program-title">Предметно-средовой дизайн</span>
+            <span class="program-meta">44.03.04 · Бакалавриат</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="program-content">
+            <p class="profile">Профессиональное обучение (по отраслям), профиль «Предметно-средовой дизайн»</p>
+            <p class="format">Бакалавриат · очно 4 года</p>
+            <p>Подготовка в проектировании предметов и пространств с учётом человека, назначения среды и свойств материалов. Включает педагогику и методику преподавания специальных дисциплин.</p>
+            <dl class="program-facts">
+              <div><dt>Что изучают</dt><dd>Проектирование, материаловедение, макетирование, эргономика, ландшафтное проектирование, проектная графика и компьютерные инструменты для работы со средой.</dd></div>
+              <div><dt>Практика и проекты</dt><dd>Есть технологическая и педагогическая практики. В учебной работе студенты развивают замысел до схем, макета и презентации проекта.</dd></div>
+              <div><dt>Кем можно работать</dt><dd>Дизайнер среды, участник проектных команд по оформлению выставок и пространств, преподаватель профильных дисциплин при соблюдении требований работодателя.</dd></div>
+              <div><dt>Вступительные испытания</dt><dd>В 2026 году были русский язык, обществознание, рисунок и композиция по дизайну.</dd></div>
+            </dl>
+            <ul class="program-links">
+              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%9F%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%D0%BD%D0%BE-%D1%81%D1%80%D0%B5%D0%B4%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="program" id="multimedia">
+          <summary>
+            <span class="program-title">Дизайн мультимедиа</span>
+            <span class="program-meta">44.03.04 · Бакалавриат</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="program-content">
+            <p class="profile">Профессиональное обучение (по отраслям), профиль «Дизайн мультимедиа»</p>
+            <p class="format">Бакалавриат · очно 4 года</p>
+            <p>Программа по визуальной коммуникации в цифровых медиа. Она включает графический и веб-дизайн, аудиовизуальные форматы и подготовку к преподаванию специальных дисциплин.</p>
+            <dl class="program-facts">
+              <div><dt>Что изучают</dt><dd>Веб-графика и веб-дизайн, дизайн лендинга, аудиовизуальные и мультимедийные технологии, история дизайна и основы интеллектуальной собственности.</dd></div>
+              <div><dt>Практика и проекты</dt><dd>Технологическая, профессионально-квалификационная и педагогическая практики связывают проектную работу с профессиональной деятельностью. Изучается также методика преподавания специальных дисциплин.</dd></div>
+              <div><dt>Кем можно работать</dt><dd>Мультимедийный или веб-дизайнер, специалист по визуальным материалам для образовательных и медиапроектов.</dd></div>
+              <div><dt>Вступительные испытания</dt><dd>Вступительные испытания проверяй по строке программы в действующем перечне. Программы профессиональных и творческих испытаний опубликованы у приёмной комиссии.</dd></div>
+            </dl>
+            <ul class="program-links">
+              <li><a href="https://altspu.ru/sveden/education/eduop/#:~:text=%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BC%D0%B5%D0%B4%D0%B8%D0%B0" target="_blank" rel="noopener">Учебные планы АлтГПУ <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Условия приёма за 2026 год <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </details>
+      </section>
+        <p class="admission-note">Сведения о программах и испытаниях сверены с опубликованными учебными планами и перечнем приёма 2026 года. Актуальные условия набора 2027 года публикует <a href="https://pricom.altspu.ru/" target="_blank" rel="noopener">приёмная комиссия АлтГПУ</a>.</p>
+      </section>
+    </div>
   </main>
   <footer class="footer">
-    <div class="wrap"><p>Опрос проводится в рамках производственной практики АлтГПУ.</p></div>
-  </footer>
-  <dialog class="catalog" id="program-catalog" aria-labelledby="catalog-title">
-    <header class="catalog-head">
-      <div>
-        <p>Планируемый набор 2027</p>
-        <h2 id="catalog-title">Направления АлтГПУ</h2>
-      </div>
-      <form method="dialog"><button type="submit" class="catalog-close" aria-label="Закрыть справочник" autofocus></button></form>
-    </header>
-    <div class="catalog-body">
-      <p class="catalog-intro">Темы из анкеты относятся к Институту информационных технологий и физико-математического образования. Некоторые предметы входят в программы с двумя профилями подготовки.</p>
-      <div class="catalog-filters" role="group" aria-label="Группы направлений">
-        <button type="button" data-catalog-filter="all" aria-pressed="true">Все 10</button>
-        <button type="button" data-catalog-filter="teaching" aria-pressed="false">Педагогика</button>
-        <button type="button" data-catalog-filter="applied" aria-pressed="false">Логистика</button>
-        <button type="button" data-catalog-filter="arts" aria-pressed="false">Искусство и дизайн</button>
-      </div>
-      <section class="catalog-group" data-catalog-group="teaching" aria-labelledby="catalog-teaching">
-        <h3 id="catalog-teaching">Педагогические профили</h3>
-        <dl class="catalog-cards">
-          <div><dt>Математика</dt><dd>Алгебра, геометрия и преподавание. Пример задачи — найти два способа решения и объяснить их школьникам.</dd></div>
-          <div><dt>Информатика</dt><dd>Алгоритмы, программирование и методика преподавания. Пример задачи — разобрать алгоритм и подготовить к нему упражнение.</dd></div>
-          <div><dt>Физика</dt><dd>Физические явления, эксперименты и преподавание. Пример задачи — объяснить движение тела с помощью модели или опыта.</dd></div>
-          <div><dt>Технология</dt><dd>Работа с материалами, инструментами и учебными проектами. Пример задачи — придумать изделие и описать этапы его изготовления.</dd></div>
-          <div><dt>Изобразительное искусство</dt><dd>Рисунок, цвет, композиция и преподавание искусства. Пример задачи — разработать занятие по работе с цветом.</dd></div>
-        </dl>
-      </section>
-      <section class="catalog-group" data-catalog-group="applied" aria-labelledby="catalog-applied">
-        <h3 id="catalog-applied">Прикладная математика и логистика</h3>
-        <dl class="catalog-cards">
-          <div><dt>Прикладная математика</dt><dd>Математические модели и работа с данными для задач логистики. Пример задачи — сравнить маршруты доставки по времени и затратам.</dd></div>
-        </dl>
-      </section>
-      <section class="catalog-group" data-catalog-group="arts" aria-labelledby="catalog-arts">
-        <h3 id="catalog-arts">Искусство и дизайн</h3>
-        <dl class="catalog-cards">
-          <div><dt>Живопись</dt><dd>Цвет, композиция и театрально-декорационная живопись. Пример задачи — сделать эскиз сценической декорации.</dd></div>
-          <div><dt>Графика</dt><dd>Рисунок, анимация и компьютерная графика. Пример задачи — придумать персонажа и нарисовать серию кадров с его движением.</dd></div>
-          <div><dt>Предметно-средовой дизайн</dt><dd>Проектирование предметов и пространств. Пример задачи — продумать расстановку мебели, освещение и материалы для учебной зоны.</dd></div>
-          <div><dt>Дизайн мультимедиа</dt><dd>Визуальное оформление цифровых материалов, работа с изображением, текстом и анимацией. Пример задачи — собрать интерактивную историю или короткий ролик.</dd></div>
-        </dl>
-      </section>
-      <p class="catalog-sources">Точные названия программ и условия набора на нужный год уточняй у приёмной комиссии.<br>
-        <a href="https://pricom.altspu.ru/" target="_blank" rel="noopener">Приёмная комиссия АлтГПУ <span aria-hidden="true">↗</span></a>
-        <a href="https://pricom.altspu.ru/bmd/applicants2026/count/" target="_blank" rel="noopener">Список программ за 2026 год <span aria-hidden="true">↗</span></a>
-      </p>
+    <div class="wrap">
+      <p>Опрос проводится в рамках производственной практики АлтГПУ.</p>
+      <a href="https://altspu.ru/sveden/education/eduop/" target="_blank" rel="noopener">Образовательные программы АлтГПУ <span aria-hidden="true">↗</span></a>
     </div>
-  </dialog>
+  </footer>
   <script>
-    const scene = document.querySelector('.scene');
     const frame = document.getElementById('survey');
     const formSection = document.getElementById('anketa');
     const surveySlot = document.getElementById('survey-slot');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const catalog = document.getElementById('program-catalog');
-    const catalogFilters = catalog.querySelectorAll('[data-catalog-filter]');
-    const catalogGroups = catalog.querySelectorAll('[data-catalog-group]');
-    let catalogOpener;
-    let catalogScroll = 0;
-
-    for (const link of document.querySelectorAll('[data-open-catalog]')) {
-      link.addEventListener('click', (event) => {
-        if (typeof catalog.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        catalogOpener = link;
-        catalogScroll = window.scrollY;
-        catalog.showModal();
-        catalog.scrollTop = 0;
-      });
-    }
-    catalog.addEventListener('close', () => {
-      catalogOpener?.focus({preventScroll: true});
-      window.scrollTo({top: catalogScroll, behavior: 'instant'});
-    });
-    for (const filter of catalogFilters) {
-      filter.addEventListener('click', () => {
-        if (filter.getAttribute('aria-pressed') === 'true') return;
-        const selected = filter.dataset.catalogFilter;
-        for (const group of catalogGroups) group.hidden = selected !== 'all' && group.dataset.catalogGroup !== selected;
-        for (const button of catalogFilters) button.setAttribute('aria-pressed', String(button === filter));
-        if (reducedMotion.matches || typeof filter.animate !== 'function') return;
-        const activeCards = catalog.querySelectorAll('.catalog-group:not([hidden]) .catalog-cards > div');
-        activeCards.forEach((card, index) => {
-          for (const animation of card.getAnimations()) animation.cancel();
-          card.animate(
-            [{opacity: .38, transform: 'translateY(7px)'}, {opacity: 1, transform: 'translateY(0)'}],
-            {duration: 240, delay: Math.min(index, 6) * 18, easing: 'cubic-bezier(.16, 1, .3, 1)'}
-          );
-        });
-      });
-    }
-
-    scene.addEventListener('pointermove', (event) => {
-      if (reducedMotion.matches || !finePointer.matches) return;
-      const box = scene.getBoundingClientRect();
-      scene.style.setProperty('--lean-x', `${(0.5 - (event.clientY - box.top) / box.height) * 12}deg`);
-      scene.style.setProperty('--lean-y', `${((event.clientX - box.left) / box.width - 0.5) * 16}deg`);
-    });
-    scene.addEventListener('pointerleave', () => {
-      scene.style.removeProperty('--lean-x');
-      scene.style.removeProperty('--lean-y');
-    });
 
     function fitSurvey() {
       // The embedded form has an intrinsic minimum width on small screens.
